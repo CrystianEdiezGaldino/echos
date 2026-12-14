@@ -62,7 +62,11 @@ void fragment() {
 	float onda_longa = ruido(p * vec2(0.08,0.52) - vec2(0.0,TIME*0.16));
 	cor *= mix(0.90,1.09,onda_longa);
 	cor = mix(cor, cor_rasa.rgb, longe * 0.51);
-	float reflexo = smoothstep(0.81, 0.95, ruido(p * vec2(0.46, 3.8) + vec2(TIME * 0.3, onda)));
+	float pegada = length(fwidth(p));
+	float reflexo = smoothstep(0.76, 0.92, ruido(p * vec2(0.46, 3.8) + vec2(TIME * 0.3, onda)));
+	reflexo *= 1.0-smoothstep(0.18,0.58,pegada);
+	float crista = smoothstep(0.80,0.91,onda_longa)*(1.0-smoothstep(0.90,0.98,onda_longa));
+	cor = mix(cor,vec3(0.86,0.95,0.91),crista*(1.0-longe)*0.16);
 	ALBEDO = mix(cor, vec3(0.94, 1.0, 0.93), espuma * 0.74 + reflexo * (1.0-longe) * 0.18);
 	ALPHA = min(1.0, mix(0.99, 0.72, rasa) + 0.2 * espuma);
 }

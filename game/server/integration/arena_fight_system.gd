@@ -7,6 +7,8 @@ extends RefCounted
 ##   - Guardião do Eclipse: espelho (repete o avanço), anel com placa dupla (pessoa e eco), sineiros na fase 3.
 ##     O campo "tecnica" do alvo vem de um golpe lançado (ability_*) desta sala.
 ##   - Derrota do chefe: sineiros caem junto e a luta termina. Queda sem chance de volta: sala recomeça.
+##   - Garça (zero PV): para e sai da luta (boss_calmed), o objetivo vira "Limpar a cinza do peito". Segurar E
+##     perto dela por CHEFE_RELEASE_HOLD_TIME completa a derrota (boss_defeated). O Guardião cai na hora.
 ## O cliente só apresenta: boss_state_changed, boss_moved, danger_warning, danger_cleared, room_retry.
 
 const GARCA := "garca"
@@ -24,6 +26,9 @@ const EV_SUMMON := "boss_summoned"
 const EV_VALVE := "boss_valve_opened"
 const EV_SMOKE := "boss_smoke"
 const SUMMON_KIND := "sineiro_vazio"
+const EV_CALM := "boss_calmed"
+const EV_OBJECTIVE := "objective_changed"
+const RELEASE_ID := "garca_limpar_cinza"   # gesto final (segurar E) perto da Garça calma
 
 var world := CombatWorld.new()
 var _session: NetSession
@@ -39,6 +44,7 @@ var _seen_hp: Dictionary = {}          # combatant id -> PV que a IA conhece (pa
 var _casts: Dictionary = {}            # player_id -> Vector3 (direção do golpe lançado neste passo)
 var _summon_seq := 0
 var _moved_timer := 0.0
+var _calming := false                  # Garça com zero PV, à espera do gesto final (segurar E)
 
 
 func _init(session: NetSession, proof: ProofRoomSystem) -> void:
@@ -51,6 +57,7 @@ func start(kind: String, seed_value: int) -> void:
 	_kind = kind
 	_seed = seed_value
 	_defeated = false
+	_calming = false
 	_active = true
 	_ai = _new_ai()
 	_add_boss()
@@ -63,6 +70,11 @@ func is_active() -> bool:
 
 func is_defeated() -> bool:
 	return _defeated
+
+
+## Garça com zero PV, à espera do gesto final (segurar E). Sem dano e sem golpes enquanto isso.
+func is_calming() -> bool:
+	return _calming
 
 
 func boss() -> AiEnemyBase:
@@ -100,6 +112,8 @@ func step(dt: float, ctx: Dictionary) -> void:
 func restart() -> void:
 	if not _active:
 		return
+	_session.unregister_interactable(RELEASE_ID)
+	_calming = false
 	_clear_summons()
 	_defeated = false
 	_ai = _new_ai()
@@ -156,7 +170,7 @@ func _clear_summons() -> void:
 # --- Passo da IA ---
 
 func _step_ai(dt: float) -> void:
-	if _ai == null or _defeated:
+	if _ai == null or _defeated or _calming:
 		return
 	var targets := _targets()
 	_dispatch_ai(_ai.step(dt, targets), _ai)
@@ -225,6 +239,32 @@ func _on_defeated(owner: AiEnemyBase) -> void:
 		_seen_hp.erase(id)
 		_summons.erase(id)
 		return
+	if _kind == GARCA:
+		_begin_calm()
+		return
+	_finish_boss()
+
+
+## Garça com zero PV: sai da luta e espera o gesto final. O chefe só cai depois do E segurado.
+func _begin_calm() -> void:
+	_calming = true
+	world.remove_combatant(_ai.id)
+	_session.register_interactable({"id": RELEASE_ID, "type": "objective", "room": ROOM,
+		"position": _ai.position, "radius": GameConst.CHEFE_RELEASE_RADIUS, "name": _display_name(),
+		"label": GameConst.GARCA_RELEASE_TEXT, "duration": GameConst.CHEFE_RELEASE_HOLD_TIME,
+		"enabled": Callable(self, "is_calming"), "on_complete": Callable(self, "_on_release_held")})
+	_session.broadcast_event(EV_CALM, {"boss_id": _ai.id})
+	_session.broadcast_event(EV_OBJECTIVE, {"text": GameConst.GARCA_RELEASE_TEXT})
+
+
+func _on_release_held(_player_id: String, _target_id: String) -> void:
+	_session.unregister_interactable(RELEASE_ID)
+	_calming = false
+	_session.broadcast_event(EV_OBJECTIVE, {"text": ""})
+	_finish_boss()
+
+
+func _finish_boss() -> void:
 	_defeated = true
 	_clear_summons()
 	world.remove_combatant(_ai.id)
@@ -290,6 +330,7 @@ func _add_member(pid: String, player: SessionPlayer) -> void:
 	world.add_combatant(c)
 	var affinity := CharacterAffinity.affinity_of(CharacterAffinity.for_player(_session, pid))
 	world.abilities.set_loadout(pid, CharacterAffinity.unlocked_for(affinity), CharacterAffinity.slots_for(affinity))
+	world.bind_player_sim(pid, player.sim)   # golpes seguem o combo da afinidade (Movimento)
 	_members[pid] = true
 
 

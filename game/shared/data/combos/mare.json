@@ -1,0 +1,19 @@
+{
+  "affinity": "mare",
+  "name": "Maré",
+  "rules": {
+    "counter_window": 0.5,
+    "dash_follow_window": 0.35,
+    "mark_explode_coef": 0.0,
+    "technique_lock_cut": 0.12,
+    "technique_bonus": 0.1
+  },
+  "chain": [
+    {"clip": "mare_golpe_1", "time": 0.60, "coef": 1.35, "shape": "cone", "range": 3.0, "arc": 140, "lunge": 0.20, "hitstop": 0.08, "trauma": 0.20},
+    {"clip": "mare_golpe_2", "time": 0.60, "coef": 1.45, "shape": "cone", "range": 3.0, "arc": 140, "lunge": 0.20, "hitstop": 0.08, "trauma": 0.20},
+    {"clip": "mare_golpe_3", "time": 0.90, "coef": 2.24, "shape": "circle", "radius": 3.4, "offset": 1.6, "wet": 4.0, "lunge": 0.50, "hitstop": 0.12, "trauma": 0.30}
+  ],
+  "air": {"clip": "mare_aereo", "time": 0.60, "coef": 1.20, "shape": "circle", "radius": 2.2, "offset": 0.0, "lunge": 0.0, "hitstop": 0.08, "trauma": 0.20},
+  "dash": {"clip": "mare_dash_golpe", "time": 0.60, "coef": 1.40, "shape": "cone", "range": 3.0, "arc": 120, "wet": 2.0, "lunge": 0.60, "hitstop": 0.08, "trauma": 0.25},
+  "counter": {"clip": "mare_contra", "time": 0.70, "coef": 1.80, "shape": "circle", "radius": 3.0, "offset": 1.2, "wet": 4.0, "lunge": 0.0, "hitstop": 0.12, "trauma": 0.30}
+}

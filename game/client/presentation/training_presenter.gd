@@ -29,6 +29,28 @@ func _ready() -> void:
 	_dummy.material_override = _material(DUMMY_FULL)
 	_dummy.position = GameConst.TRAINING_DUMMY_POS + Vector3(0.0, DUMMY_HEIGHT * 0.5, 0.0)
 	add_child(_dummy)
+	# Aro e fitas acompanham o recuo do alvo, sem mudar a área de acerto.
+	for y in [-0.78,-0.62,0.12,0.60,0.78]:
+		var faixa := MeshInstance3D.new()
+		var fita := CylinderMesh.new()
+		fita.top_radius = DUMMY_RADIUS+0.012
+		fita.bottom_radius = fita.top_radius
+		fita.height = 0.21 if y == 0.12 else 0.065
+		fita.material = _material(Color("#344766") if y == 0.12 or absf(y)>0.7 else Color("#dfaf64"))
+		faixa.mesh = fita
+		faixa.position.y = y
+		_dummy.add_child(faixa)
+	for i in 3:
+		var marca := MeshInstance3D.new()
+		var disco := CylinderMesh.new()
+		disco.top_radius = 0.27 - i*0.088
+		disco.bottom_radius = disco.top_radius
+		disco.height = 0.04
+		disco.material = _material(Color("#9b523e") if i==1 else Color("#ffe6ac"))
+		marca.mesh = disco
+		marca.rotation.z = PI/2
+		marca.position = Vector3(-DUMMY_RADIUS-i*0.028,0.21,0)
+		_dummy.add_child(marca)
 	EventBus.training_dummy_changed.connect(_on_dummy_changed)
 	if vfx != null:
 		vfx.set_anchor(TRAINING_DUMMY_ID, GameConst.TRAINING_DUMMY_POS)

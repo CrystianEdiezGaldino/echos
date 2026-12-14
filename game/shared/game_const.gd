@@ -210,3 +210,9 @@ const HIT_SHAKE_FINISH := 0.3            # trauma do 3º golpe
 const DOUBLE_TAP_WINDOW := 0.25          # s entre dois toques na mesma direção para o dash
 const ACTION_BUFFER_TICKS := 4           # passos que pulo, dash ou rolamento apertado cedo espera
 const ATTACK_BUFFER_TICKS := 8           # passos que um clique de golpe dado antes do fim da recuperação espera (0,27 s)
+
+# --- Chefes (estudo Kena) ---
+const CHEFE_RELEASE_RADIUS := 3.5        # m: alcance do E no gesto final de um chefe calmo (soltar a máscara, limpar a cinza)
+const CHEFE_RELEASE_HOLD_TIME := 2.5     # s de E segurado para o gesto final de um chefe calmo
+const CERVO_RELEASE_TEXT := "Soltar a máscara"       # objetivo depois de o Cervo acalmar
+const GARCA_RELEASE_TEXT := "Limpar a cinza do peito"  # objetivo depois de a Garça acalmar

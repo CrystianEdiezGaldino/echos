@@ -61,6 +61,9 @@ var shields: Array[Dictionary] = []   # {key, amount, left}
 var marks: Array[Dictionary] = []     # Estopim: {caster_id, power, coefficient, left}
 var empower_bonus: float = 0.0
 var empower_left: float = 0.0
+var mark_left: float = 0.0            # Combo de Brasa: s de marca no alvo
+var mark_by: String = ""              # quem marcou (o estouro só vale para essa pessoa)
+var combo_sim: CharacterSim = null    # simulação do jogador: decide o golpe do combo (bind_player_sim)
 
 # Técnicas
 var cooldowns: Dictionary = {}        # ability_id -> segundos restantes
@@ -295,6 +298,8 @@ func restore_full() -> void:
 	marks.clear()
 	empower_bonus = 0.0
 	empower_left = 0.0
+	mark_left = 0.0
+	mark_by = ""
 	rest_timer = 0.0
 
 
@@ -304,6 +309,7 @@ func step(dt: float) -> void:
 	_step_dodge(dt)
 	_step_resources(dt)
 	_step_timers(dt)
+	_step_marks(dt)
 	if downed:
 		downed_left -= dt
 		if downed_left <= 0.0:
@@ -360,3 +366,23 @@ func _step_timers(dt: float) -> void:
 	for s in shields:
 		s["left"] = float(s["left"]) - dt
 	shields.assign(shields.filter(func(s: Dictionary) -> bool: return float(s["left"]) > 0.0))
+
+
+## Esquiva que evitou dano: a simulação do jogador abre o contra-golpe.
+func on_dodged_hit() -> void:
+	if combo_sim != null:
+		combo_sim.open_counter()
+
+
+## Técnica que saiu: dentro da janela do combo, a simulação encurta a recarga do básico.
+func on_technique_cast() -> void:
+	if combo_sim != null:
+		combo_sim.note_technique()
+
+
+func _step_marks(dt: float) -> void:
+	if mark_left <= 0.0:
+		return
+	mark_left = maxf(0.0, mark_left - dt)
+	if mark_left <= 0.0:
+		mark_by = ""

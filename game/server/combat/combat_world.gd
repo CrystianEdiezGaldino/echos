@@ -152,6 +152,8 @@ func basic_attack(id: String) -> Dictionary:
 	var c := get_combatant(id)
 	if c == null:
 		return {"ok": false, "reason": "desconhecido"}
+	if c.combo_sim != null and c.combo_sim.combo != null:
+		return _combo_attack(c)
 	var res := c.try_basic()
 	if not res["ok"]:
 		return res
@@ -164,6 +166,29 @@ func basic_attack(id: String) -> Dictionary:
 	emit("basic", {"id": id, "index": res["index"], "coefficient": res["coefficient"], "hits": hits})
 	res["hits"] = hits
 	return res
+
+
+## Liga o jogador à simulação dele. Com o combo da afinidade na simulação, o golpe segue a corrente,
+## as variações e as regras do arquivo (ver ComboSet).
+func bind_player_sim(id: String, sim: CharacterSim) -> void:
+	var c := get_combatant(id)
+	if c != null:
+		c.combo_sim = sim
+
+
+## Golpe com combo: a simulação já decidiu qual golpe saiu neste passo; aqui só se resolve o acerto.
+func _combo_attack(c: CombatantState) -> Dictionary:
+	var sim := c.combo_sim
+	if sim.started != "attack":
+		return {"ok": false, "reason": sim.denied}
+	if not c.is_alive():
+		return {"ok": false, "reason": "caido"}
+	cancel_revive_of(c)
+	var move := sim.attack_move
+	var hits := ComboCombat.resolve(self, c, move, sim.combo, sim.attack_bonus)
+	var index := sim.swing_index
+	emit("basic", {"id": c.id, "index": index, "coefficient": move.coef, "hits": hits, "kind": sim.attack_kind})
+	return {"ok": true, "reason": "", "coefficient": move.coef, "index": index, "hits": hits, "kind": sim.attack_kind}
 
 
 ## Dano de um atacante registrado (usa o poder dele).
@@ -191,6 +216,7 @@ func apply_damage(target_id: String, attacker_power: float, coefficient: float, 
 	if res["result"] == "hit":
 		_after_hit(t, source_id, res, opts)
 	elif res["result"] == "dodged":
+		t.on_dodged_hit()
 		emit("dodged", {"target": target_id, "source": source_id})
 	return res
 

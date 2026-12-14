@@ -34,10 +34,28 @@ func _build() -> void:
 	for side in [-1.0, 1.0]:
 		add_child(ObjectiveVisuals.mesh_node(ObjectiveVisuals.box(Vector3(0.4, height + 0.4, 0.4)),
 			Color("#5A544C"), Vector3(0, (height + 0.4) * 0.5, side * width * 0.5)))
-	_bar = ObjectiveVisuals.mesh_node(ObjectiveVisuals.box(Vector3(0.25, height, width - 0.4)), current_color(),
+	_bar = ObjectiveVisuals.mesh_node(_grade(), current_color(),
 		Vector3(0, bar_target_y(), 0))
 	add_child(_bar)
 
+
+# Uma única malha vazada acompanha o estado e a elevação originais da porta.
+func _grade() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var largura := maxf(.1,width-.4)
+	var travessa := ObjectiveVisuals.box(Vector3(.23,.14,largura))
+	for y in [-height*.46,0.0,height*.46]:
+		st.append_from(travessa,0,Transform3D(Basis.IDENTITY,Vector3(0,y,0)))
+	var n := maxi(1,roundi(largura/.65))
+	var haste := ObjectiveVisuals.box(Vector3(.14,height,.095))
+	var selo := ObjectiveVisuals.box(Vector3(.27,.28,.28))
+	for i in n:
+		var z := ((i+.5)/n-.5)*largura
+		st.append_from(haste,0,Transform3D(Basis.IDENTITY,Vector3(0,0,z)))
+		if i%2 == 0:
+			st.append_from(selo,0,Transform3D(Basis(Vector3.RIGHT,PI/4),Vector3(0,0,z)))
+	return st.commit()
 
 func _on_gate_state_changed(id: String, open: bool, locked: bool) -> void:
 	if id != gate_id:

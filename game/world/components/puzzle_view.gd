@@ -7,6 +7,7 @@ extends Node3D
 
 const PLATE_HEIGHT := 0.1
 const PLATE_IDLE := Color("#6E6A62")
+const PLATE_OFF := Color("#3D6F74")   # placa do eco apagada: aro ciano fraco, sem brilho
 const PLATE_LIT := GameConst.COLOR_ECHO
 const TABUA_COLOR := Color("#B08A5A")
 const WIND_IDLE := Color("#9FB7C2")
@@ -24,9 +25,11 @@ var _parts: Dictionary = {}  # part_id -> {node, idle, lit, on}
 var _echo: MeshInstance3D
 
 
+## Placa do eco (alvo): apagada é um aro ciano fraco; acesa, ciano cheio com brilho.
 func add_plate(part_id: String, center: Vector3, size: Vector2) -> void:
-	_add(part_id, ObjectiveVisuals.box(Vector3(size.x, PLATE_HEIGHT, size.y)), center + Vector3(0, PLATE_HEIGHT * 0.5, 0),
-		PLATE_IDLE, PLATE_LIT)
+	var node := _add(part_id, ObjectiveVisuals.box(Vector3(size.x, PLATE_HEIGHT, size.y)),
+		center + Vector3(0, PLATE_HEIGHT * 0.5, 0), PLATE_OFF, PLATE_LIT)
+	UiEchoHint.anexar(node)
 
 
 func add_stone(part_id: String, center: Vector3, size: Vector2) -> void:
@@ -38,6 +41,7 @@ func add_stone(part_id: String, center: Vector3, size: Vector2) -> void:
 func add_platform(part_id: String, center: Vector3, size: Vector2) -> void:
 	var node := _add(part_id, ObjectiveVisuals.box(Vector3(size.x, 0.2, size.y)), center + Vector3(0, 0.1, 0),
 		TABUA_COLOR, TABUA_COLOR)
+	UiEchoHint.anexar(node)   # plataforma de eco: alvo do V, a dica só aparece quando ela está sólida
 	node.visible = false
 
 

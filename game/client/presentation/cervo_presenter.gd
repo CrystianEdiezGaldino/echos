@@ -123,6 +123,31 @@ func use_model(scene: PackedScene) -> void:
 	EventBus.combat_result.connect(_on_combat_result)
 
 
+func corpo() -> Node3D:
+	return _body
+
+func montar_mare() -> void:
+	if has_node("MareDaArena"):
+		return
+	var borda := GameConst.CERVO_BOUNDS
+	var inicio := GameConst.CERVO_BRIDGE_FAR_Z
+	var area := Rect2(borda.position.x,inicio,borda.size.x,borda.end.y-inicio)
+	var linha := preload("res://world/arenas/linha_mare.gd").new()
+	linha.name = "MareDaArena"
+	add_child(linha)
+	linha.configurar(area,GameConst.CERVO_BRIDGE_HALF_WIDTH)
+	var agua := preload("res://client/presentation/cervo_agua_rasa.gd").new()
+	agua.name = "AguaDaArena"
+	add_child(agua)
+	agua.configurar(area,GameConst.CERVO_PLATE_POS)
+	var brilho := preload("res://client/presentation/chefe_brilho.gd").new()
+	brilho.name = "LuzDoCervo"
+	brilho.configurar(AiCervoDaMare.BOSS_ID,Color("#F6E7B8"),Vector3.ZERO,_ponto_da_luz)
+	add_child(brilho)
+
+func _ponto_da_luz() -> Vector3:
+	return _body.position + _body.basis.orthonormalized()*Vector3(0,1.6,.9)
+
 func model_view() -> CervoModelView:
 	return _model_view
 

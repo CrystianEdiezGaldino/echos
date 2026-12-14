@@ -85,3 +85,23 @@ Bases: `puzzle_cenario.gd` (PuzzleCenario) e `encontro_cenario.gd` (EncontroCena
 Passo novo no roteiro: `{"do": Callable}` chama uma ação no meio da caminhada (por exemplo, apertar E numa concha) e segue sem gastar tempo.
 
 Na cena de teste, a grade e a placa reais da sala de prova ficam em x = +6 e x = -6: os layouts dos cenários ficam em |x| ≤ 4 para não serem bloqueados.
+
+### Ritmo de combate
+
+Execute `godot --path game res://tests/cenas/cena_teste.tscn -- --cenario=ritmo` na raiz. A câmera lateral mostra a guarda, dois combos de três golpes, esquivas, avanços e salto. Confira no console os eventos hit, guarded e dodged. A distância inicial deixa espaço para o avanço do último golpe. O cenário envia comandos programados. Para testar a repetição manual na partida, mantenha o botão esquerdo pressionado e solte para interromper.
+
+## Estudo do Kena e cenários v2 (14/12/2026)
+
+Mudanças 18 a 23 do 14-Roteiro e regras de "Guiar o olhar e mostrar a cura" do 07-Arte. Cada uma tem cenário próprio:
+
+| Cenário | O que mostra |
+|---|---|
+| `sino_lavagem` | O mundo começa sem cor, sob um véu de papel. Segurar E no sino faz um anel sair do bronze: a cor volta no chão, depois na água, depois no céu. Além do raio da ilha fica um véu fraco: o que falta fica no horizonte (`RenderBellWash`) |
+| `quadros_ilhas` | Marcos de horizonte das cinco ilhas e o quadro fixo de cada uma. O próximo destino aparece no terço de cima, com luz dourada. Mostra o antes (véu) e o depois (lavagem) no mesmo enquadramento. Com janela, grava `Producao/Arte/Cenarios/quadros/` |
+| `cenarios_v2` | O arquipélago de produção (só lido) com as peças remodeladas no Blender (`art/world/cenario_v2/`) no lugar da blocagem. Câmera de jogo e quadro fixo por ilha, antes e depois. Com janela, grava `Producao/Arte/Cenarios/v2/jogo/` |
+| `eco_dica` | A dica do V aparece perto da placa e some ao se afastar. Quando o eco pisa a placa, ela pulsa e toca dois sinos |
+| `chefe_cervo`, `chefe_garca` | Ao zerar os PV, o chefe acalma em vez de ser derrotado. O objetivo vira "Soltar a máscara" ou "Limpar a cinza do peito", e o jogador segura E por 2,5 s perto dele. No Cervo, a água rasa sobe na fase do anel, deixando seca só a placa lateral, e uma linha de maré desenha a arena |
+| `puzzle_concha_guardada` | Costa · K2b: uma concha opcional da piscina, atrás de uma grade de eco |
+| `epilogo_conchas` | Os donos das conchas achadas esperam no porto. A frase de cada um aparece em legenda quando o jogador chega perto |
+| `refazer_eco` | A sala do treino refeita com meta de passos, nunca de tempo: "Refazer com o eco · passos N/meta" |
+| `gestos_ari` | Vitrine dos 12 clipes de gesto e movimento da Ari (`art/models/ari/Ari_gestos.glb`, feitos no Higgsfield) |

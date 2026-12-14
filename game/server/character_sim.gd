@@ -53,6 +53,16 @@ var started := ""               # ação que começou neste passo: dodge, dash, 
 var denied := ""                # ação recusada neste passo: "dodge:vigor", "dash:cargas", "jump:ar"...
 var landed := false             # tocou o piso neste passo
 
+# --- Combos por afinidade (bloco próprio; ver combo_set.gd). Sem combo, vale o básico antigo. ---
+var combo: ComboSet = null      # golpes da afinidade (set_affinity); null = corrente antiga
+var counter_pending := false    # esquivou de fato: o contra-golpe abre quando o rolamento acabar
+var counter_left := 0.0         # s em que o próximo golpe ainda é contra-golpe
+var dash_follow_left := 0.0     # s em que o próximo golpe ainda é o de dash
+var technique_bonus := false    # uma técnica saiu dentro da janela do combo: próximo golpe leva o bônus
+var attack_kind := ""           # tipo do golpe que saiu neste passo: basic, air, dash, counter ("" = nenhum)
+var attack_move: ComboMove = null   # golpe que saiu neste passo (válido quando started == "attack")
+var attack_bonus := false       # o golpe deste passo leva o bônus de técnica
+
 
 ## Velocidade inicial do pulo para chegar a JUMP_HEIGHT com JUMP_GRAVITY.
 static func jump_speed() -> float:
@@ -84,6 +94,7 @@ func reset_combat() -> void:
 	iframes_left = 0.0
 	height = 0.0
 	vertical_speed = 0.0
+	_combo_reset()
 
 
 ## Aplica um comando (um passo de SIM_DT). Ordem fixa: regen e relógios, guarda, ação, movimento,
@@ -93,6 +104,7 @@ func apply_command(cmd: Dictionary) -> void:
 	started = ""
 	denied = ""
 	landed = false
+	_combo_begin_step()
 	_regen(dt)
 	_tick_timers(dt)
 	var intent: String = cmd.get("intent", "")
@@ -103,8 +115,11 @@ func apply_command(cmd: Dictionary) -> void:
 	_update_guard(intent, dt)
 	_start_action(intent, dir, aim)
 	var velocity := _current_velocity(dir, aim)
+	var dash_before := dash_time_left
+	var dodge_before := dodge_time_left
 	_tick_dodge(dt)
 	_tick_dash(dt)
+	_tick_combo(dt, dash_before, dodge_before)
 	_tick_lunge(dt)
 	_move(velocity * dt)
 	_step_vertical(dt)
@@ -120,7 +135,10 @@ func _start_action(intent: String, dir: Vector2, aim: Vector3) -> void:
 		"jump":
 			_try_jump()
 		"attack":
-			_try_attack(aim)
+			if combo != null:
+				_try_combo_attack(aim)
+			else:
+				_try_attack(aim)
 
 
 ## Velocidade do passo: rolamento, depois dash, depois andar (mais lento no golpe, com o passo à frente).
@@ -356,6 +374,10 @@ func to_dict() -> Dictionary:
 		"lunge_left": lunge_left,
 		"lunge_dir": lunge_dir,
 		"lunge_speed": lunge_speed,
+		"counter_pending": counter_pending,
+		"counter_left": counter_left,
+		"dash_follow": dash_follow_left,
+		"technique_bonus": technique_bonus,
 	}
 
 
@@ -384,3 +406,113 @@ func load_dict(state: Dictionary) -> void:
 	lunge_left = state.get("lunge_left", lunge_left)
 	lunge_dir = state.get("lunge_dir", lunge_dir)
 	lunge_speed = state.get("lunge_speed", lunge_speed)
+	counter_pending = bool(state.get("counter_pending", counter_pending))
+	counter_left = state.get("counter_left", counter_left)
+	dash_follow_left = state.get("dash_follow", dash_follow_left)
+	technique_bonus = bool(state.get("technique_bonus", technique_bonus))
+
+
+# --- Combos por afinidade (bloco próprio; 04-Combate, "Combos por afinidade") ---
+
+## Liga a afinidade: a corrente, as variações e as regras vêm de shared/data/combos/<afinidade>.json.
+func set_affinity(affinity: String) -> void:
+	combo = ComboSet.load_affinity(affinity)
+	basic_index = 0
+	basic_chain_left = 0.0
+
+
+## Um golpe com combo. Escolhe o tipo: contra-golpe, no ar, dash ou a corrente. A recuperação é o
+## `time` do golpe escolhido; as variações não mexem na corrente.
+func _try_combo_attack(aim: Vector3) -> void:
+	if dodge_time_left > 0.0:
+		denied = "attack:esquivando"
+		return
+	if basic_lock > CombatantState.TIME_EPS:
+		denied = "attack:recuperacao"
+		return
+	var kind := _combo_kind()
+	var index := -1
+	var move: ComboMove = null
+	match kind:
+		"counter":
+			move = combo.counter
+			counter_left = 0.0
+		"air":
+			move = combo.air
+		"dash":
+			move = combo.dash
+			dash_follow_left = 0.0
+		_:
+			index = basic_index % combo.chain.size()
+			move = combo.chain[index]
+			basic_index = (index + 1) % combo.chain.size()
+			basic_chain_left = move.time + CombatantState.BASIC_CHAIN_WINDOW
+	attack_kind = kind
+	attack_move = move
+	attack_bonus = technique_bonus
+	technique_bonus = false
+	basic_lock = move.time
+	swing_index = maxi(index, 0)
+	swing_left = GameConst.BASIC_SWING_TIME
+	_face_point(aim)
+	lunge_dir = Vector2(sin(yaw), cos(yaw))
+	lunge_left = GameConst.BASIC_LUNGE_TIME
+	lunge_speed = move.lunge_m / GameConst.BASIC_LUNGE_TIME
+	started = "attack"
+
+
+## Prioridade: contra-golpe, depois no ar, depois dash, por fim a corrente.
+func _combo_kind() -> String:
+	if counter_left > 0.0:
+		return "counter"
+	if is_airborne():
+		return "air"
+	if dash_follow_left > 0.0:
+		return "dash"
+	return "basic"
+
+
+## Esquiva que de fato evitou dano (chamado pelo combate). O contra-golpe abre quando o rolamento acabar.
+func open_counter() -> void:
+	if combo == null:
+		return
+	if dodge_time_left > 0.0:
+		counter_pending = true
+	else:
+		counter_left = combo.counter_window
+
+
+## Técnica que saiu do combate. Dentro da janela da corrente, encurta a recarga do básico e dá o bônus
+## ao próximo golpe. Fora da janela não muda nada.
+func note_technique() -> void:
+	if combo == null or basic_chain_left <= CombatantState.TIME_EPS:
+		return
+	basic_lock = maxf(0.0, basic_lock - combo.technique_lock_cut)
+	technique_bonus = true
+
+
+func _combo_begin_step() -> void:
+	attack_kind = ""
+	attack_move = null
+	attack_bonus = false
+
+
+func _combo_reset() -> void:
+	counter_pending = false
+	counter_left = 0.0
+	dash_follow_left = 0.0
+	technique_bonus = false
+	_combo_begin_step()
+
+
+## Janelas do contra-golpe e do dash depois do rolamento e do dash que acabaram neste passo.
+func _tick_combo(dt: float, dash_before: float, dodge_before: float) -> void:
+	if combo == null:
+		return
+	dash_follow_left = maxf(0.0, dash_follow_left - dt)
+	counter_left = maxf(0.0, counter_left - dt)
+	if dash_before > 0.0 and dash_time_left <= 0.0:
+		dash_follow_left = combo.dash_follow_window
+	if dodge_before > 0.0 and dodge_time_left <= 0.0 and counter_pending:
+		counter_pending = false
+		counter_left = combo.counter_window

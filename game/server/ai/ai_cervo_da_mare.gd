@@ -11,12 +11,15 @@ extends RefCounted
 ## SAÍDAS (eventos; ver também AiStrike): warning, warning_cleared, execute, hit, e
 ##   phase_changed {boss, from, to, hp, hp_max, time}
 ##   stunned       {boss, duration, cause:"plate", time}
-##   liberation    {boss, antlers:"blue", head_lowered:true, bell_enabled:true, time}
+##   calm_ready    {boss, time}   zero PV: para de atacar, de cabeça baixa, e espera o gesto final
+##   liberation    {boss, antlers:"blue", head_lowered:true, bell_enabled:true, time}  só em release()
+## Zero PV não libera: a libertação só acontece quando o gesto final (segurar E) é concluído (release()).
 ## PV fixados na criação (3600 x (1 + 0,65 x (n-1))); nada recalcula após abandono.
 ## Fases: 1 (PV > 65%), 2 (<= 65%), 3 (< 30%). Fase 2 mantém o ciclo da fase 1 e
 ## acrescenta o anel a cada 15 s (o anel tem prioridade quando o Cervo fica livre).
 
-enum State { IDLE, STRIKING, STUNNED, DEFEATED }
+## CALMING: zero PV, parado e de cabeça baixa, esperando o gesto final. DEFEATED: libertado.
+enum State { IDLE, STRIKING, STUNNED, DEFEATED, CALMING }
 
 const BOSS_ID := "cervo_da_mare"
 const DISPLAY_NAME := "Cervo da Maré"
@@ -102,13 +105,19 @@ func snapshot() -> Dictionary:
 		"facing": facing, "bell_enabled": bell_enabled, "antlers": antlers_color}
 
 
+## Libertado: só depois do gesto final (release()).
 func is_defeated() -> bool:
 	return state == State.DEFEATED
 
 
+## Zero PV, à espera do gesto final: parado, sem golpes e sem dano.
+func is_calming() -> bool:
+	return state == State.CALMING
+
+
 func step(dt: float, targets: Array, echo_positions: Array = []) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
-	if state == State.DEFEATED:
+	if _out_of_fight():
 		return events
 	_clock += dt
 	_plate_occupied = _is_plate_occupied(targets, echo_positions)
@@ -127,7 +136,7 @@ func step(dt: float, targets: Array, echo_positions: Array = []) -> Array[Dictio
 ## Dano final já calculado pelo Combate (GameConst.damage com `defense`).
 func take_damage(amount: int, _source_id: String = "") -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
-	if state == State.DEFEATED or amount <= 0:
+	if _out_of_fight() or amount <= 0:
 		return events
 	hp = maxi(hp - amount, 0)
 	if hp == 0:
@@ -158,18 +167,34 @@ func _enter_phase(new_phase: int) -> Dictionary:
 	return event
 
 
+## Zero PV: o golpe em curso é cancelado e a IA fica parada, à espera do gesto final.
 func _defeat() -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	if _strike != null:
 		events.append_array(_strike.cancel())
 		_strike = null
 	_combo_left = 0
+	state = State.CALMING
+	events.append({"type": "calm_ready", "boss": id, "time": _clock})
+	return events
+
+
+## Gesto final concluído (E segurado): a máscara cai, as galhadas voltam ao azul e o sino responde.
+func release() -> Array[Dictionary]:
+	var events: Array[Dictionary] = []
+	if state != State.CALMING:
+		return events
 	state = State.DEFEATED
 	bell_enabled = true
 	antlers_color = "blue"
 	events.append({"type": "liberation", "boss": id, "antlers": "blue", "head_lowered": true,
 		"bell_enabled": true, "time": _clock})
 	return events
+
+
+## Sem golpes, sem movimento e sem dano: libertado ou à espera do gesto final.
+func _out_of_fight() -> bool:
+	return state == State.DEFEATED or state == State.CALMING
 
 
 # --- estados ---

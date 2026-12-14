@@ -101,6 +101,7 @@ func cast(caster_id: String, ability_id: String, aim: Dictionary = {}) -> Dictio
 	# Tudo validado: só agora gasta.
 	c.spend_mana(def.mana_cost)
 	c.cooldowns[ability_id] = def.cooldown
+	c.on_technique_cast()
 	w.cancel_revive_of(c)
 	var power := _consume_power(c, def)
 	_execute(c, def, plan, power)

@@ -31,6 +31,7 @@ var _echo_fx: RenderEchoFx
 var _chapter: Dictionary = {}
 var _dialogue: DialogueController
 var _vfx: RenderVfx
+var _arena_visual: CervoPresenter
 var _training: TrainingPresenter
 var _temple: TemplePresenter
 var _demo_training := false
@@ -156,6 +157,8 @@ func _start_server(port: int, bind_address: String) -> void:
 	TempleSystem.calm_clock = calm_clock_from_settings()
 	StoryCues.prologue_on_join = scene_file_path == "res://main.tscn"
 	StoryCues.linked = StoryCues.prologue_on_join
+	if _capture_path != "" and "--vista-porto" in OS.get_cmdline_user_args():
+		StoryCues.prologue_on_join = false
 	CervoSystem.island_gate = StoryCues.linked
 	_chapter = MatchAssembler.install_chapter(_server.session, null, proof)
 	print("Servidor ouvindo em %s:%d (versão %s)" % [bind_address, _server.bound_port, GameConst.PROTOCOL_VERSION])
@@ -236,6 +239,8 @@ func _on_welcomed(welcome: Dictionary) -> void:
 	_bridge.set_local_id(str(welcome.get("player_id", "")))
 	_echo_fx.local_player_id = str(welcome.get("player_id", ""))
 	_remote.setup(str(welcome.get("player_id", "")))
+	if bool(welcome.get("resumed",false)):
+		EventBus.room_changed.emit(str(welcome.get("room_id",GameConst.PROOF_ROOM_ID)))
 	print("Entrou na partida %s como %s (sala %s)" % [welcome.get("match_id", ""), welcome.get("player_id", ""), welcome.get("room_id", "")])
 	if _reconnect_demo and not _demo_dropped:
 		_drop_in = DEMO_DROP_AFTER
@@ -276,9 +281,12 @@ func _build_chapter_presentation() -> void:
 	_temple = temple
 	add_child(temple)
 	var arena := CervoPresenter.new()
+	_arena_visual = arena
 	add_child(arena)
 	if scene_file_path == "res://main.tscn":
-		var salas := {GameConst.PROOF_ROOM_ID: _presenter.get_parent(), GameConst.TRAINING_ROOM_ID: training,
+		var enseada := preload("res://world/ilhas/enseada_viva.gd").new()
+		add_child(enseada)
+		var salas := {enseada.Dados.ID:enseada,GameConst.PROOF_ROOM_ID: _presenter.get_parent(), GameConst.TRAINING_ROOM_ID: training,
 			GameConst.TEMPLE_ROOM_ID: temple, GameConst.CERVO_ROOM_ID: arena}
 		var mostrar := func(id: String) -> void:
 			if salas.has(id):
@@ -286,9 +294,25 @@ func _build_chapter_presentation() -> void:
 					salas[sala_id].visible = id == sala_id
 		EventBus.room_changed.connect(mostrar)
 		mostrar.call(GameConst.PROOF_ROOM_ID)
-		for piso in [training.get_child(0), temple.get_child(0), arena.get_child(0)]:
-			piso.material_override = RenderMaterials.load_material(RenderMaterials.TEMPLE_FLOOR)
+		training.get_child(0).material_override = RenderMaterials.load_material(RenderMaterials.HARBOR_PIER)
+		temple.get_child(0).material_override = RenderMaterials.load_material(RenderMaterials.TEMPLE_FLOOR)
+		arena.get_child(0).material_override = RenderMaterials.load_material(RenderMaterials.HARBOR_GRASS)
+		for grupo in salas:
+			if grupo == enseada.Dados.ID:
+				continue
+			var costa := preload("res://world/ilhas/costas.gd").new()
+			salas[grupo].add_child(costa)
+			match grupo:
+				GameConst.PROOF_ROOM_ID: costa.porto()
+				GameConst.TRAINING_ROOM_ID: costa.treino()
+				GameConst.TEMPLE_ROOM_ID: costa.templo()
+				GameConst.CERVO_ROOM_ID: costa.clareira(arena)
+		var guia := preload("res://client/player/guia_passagens.gd").new()
+		guia.jogador = _local
+		guia.prova = _presenter
+		add_child(guia)
 		arena.use_model(load(CervoModelView.MODEL_PATH) as PackedScene)
+		arena.montar_mare()
 	add_child(RewardSummaryBridge.new())
 	# --- Integração do Ato I: relógio do eclipse, ordem dos capítulos e céu (estados do eclipse) ---
 	add_child(Ato1StoryDirector.new())
@@ -354,11 +378,13 @@ func _build_feedback() -> void:
 	add_child(music)
 	music.set_area("entrada")
 	EventBus.room_changed.connect(func(room_id: String) -> void:
-		music.set_area("port" if room_id == GameConst.TRAINING_ROOM_ID else "entrada"))
+		music.set_area("port" if room_id in [GameConst.TRAINING_ROOM_ID,preload("res://shared/enseada.gd").ID] else "entrada"))
 
 
 ## Nó 3D de um id que os sinais citam: o boneco de treino ou o próprio jogador. Outros: null.
 func _node_for_id(id: String) -> Node3D:
+	if id == AiCervoDaMare.BOSS_ID and is_instance_valid(_arena_visual):
+		return _arena_visual.corpo()
 	if id == TrainingPresenter.TRAINING_DUMMY_ID and _training != null:
 		return _training.dummy_node()
 	if _local != null and id == _local.player_id:

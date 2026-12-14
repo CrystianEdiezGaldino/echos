@@ -68,8 +68,9 @@ func test_roll_flips_and_tucks_the_body_with_glow() -> void:
 		sim.apply_command({})
 	view.apply_sim(sim)
 	view._process(0.0)
+	check_eq(view.current_clip, "rolamento", "rolar toca o clipe rolamento (a cambalhota é do clipe)")
 	var up := view.body_transform().basis.y
-	check(up.normalized().z > 0.5, "cabeça já passou para a frente (cambalhota)")
+	check(up.normalized().y > 0.9, "corpo não gira por código por cima do clipe")
 	check((view.get_node("Corpo/BrilhoEsquiva") as Node3D).visible, "brilho durante a invulnerabilidade")
 	for i in 6:
 		sim.apply_command({})
@@ -93,7 +94,7 @@ func test_finisher_spins_the_whole_body() -> void:
 	spin.swing_left = GameConst.BASIC_SWING_TIME * 0.5
 	view.apply_sim(spin)
 	view._process(0.0)
-	check(view.body_transform().origin.y > PlayerView.PIVOT_HEIGHT + 0.1, "pulinho no giro final")
+	check(absf(view.body_transform().origin.y - PlayerView.PIVOT_HEIGHT) < 0.01, "sem pulinho por código: o clipe do golpe faz o giro")
 	view.free()
 
 

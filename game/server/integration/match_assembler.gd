@@ -44,7 +44,8 @@ static func install_chapter(session: NetSession, progression: ProgressionService
 	session.register_system(cervo)
 	session.player_left.connect(cervo.on_player_left)
 	var story := StoryCues.new(session, missions)
-	return {"training": training, "missions": missions, "temple": temple, "cervo": cervo, "story": story,
+	var farol := preload("res://server/integration/enseada_system.gd").new(session)
+	return {"farol":farol,"training": training, "missions": missions, "temple": temple, "cervo": cervo, "story": story,
 		"proof": proof}
 
 

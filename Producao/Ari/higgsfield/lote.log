@@ -1,0 +1,91 @@
+== vendaval_golpe_2
+HF_JOB 64eebb0d-3399-4797-a14e-a5dfc34276e3 creditos 0.1 saldo 100.74
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\vendaval_golpe_2.blend <Vector (1.0000, 38.0000)>
+== vendaval_golpe_3
+HF_JOB a5607d9c-a0b4-4eea-988a-0729b5f84cd9 creditos 0.1 saldo 100.54
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\vendaval_golpe_3.blend <Vector (1.0000, 38.0000)>
+== vendaval_golpe_4
+HF_JOB 6da83fa2-3b3f-4de0-b0aa-fd11e3c57bd4 creditos 0.1 saldo 100.34
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\vendaval_golpe_4.blend <Vector (1.0000, 44.0000)>
+== vendaval_aereo
+HF_JOB eb77e4d4-f7f8-48c4-94e5-45f312666b27 creditos 0.1 saldo 100.14
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\vendaval_aereo.blend <Vector (1.0000, 36.0000)>
+== vendaval_dash_golpe
+HF_JOB bfc83787-8fa0-4bdb-824c-b6d843fdc4f9 creditos 0.1 saldo 100.04
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\vendaval_dash_golpe.blend <Vector (1.0000, 38.0000)>
+== vendaval_contra
+HF_JOB c0f22399-cb53-4937-9ea1-cd7c31d12195 creditos 0.1 saldo 99.94
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\vendaval_contra.blend <Vector (1.0000, 38.0000)>
+== vendaval_conjurar
+HF_JOB d9a3e55f-e7c6-4a3e-bf5c-cf46702a94de creditos 0.1 saldo 99.84
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\vendaval_conjurar.blend <Vector (1.0000, 42.0000)>
+== mare_golpe_1
+HF_JOB c7be0e3c-7646-400c-a7b5-1a982d1de9e8 creditos 0.1 saldo 99.74
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\mare_golpe_1.blend <Vector (1.0000, 40.0000)>
+== mare_golpe_2
+HF_JOB 16031c69-ba15-4465-87c9-6d1dc87d5c60 creditos 0.1 saldo 99.64
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\mare_golpe_2.blend <Vector (1.0000, 42.0000)>
+== mare_golpe_3
+HF_JOB 08c59a2c-c8ff-4a39-9db2-5608c10cdff8 creditos 0.1 saldo 99.54
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\mare_golpe_3.blend <Vector (1.0000, 44.0000)>
+== mare_aereo
+HF_JOB 7631cbbd-837c-407f-b662-b757d739da85 creditos 0.1 saldo 99.44
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\mare_aereo.blend <Vector (1.0000, 36.0000)>
+== mare_dash_golpe
+HF_JOB 55f9d6e1-68e8-435b-9102-b7c60134079e creditos 0.1 saldo 99.34
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\mare_dash_golpe.blend <Vector (1.0000, 40.0000)>
+== mare_contra
+HF_JOB 42bbd11a-23df-4325-a57d-c2a9b7aba25c creditos 0.1 saldo 99.24
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\mare_contra.blend <Vector (1.0000, 40.0000)>
+== mare_conjurar
+HF_JOB c7a56548-b793-4bc8-bc94-a83de5e8acbb creditos 0.1 saldo 99.04
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\mare_conjurar.blend <Vector (1.0000, 44.0000)>
+== brasa_golpe_1
+HF_JOB 5819c992-94c1-4073-bbce-3d924af6497a creditos 0.1 saldo 98.94
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\brasa_golpe_1.blend <Vector (1.0000, 36.0000)>
+== brasa_golpe_2
+higgsfield._exceptions.HiggsfieldError: Request failed with status 524
+== brasa_golpe_3
+higgsfield._exceptions.HiggsfieldError: Request failed with status 503
+== brasa_golpe_4
+ModuleNotFoundError: No module named 'httpx'
+HF_SEM_WHEELS
+ModuleNotFoundError: No module named 'httpx'
+HF_SEM_WHEELS
+ModuleNotFoundError: No module named 'httpx'
+HF_SEM_WHEELS
+ModuleNotFoundError: No module named 'httpx'
+HF_SEM_WHEELS
+== brasa_aereo
+ModuleNotFoundError: No module named 'httpx'
+HF_SEM_WHEELS
+ModuleNotFoundError: No module named 'higgsfield'
+ModuleNotFoundError: No module named 'higgsfield'
+Error: [Errno 2] No such file or directory: 'C:\\Users\\Administrador\\AppData\\Roaming\\Blender Foundation\\Blender\\5.1\\extensions\\.local\\lib\\python3.13\\site-packages\\blmcp\\data\\api\\bpy.types.NodeTreeInterfaceSocketFloatPercentage.rst'
+== brasa_dash_golpe
+higgsfield._exceptions.HiggsfieldError: Request failed with status 503
+== brasa_contra
+higgsfield._exceptions.HiggsfieldError: Request failed with status 503
+== brasa_conjurar
+higgsfield._exceptions.HiggsfieldError: Request failed with status 503
+== rolamento
+higgsfield._exceptions.HiggsfieldError: Request failed with status 503
+== dash
+higgsfield._exceptions.HiggsfieldError: Request failed with status 503
+== pulo_inicio
+higgsfield._exceptions.HiggsfieldError: Request failed with status 503
+== pulo_ar
+higgsfield._exceptions.HiggsfieldError: Request failed with status 503
+== pulo_pouso
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Administrador\\AppData\\Roaming\\Blender Foundation\\Blender\\5.1\\extensions\\.local\\lib\\python3.13\\site-packages\\pywin32-312.dist-info\\RECORD'
+ModuleNotFoundError: No module named 'httpx'
+HF_SEM_WHEELS
+ModuleNotFoundError: No module named 'six'
+ModuleNotFoundError: No module named 'six'
+== reacao_golpe
+ModuleNotFoundError: No module named 'six'
+ModuleNotFoundError: No module named 'six'
+== guarda
+ModuleNotFoundError: No module named 'six'
+ModuleNotFoundError: No module named 'six'
+JOBS_ENVIADOS 29

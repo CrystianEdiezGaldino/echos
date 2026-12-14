@@ -30,6 +30,7 @@ var last_hitstop := 0.0               # para testes e diagnóstico
 var last_shake := 0.0
 var _since_swing := 99.0
 var _last_swing_index := -1
+var _swing_move: ComboMove = null     # golpe de combo deste swing (pausa e tremor vêm do arquivo); null = básico
 var _recoils: Dictionary = {}         # nó -> {basis, axis, angle, t}
 
 
@@ -45,11 +46,20 @@ func _ready() -> void:
 		add_child(sfx)
 	if audio == null:
 		audio = get_node_or_null("/root/AudioDirector")
+	if not EventBus.ability_used.is_connected(_tecnica):
+		EventBus.ability_used.connect(_tecnica)
 	if not EventBus.combat_result.is_connected(_on_combat_result):
 		EventBus.combat_result.connect(_on_combat_result)
 
 
+func _tecnica(caster: String, _id: String, _origem: Vector3, _direcao: Vector3) -> void:
+	if local != null and caster == local.player_id and view != null:
+		view.iniciar_conjurar()
+
+
 func _exit_tree() -> void:
+	if EventBus.ability_used.is_connected(_tecnica):
+		EventBus.ability_used.disconnect(_tecnica)
 	if EventBus.combat_result.is_connected(_on_combat_result):
 		EventBus.combat_result.disconnect(_on_combat_result)
 
@@ -103,7 +113,8 @@ func on_motion(kind: String, data: Dictionary) -> void:
 func _on_swing(index: int, pos: Vector3, yaw: float) -> void:
 	_since_swing = 0.0
 	_last_swing_index = index
-	fx.swing_arc(pos, yaw, index)
+	_swing_move = _combo_move_of(index)
+	fx.swing_arc(pos, yaw, index, local.prediction.sim.height if local != null else 0.0)
 	_play(SFX_SWING_FINISH if index == GameConst.BASIC_CHAIN.size() - 1 else SFX_SWING, pos)
 
 
@@ -118,6 +129,10 @@ func _on_denied(what: String) -> void:
 func _on_combat_result(result: String, target_id: String, source_id: String) -> void:
 	if local == null or local.player_id == "":
 		return
+	if result == "guarded" and target_id == local.player_id and view != null:
+		view.bloqueio = 0.18
+	if result == "hit" and target_id == local.player_id and view != null:
+		view.reagir()
 	if result == "dodged" and target_id == local.player_id and view != null:
 		fx.dodge_spark(view.global_position)
 		return
@@ -135,6 +150,9 @@ func on_local_hit(target_id: String) -> void:
 	if not from_swing:
 		last_hitstop = 0.0
 		last_shake = GameConst.HIT_SHAKE * 0.5
+	elif _swing_move != null:
+		last_hitstop = _swing_move.hitstop
+		last_shake = _swing_move.trauma
 	if view != null and last_hitstop > 0.0:
 		view.hold(last_hitstop)
 	if camera_rig != null and camera_rig.has_method("add_shake"):
@@ -142,6 +160,11 @@ func on_local_hit(target_id: String) -> void:
 	_play(SFX_HIT, view.global_position if view != null else Vector3.INF)
 	var target := _node_of(target_id)
 	if target != null:
+		if view != null and fx != null and from_swing:
+			var centro := target.global_position
+			var direcao := (view.global_position-centro).slide(Vector3.UP).normalized()
+			centro.y = view.global_position.y + view.height + 1.22
+			fx.impacto(centro+direcao*0.5,finisher)
 		recoil(target, RECOIL_FINISH_ANGLE if finisher else RECOIL_ANGLE)
 
 
@@ -169,6 +192,13 @@ func _step_recoils(delta: float) -> void:
 		if k >= 1.0:
 			(target as Node3D).basis = r["basis"]
 			_recoils.erase(target)
+
+
+## Golpe do combo da afinidade para o índice que acabou de sair (null sem combo).
+func _combo_move_of(index: int) -> ComboMove:
+	if local == null or view == null:
+		return null
+	return ComboClips.move_for(view.affinity, local.prediction.sim.attack_kind, index)
 
 
 func _node_of(id: String) -> Node3D:

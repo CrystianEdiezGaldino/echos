@@ -185,7 +185,9 @@ func test_defeat_during_charge_cancels_everything() -> void:
 	check_eq(cleared.size(), 1, "aviso desfeito")
 	check_eq(cleared[0]["id"], w["id"], "o aviso certo")
 	check_eq(cleared[0]["reason"], "cancelled", "motivo")
-	var lib := AiTestUtil.of_type(ev, "liberation")
+	check_eq(AiTestUtil.of_type(ev, "calm_ready").size(),1,"aguarda o gesto final")
+	check(not b.bell_enabled and b.is_calming(),"sino ainda bloqueado")
+	var lib := AiTestUtil.of_type(b.release(), "liberation")
 	check_eq(lib.size(), 1, "libertação")
 	check_eq(lib[0]["antlers"], "blue", "galhadas azuis")
 	check(b.bell_enabled, "sino habilitado")
@@ -202,6 +204,8 @@ func test_defeat_in_phase3_between_charges_stops_second() -> void:
 	var ev := b.take_damage(b.hp)
 	check_eq(AiTestUtil.of_type(ev, "warning_cleared").size(), 1, "primeiro cancelado")
 	check_eq(AiTestUtil.run_for(b, 10.0, ts).size(), 0, "segunda investida não existe")
+	check(b.is_calming(),"parado até o gesto")
+	b.release()
 	check_eq(b.snapshot()["antlers"], "blue", "snapshot azul")
 
 
@@ -211,7 +215,10 @@ func test_defeat_in_recovery_and_dead_boss_ignores_damage() -> void:
 	AiTestUtil.run_for(b, 1.3, [_person()])  # executou, em recuperação
 	var ev := b.take_damage(b.hp)
 	check(AiTestUtil.of_type(ev, "warning_cleared").is_empty(), "nada pendente a desfazer")
-	check_eq(AiTestUtil.of_type(ev, "liberation").size(), 1, "libertação")
+	check_eq(AiTestUtil.of_type(ev, "liberation").size(),0,"sem liberação automática")
+	check(b.take_damage(10).is_empty(),"calmo ignora dano")
+	check_eq(AiTestUtil.of_type(b.release(),"liberation").size(),1,"libertação única")
+	check(b.release().is_empty(),"repetir não concede duas vezes")
 	check(b.take_damage(10).is_empty(), "morto ignora dano")
 
 

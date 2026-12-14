@@ -33,6 +33,8 @@ func on_event(kind: String, data: Dictionary) -> void:
 		"gate_state_changed":
 			EventBus.gate_state_changed.emit(str(data.get("gate_id", "")), bool(data.get("open", false)),
 				bool(data.get("locked", false)))
+		"farol_estado":
+			EventBus.farol_estado.emit(int(data.get("valor",0)))
 		"room_changed":
 			EventBus.room_changed.emit(str(data.get("room_id", "")))
 		"danger_warning":
@@ -95,6 +97,10 @@ func on_event(kind: String, data: Dictionary) -> void:
 		"cervo_liberated":
 			EventBus.cervo_liberated.emit(str(data.get("boss_id", "")), str(data.get("antlers", "")),
 				bool(data.get("head_lowered", false)))
+		"boss_calmed":
+			EventBus.boss_calmed.emit(str(data.get("boss_id", "")))
+		"objective_changed":
+			EventBus.objective_changed.emit(str(data.get("text", "")))
 		"room_retry":
 			EventBus.arena_retry.emit(bool(data.get("clock_continues", false)))
 		"arena_defeat":

@@ -1,0 +1,16 @@
+== pulo_inicio
+HF_JOB d338c883-7005-4740-9c4e-cf013161ac90 creditos 0.1 saldo 95.34
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\pulo_inicio.blend <Vector (1.0000, 22.0000)>
+== pulo_ar
+HF_JOB 1189144a-2264-4544-a3e5-ce693a6af459 creditos 0.1 saldo 95.24
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\pulo_ar.blend <Vector (1.0000, 40.0000)>
+== pulo_pouso
+HF_JOB 36aab997-5e8e-4990-bfdd-6dd8157e721a creditos 0.1 saldo 95.14
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\pulo_pouso.blend <Vector (1.0000, 26.0000)>
+== reacao_golpe
+HF_JOB 0690004a-d299-4806-bdf3-7323565b60ff creditos 0.1 saldo 95.04
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\reacao_golpe.blend <Vector (1.0000, 34.0000)>
+== guarda
+HF_JOB 8c842328-66ba-49bb-81bf-9851cf1a1f3a creditos 0.1 saldo 94.94
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\guarda.blend <Vector (1.0000, 50.0000)>
+JOBS_ENVIADOS 5

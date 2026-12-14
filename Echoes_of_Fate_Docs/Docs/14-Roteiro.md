@@ -427,3 +427,22 @@ O que a história pede do código e dos dados. Cada item vai para a frente dona 
 | 21 | Água rasa visual na fase do anel do Cervo, deixando só a placa lateral seca. Objetivo de gesto final com E ao acalmar o Cervo e a Garça | A fase muda o espaço, e acalmar é um gesto | IA, Render, Interface |
 | 22 | Conchas que falam devolvidas aos donos no epílogo | Motivo para andar pelo porto no amanhecer | Missões e NPCs |
 | 23 | Opcional, depois dos créditos: "Refazer com o eco" no farol, em que salas já resolvidas ganham meta de menos passos, nunca de tempo | Pico para quem quer, sem pressa | Interface, Persistência |
+
+### Estado das mudanças 18 a 23 (14/12/2026)
+
+Todas já estão no código, ligadas só na cena de teste. A cena de produção recebe cada uma quando o criador aprovar.
+
+| Nº | Onde está | Cenário |
+|---|---|---|
+| 18 | `client/render/render_bell_wash.gd` e `art/shaders/fx_lavagem_sino.gdshader`. A cura é parcial e deixa um véu fraco no horizonte. Os quadros fixos e os marcos de horizonte das ilhas estão em `world/marcos/` | `sino_lavagem`, `quadros_ilhas` |
+| 19 | `client/ui/world/ui_echo_hint.gd` (ícone do V no mundo) e pulso de contato do eco na placa | `eco_dica` |
+| 20 | K2b · placa de eco guardando a concha da piscina (`server/integration/puzzle_concha_guardada.gd`, concha da marisqueira) | `puzzle_concha_guardada` |
+| 21 | O Cervo e a Garça acalmam a zero PV, e o jogador segura E por 2,5 s para libertar. A água rasa sobe na fase do anel, e a linha de maré marca a arena | `chefe_cervo`, `chefe_garca` |
+| 22 | Donos das conchas esperam no porto no amanhecer (`concha_devolucao.gd`) | `epilogo_conchas` |
+| 23 | "Refazer com o eco": meta de passos, nunca de tempo (`refazer_eco.gd`, `refazer_marcas.gd`) | `refazer_eco` |
+
+Junto com o estudo:
+- Nilo fala na entrada da ponte quebrada: uma legenda com o problema e sem a solução (`server/integration/ponte_nilo.gd`).
+- O teste `test_ritmo` garante que nenhuma narração passa de 60 s.
+- Os 12 gestos da Ari foram feitos no Higgsfield (`art/models/ari/Ari_gestos.glb`).
+- As peças de cenário remodeladas estão em `art/world/cenario_v2/` (cenário `cenarios_v2`).

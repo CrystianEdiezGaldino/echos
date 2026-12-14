@@ -12,7 +12,10 @@ static var _counter := 0
 
 static func new_dir() -> String:
 	_counter += 1
-	return "user://test_runs/store_%d_%d_%d" % [Time.get_unix_time_from_system(), Time.get_ticks_usec(), _counter]
+	var base := OS.get_environment("ECHO_TEST_DIR")
+	if not base.is_absolute_path():
+		base = "user://test_runs"
+	return base.path_join("store_%d_%d_%d" % [Time.get_unix_time_from_system(), Time.get_ticks_usec(), _counter])
 
 
 ## Serviço novo sobre a pasta. Contas "acc1" e "acc2" com um personagem cada.

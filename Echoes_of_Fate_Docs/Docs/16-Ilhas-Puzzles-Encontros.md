@@ -87,6 +87,7 @@ Encontros: nenhum (roteiro: o farol é a casa da campanha).
 |---|---|---|---|---|---|
 | K1 | Três conchas do sino | Novo · `puzzle_concha_que_fala` | E perto de cada uma das três conchas do grupo `sino` toca a lembrança (legenda) e registra no diário. Ao ouvir as três, a areia vibra no rumo das Falésias | 4 min | Obrigatório |
 | K2 | Conchas que contam | Desenho (mesmo componente) | Doze conchas opcionais, grupo vazio. Vozes de gente de Orla. Sem cenário próprio (a cena mostra uma) | 6 min | Opcional |
+| K2b | Concha da piscina | Novo · `puzzle_concha_guardada` | Uma das doze conchas (marisqueira) fica numa piscina de maré atrás de uma grade de placa de eco. Grave o eco na placa, atravesse nos 4 s e ouça a concha com E | 1 min | Opcional |
 | K3 | Vapor na poça | Desenho | Brasa sobre alvo molhado cria vapor. Usa habilidades existentes, sem componente novo | 1 min | Opcional |
 
 Encontros: `praia_dos_corais` (2 Caranguejos Corais, início), `piscinas_de_mare` (2 Caramujos e 1 Siri de Sal, disparado quando a praia acaba), `ecos_da_ultima_area` (2 Ecos Perdidos, disparado por `ultima_area`). Os três são obrigatórios.
@@ -151,7 +152,7 @@ Os gatilhos de encontro usam estes nomes. Quem dispara é a frente das ilhas, qu
 ## Implementação e testes (esta frente)
 
 - Servidor: `server/integration/` (componentes acima). Testes: `tests/puzzles/` (regras, placa dupla, plataforma, vento, conchas, ordem) e `tests/encounters/` (dados de cada ilha, diretor, conclusão, cenários).
-- Cena de teste: `tests/cenas/cenarios/puzzle_*.gd` (C2, S1, B1, K1, T2, L1, L2, G2) e `encontro_*.gd` (cais, templo, ponte, costa, falésias, forja). Comando: `godot --path game res://tests/cenas/cena_teste.tscn -- --cenario=<nome>`.
+- Cena de teste: `tests/cenas/cenarios/puzzle_*.gd` (C2, S1, B1, K1, K2b, T2, L1, L2, G2) e `encontro_*.gd` (cais, templo, ponte, costa, falésias, forja). Comando: `godot --path game res://tests/cenas/cena_teste.tscn -- --cenario=<nome>`.
 - Sem cenário nesta entrega: D1, S2, F2, K2, K3, L3, N1, F1 e G1, e os existentes (C1, T1, B2). Os desenhos entram quando a frente das ilhas pedir.
 - Sem encontro: sino, farol e ninho (o roteiro não põe inimigo comum neles).
 

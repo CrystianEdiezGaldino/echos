@@ -1,0 +1,20 @@
+{
+  "affinity": "brasa",
+  "name": "Brasa",
+  "rules": {
+    "counter_window": 0.5,
+    "dash_follow_window": 0.35,
+    "mark_explode_coef": 0.8,
+    "technique_lock_cut": 0.12,
+    "technique_bonus": 0.1
+  },
+  "chain": [
+    {"clip": "brasa_golpe_1", "time": 0.40, "coef": 0.80, "shape": "cone", "range": 2.6, "arc": 90, "lunge": 0.30, "hitstop": 0.05, "trauma": 0.15},
+    {"clip": "brasa_golpe_2", "time": 0.40, "coef": 0.90, "shape": "cone", "range": 2.6, "arc": 90, "lunge": 0.30, "hitstop": 0.05, "trauma": 0.15},
+    {"clip": "brasa_golpe_3", "time": 0.40, "coef": 1.00, "shape": "cone", "range": 2.8, "arc": 90, "lunge": 0.35, "hitstop": 0.06, "trauma": 0.18},
+    {"clip": "brasa_golpe_4", "time": 0.60, "coef": 0.82, "shape": "circle", "radius": 1.8, "offset": 1.0, "mark": 3.0, "lunge": 0.40, "hitstop": 0.10, "trauma": 0.25}
+  ],
+  "air": {"clip": "brasa_aereo", "time": 0.45, "coef": 0.90, "shape": "cone", "range": 2.4, "arc": 120, "lunge": 0.20, "hitstop": 0.05, "trauma": 0.18},
+  "dash": {"clip": "brasa_dash_golpe", "time": 0.45, "coef": 1.00, "shape": "cone", "range": 2.8, "arc": 90, "mark": 2.0, "lunge": 0.40, "hitstop": 0.06, "trauma": 0.20},
+  "counter": {"clip": "brasa_contra", "time": 0.50, "coef": 1.30, "shape": "cone", "range": 2.8, "arc": 120, "mark": 3.0, "lunge": 0.30, "hitstop": 0.10, "trauma": 0.30}
+}

@@ -201,6 +201,7 @@ func test_first_toll_sends_sky_two_and_salvia_topic() -> void:
 
 func test_cervo_mask_fall_asks_for_narration_cap3() -> void:
 	var rig := _open(107)
+	rig.fixed_dt = 1.0 / 60.0   # tempo fixo por quadro: o gesto recebe sempre os mesmos passos
 	var ari := rig.add_client("Ari")
 	var bram := rig.add_client("Bram")
 	check(await rig.wait_all_ready(CONNECT_SECONDS), "entrada na partida")
@@ -213,6 +214,19 @@ func test_cervo_mask_fall_asks_for_narration_cap3() -> void:
 		session.move_player_to_room(c.player_id(), GameConst.CERVO_ROOM_ID, FAR_SPOT)
 	await rig.pump_for(SETTLE_SECONDS)
 	cervo.world.get_combatant(CervoSystem.BOSS_ID).hp = 0.0
+	await rig.pump_until(CONNECT_SECONDS, func() -> bool: return ari.count("boss_calmed")>0)
+	check_eq(ari.count("cervo_liberated"),0,"a máscara continua presa até o gesto")
+	var alvo := session.interactions.get_target(CervoSystem.RELEASE_ID)
+	if alvo.is_empty():
+		check(false,"a máscara deve aceitar interação")
+		rig.close()
+		return
+	session.reposition_player(pid,alvo["position"],0.0)
+	var gesto := func(step: int) -> bool:
+		if step == 5:
+			ari.queue_intent("interact")
+		return step > 5+ceili(GameConst.CHEFE_RELEASE_HOLD_TIME/GameConst.SIM_DT)+10
+	await rig.run(CONNECT_SECONDS,gesto)
 	await rig.pump_until(CONNECT_SECONDS, func() -> bool: return missions.run_flag("bell_unlocked"))
 	await rig.pump_for(SETTLE_SECONDS)
 	check(ari.count("narration_requested") >= 1 and str(ari.last("narration_requested").get("topic_id", "")) == "cap3_cervo", "a máscara caída pede a narração cap3_cervo")

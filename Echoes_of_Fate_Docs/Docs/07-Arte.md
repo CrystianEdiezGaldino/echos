@@ -46,6 +46,16 @@ O elenco e o bestiário orientam o desenho expressivo, com mãos e pés legívei
 - Um grão de papel em tela cheia é opcional e precisa de chave para desligar.
 - Limitar bloom a símbolos ativos.
 
+### Linha de estilo para gerar imagens
+
+Para manter um conjunto inteiro com cara de uma pintura só, toda geração de imagem termina com a mesma frase. Vale para Higgsfield, Tripo, a forja ou qualquer outro gerador. A ideia vem da [referência Beaconsworn](../../Producao/Referencias/Beaconsworn/README.md). Os geradores entendem melhor em inglês:
+
+> hand-painted watercolor on warm cream paper, restrained diluted washes, visible paper grain, pigment pooling at the edges of each shape, fine broken sepia linework, two soft shadow steps in diluted indigo-violet, muted palette of cream, khaki, denim blue and lilac stone, no pure black, no pure white, saturated color only in small game signals, highly detailed
+
+- **Personagens e chefes:** repintar o T-pose do esqueleto de animação na mesma pose e enquadramento, em vista frontal ortográfica, com dedos separados, mãos vazias, luz chapada e fundo cinza liso. Depois de passar para 3D, transferir os pesos do manequim em vez de refazer o rig.
+- **Telhas de chão e parede:** vista ortográfica sem perspectiva, luz chapada, sem sombra, sem objetos e sem texto, com bordas que emendam.
+- **Sprites e peças soltas:** fundo liso, peças afastadas numa folha só e recorte por script.
+
 ## Composição
 
 Seguir os três modos de câmera do capítulo 04. Na vista de cima, usar inclinação de 55°, campo vertical de 40° e avatar com 9–12% da altura da tela, 7–9% no chefe, como na referência de ângulo enviada pelo criador. Nesse ângulo o chão pintado ocupa a maior parte do quadro, então calçamento, grama, lajes e degraus carregam a composição. Suavizar seguimento em 0,15 s. Dissolver telhados que bloqueiem o herói. Conservar espaço para ver o chão além dos alvos.

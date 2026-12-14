@@ -124,3 +124,45 @@ Uma técnica de Brasa em alvo molhado consome a marca e gera vapor de 0,6× em r
 4. Preservar vida, mana, vigor, recargas, inimigos, saque, relógio e aliados. Repor cargas ao entrar numa nova sala ou reiniciar um desafio. A placa de treino recarrega quando a grade fecha. Remover ecos ao trocar de sala.
 
 **Exemplo de teste.** Segure a placa por 4 s, use V e corra os 12 m até a grade em cerca de 2,2 s. Ao cruzar, a trava abre para todos. Uma falha retorna o jogador à borda. A ponte se recompõe por animação de cenário acionada pela trava.
+
+## Combos por afinidade
+
+Cada afinidade tem a sua corrente de golpes básicos, um golpe no ar, um golpe de dash e um contra-golpe. Os números vêm de `game/shared/data/combos/<afinidade>.json`, que o servidor e a previsão do cliente leem. O dano de cada golpe é `dano = poder × coeficiente × 100 / (100 + defesa)`. O DPS de cada corrente fica em 2,4 (dentro de 10% entre as três afinidades), e o teste `test_combo_data` prova isso.
+
+Regras comuns: contra-golpe vale por 0,5 s depois de uma esquiva de verdade; o golpe logo após o dash vale por 0,35 s; uma técnica usada dentro da janela do combo corta 0,12 s da recuperação do básico e dá +10% de dano no próximo golpe. Nenhuma das doze técnicas muda.
+
+### Vendaval (Aria)
+
+| Golpe | Clipe | Tempo (s) | Coef. | Forma | Avanço (m) | Efeito |
+|---|---|---|---|---|---|---|
+| 1 | `vendaval_golpe_1` | 0.25 | 0.65 | cone 2.8 m, 100° | 0.25 | - |
+| 2 | `vendaval_golpe_2` | 0.25 | 0.7 | cone 2.8 m, 100° | 0.25 | - |
+| 3 | `vendaval_golpe_3` | 0.25 | 0.75 | cone 3.0 m, 110° | 0.3 | - |
+| 4 | `vendaval_golpe_4` | 0.5 | 0.9 | linha 3.6 m, largura 1.2 m | 0.4 | empurra 1.5 m |
+| Ar | `vendaval_aereo` | 0.45 | 0.8 | cone 2.6 m, 140° | 0.2 | - |
+| Dash | `vendaval_dash_golpe` | 0.4 | 0.9 | linha 3.2 m, largura 1.4 m | 0.5 | - |
+| Contra | `vendaval_contra` | 0.4 | 1.2 | cone 3.0 m, 120° | 0.3 | empurra 1.0 m |
+
+### Maré (Bram)
+
+| Golpe | Clipe | Tempo (s) | Coef. | Forma | Avanço (m) | Efeito |
+|---|---|---|---|---|---|---|
+| 1 | `mare_golpe_1` | 0.6 | 1.35 | cone 3.0 m, 140° | 0.2 | - |
+| 2 | `mare_golpe_2` | 0.6 | 1.45 | cone 3.0 m, 140° | 0.2 | - |
+| 3 | `mare_golpe_3` | 0.9 | 2.24 | círculo de raio 3.4 m, 1.6 m à frente | 0.5 | molhado 4.0 s |
+| Ar | `mare_aereo` | 0.6 | 1.2 | círculo de raio 2.2 m, 0.0 m à frente | 0.0 | - |
+| Dash | `mare_dash_golpe` | 0.6 | 1.4 | cone 3.0 m, 120° | 0.6 | molhado 2.0 s |
+| Contra | `mare_contra` | 0.7 | 1.8 | círculo de raio 3.0 m, 1.2 m à frente | 0.0 | molhado 4.0 s |
+
+### Brasa (Íris)
+
+| Golpe | Clipe | Tempo (s) | Coef. | Forma | Avanço (m) | Efeito |
+|---|---|---|---|---|---|---|
+| 1 | `brasa_golpe_1` | 0.4 | 0.8 | cone 2.6 m, 90° | 0.3 | - |
+| 2 | `brasa_golpe_2` | 0.4 | 0.9 | cone 2.6 m, 90° | 0.3 | - |
+| 3 | `brasa_golpe_3` | 0.4 | 1.0 | cone 2.8 m, 90° | 0.35 | - |
+| 4 | `brasa_golpe_4` | 0.6 | 0.82 | círculo de raio 1.8 m, 1.0 m à frente | 0.4 | marca 3.0 s |
+| Ar | `brasa_aereo` | 0.45 | 0.9 | cone 2.4 m, 120° | 0.2 | - |
+| Dash | `brasa_dash_golpe` | 0.45 | 1.0 | cone 2.8 m, 90° | 0.4 | marca 2.0 s |
+| Contra | `brasa_contra` | 0.5 | 1.3 | cone 2.8 m, 120° | 0.3 | marca 3.0 s |
+

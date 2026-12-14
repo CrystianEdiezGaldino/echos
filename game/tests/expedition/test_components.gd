@@ -62,6 +62,7 @@ func test_altar_acende_so_com_evento() -> void:
 	check(not a.lit, "apagado")
 	EventBus.altar_state_changed.emit("altar_1", true)
 	check(a.lit, "aceso")
+	check_eq(a.spiral_color(), GameConst.COLOR_TIME, "altar aceso é dourado (por onde eu vou), não ciano")
 
 
 func test_sino_marcador_dourado_so_quando_habilitado() -> void:

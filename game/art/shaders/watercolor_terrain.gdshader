@@ -31,11 +31,30 @@ void vertex() {
 	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 }
 
+uniform bool enseada = false;
+float trilha(vec2 p, vec2 a, vec2 b) {
+	vec2 v = b-a;
+	return length(p-a-v*clamp(dot(p-a,v)/dot(v,v),0.0,1.0));
+}
 void fragment() {
 	vec2 uv_a = world_xz * uv_scale_a;
 	vec2 uv_b = world_xz * uv_scale_b;
 	float t = wc_fbm(world_xz * mix_noise_scale);
 	float mask = smoothstep(1.0 - mix_amount - 0.08, 1.0 - mix_amount + 0.08, t);
+	if (enseada) {
+		vec2 p = world_xz-vec2(80.0,0.0);
+		float d = abs(p.x + sin(p.y*0.37)*1.1);
+		d = min(d,trilha(p,vec2(0.,12.),vec2(-20.,8.)));
+		d = min(d,trilha(p,vec2(-20.,8.),vec2(-14.,-12.)));
+		d = min(d,trilha(p,vec2(-14.,-12.),vec2(0.,-14.)));
+		d = min(d,trilha(p,vec2(0.,-14.),vec2(16.,-11.)));
+		d = min(d,trilha(p,vec2(16.,-11.),vec2(19.,-3.)));
+		d = min(d,trilha(p,vec2(19.,-3.),vec2(0.,9.)));
+		float borde = min(24.-abs(p.x),18.-abs(p.y));
+		float shore = 1.-smoothstep(0.2,2.8,borde+t*1.8);
+		float path = 1.-smoothstep(0.45,1.65,d+(t-.5)*1.7);
+		mask = max(max(shore,path),mask*.48);
+	}
 	vec3 col = mix(texture(albedo_height_a, uv_a).rgb, texture(albedo_height_b, uv_b).rgb, mask);
 	vec4 nr = mix(texture(normal_rough_a, uv_a), texture(normal_rough_b, uv_b), mask);
 	float lum = wc_luma(col);

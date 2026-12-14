@@ -97,6 +97,9 @@ Escolhas:
 ### Capítulo 3 • A ponte e o Cervo
 
 > ANIL (narração, cartão): Uma ponte inteira é só uma ponte. Uma ponte quebrada é uma pergunta.
+> [Quadro fixo na ponte quebrada. A bússola vibra.]
+> NILO (bússola): Ponte quebrada. As tábuas sobem com peso na pedra. Saiu da pedra, afundam.
+> [Nilo diz só o problema, nunca a solução. O jogador descobre o eco na placa sozinho. Legenda curta, sem tirar o controle.]
 > [O Cervo a zero PV. Ele abaixa a cabeça devagar. As galhadas passam do laranja ao azul. A máscara de sal desliza e bate na pedra. Ao longe, o som de uma onda recuando.]
 > ANIL (narração): Ele não estava atacando o porto. Estava segurando o mar.
 > [O Retornante vira a máscara. Por dentro, um anel de bronze gravado.]

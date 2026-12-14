@@ -19,7 +19,7 @@ var _crossed := false
 func _setup_view(view: PuzzleView) -> void:
 	view.add_plate("viga/apoio", SUPPORT, SUPPORT_SIZE)
 	view.add_platform("viga/corpo", BEAM, BEAM_SIZE)
-	_beam = PuzzleEchoPlatform.new("viga", SUPPORT, BEAM, BEAM_SIZE, PuzzleRules.SOURCE_ECHO, SUPPORT_SIZE)
+	_beam = PuzzleEchoPlatform.new("viga/corpo", SUPPORT, BEAM, BEAM_SIZE, PuzzleRules.SOURCE_ECHO, SUPPORT_SIZE)
 
 
 func _script() -> Array:

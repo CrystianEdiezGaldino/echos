@@ -14,6 +14,7 @@ var clients: Array[RoomClient] = []
 ## Congela o relógio de simulação do servidor (só a rede anda). Usado para testes que dependem de
 ## tempo de simulação (ex.: eco ativo) sem depender do relógio de parede.
 var sim_frozen := false
+var fixed_dt := 0.0        # >0: cada quadro vale este tempo (teste sem depender da velocidade da máquina)
 var _tree: SceneTree
 
 
@@ -101,7 +102,7 @@ func close() -> void:
 
 func _frame(last_usec: int) -> float:
 	await _tree.process_frame
-	var dt := float(Time.get_ticks_usec() - last_usec) / 1000000.0
+	var dt := fixed_dt if fixed_dt > 0.0 else float(Time.get_ticks_usec() - last_usec) / 1000000.0
 	server.pump(0.0 if sim_frozen else dt)
 	for client in clients:
 		client.net.pump(dt)

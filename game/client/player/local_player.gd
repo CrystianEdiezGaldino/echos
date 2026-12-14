@@ -1,5 +1,6 @@
 class_name LocalPlayer
 extends Node
+const Enseada = preload("res://shared/enseada.gd")
 ## Controle do jogador local. Dono: Núcleo.
 ## A cada passo fixo: lê WASD relativo à câmera, mira no piso e intenção; gera um comando,
 ## prevê o movimento e envia a janela de comandos. Ao chegar confirmação do servidor,
@@ -38,6 +39,7 @@ const BUFFER_TICKS := GameConst.ACTION_BUFFER_TICKS
 var _dodge_buffer := 0
 var _dash_buffer := 0
 var _jump_buffer := 0
+var _segurando_ataque := false
 var _attack_buffer := 0               # clique de golpe dado durante a recuperação: sai quando ela acaba
 var _input_clock := 0.0               # s de jogo (passos fixos), para o duplo toque
 var _last_tap_action := ""
@@ -67,9 +69,12 @@ func setup(net: NetClient, world_parent: Node3D, active_camera: Camera3D) -> voi
 	_net.welcomed.connect(_on_welcomed)
 	_net.state_received.connect(_on_state)
 	EventBus.room_changed.connect(_on_room_changed)
+	EventBus.character_affinity_changed.connect(_on_affinity)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_released("attack"):
+		_segurando_ataque = false
 	if frozen or event.is_echo():
 		return
 	if event.is_action_pressed("guard") and Settings.get_value("hold_to_toggle"):
@@ -85,6 +90,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_intents.append(action)
 			return
 	if event.is_action_pressed("attack"):
+		_segurando_ataque = true
 		_attack_buffer = GameConst.ATTACK_BUFFER_TICKS
 
 
@@ -208,6 +214,7 @@ func _next_intent() -> String:
 	if not toggle:
 		_guard_toggle = false
 	if _guard_toggle or (not toggle and Input.is_action_pressed("guard")):
+		_segurando_ataque = false
 		_attack_buffer = 0
 		if _intents.has("interact"):
 			_intents.clear()
@@ -221,12 +228,13 @@ func _next_intent() -> String:
 
 ## Golpe clicado: sai no primeiro passo sem recuperação nem rolamento, dentro de ATTACK_BUFFER_TICKS.
 func _attack_ready() -> bool:
-	if _attack_buffer <= 0:
+	var repetir := _segurando_ataque and Input.is_action_pressed("attack")
+	if _attack_buffer <= 0 and not repetir:
 		return false
-	_attack_buffer -= 1
+	_attack_buffer = maxi(0, _attack_buffer - 1)
 	var sim := prediction.sim
 	# A recuperação desconta um passo no começo do próximo comando, antes de decidir o golpe.
-	if sim.basic_lock - GameConst.SIM_DT > CombatantState.TIME_EPS or sim.dodge_time_left > 0.0:
+	if sim.basic_lock - GameConst.SIM_DT > CombatantState.TIME_EPS or sim.dodge_time_left > 0.0 or sim.dash_time_left > 0.0:
 		return false
 	_attack_buffer = 0
 	return true
@@ -239,6 +247,7 @@ func _next_buffered() -> String:
 	if _dodge_buffer > 0:
 		_dodge_buffer -= 1
 		if sim.dodge_time_left <= 0.0:
+			_attack_buffer = 0
 			_dodge_buffer = 0
 			return "dodge"
 	if _dash_buffer > 0:
@@ -254,7 +263,16 @@ func _next_buffered() -> String:
 	return ""
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_clear_buffers()
+		_intents.clear()
+		_guard_toggle = false
+
+
 func _clear_buffers() -> void:
+	_segurando_ataque = false
+	_last_tap_action = ""
 	_dodge_buffer = 0
 	_dash_buffer = 0
 	_jump_buffer = 0
@@ -267,6 +285,8 @@ func _update_view() -> void:
 	_last_position = pos
 	view.set_pose(pos, prediction.sim.yaw, _speed)
 	view.apply_sim(prediction.sim)
+	if prediction.sim.started == "attack":
+		view.show_attack(prediction.sim)
 
 
 func _on_welcomed(welcome: Dictionary) -> void:
@@ -323,6 +343,13 @@ func queue_external_intent(intent: String) -> void:
 	_external.append(intent)
 
 
+## Afinidade do personagem (sessão): a previsão e a apresentação leem o mesmo combo (shared/data/combos).
+func _on_affinity(_character_id: String, affinity: String) -> void:
+	prediction.sim.set_affinity(affinity)
+	if view != null:
+		view.affinity = affinity
+
+
 ## Troca de sala: a previsão precisa dos mesmos limites do servidor, senão o personagem fica
 ## preso na parede da sala anterior depois que o servidor já o levou para a nova.
 func _on_room_changed(room_id: String) -> void:
@@ -330,12 +357,19 @@ func _on_room_changed(room_id: String) -> void:
 	_guard_toggle = false
 	_clear_buffers()
 	prediction.sim.bounds = room_bounds(room_id)
+	prediction.sim.obstacles.clear()
+	if room_id == Enseada.ID:
+		prediction.sim.obstacles = Enseada.barreiras()
+	elif room_id == GameConst.CERVO_ROOM_ID:
+		prediction.sim.obstacles.assign(CervoBridge.water_obstacles())
 	if camera_rig != null and view != null:
 		camera_rig.set_target(view)
 
 
 ## Limites (xz) de cada sala, como o servidor define em session.gd, training_system.gd, temple_system.gd e cervo_system.gd.
 static func room_bounds(room_id: String) -> Rect2:
+	if room_id == Enseada.ID:
+		return Enseada.AREA
 	if room_id == GameConst.TRAINING_ROOM_ID:
 		return GameConst.TRAINING_BOUNDS
 	if room_id == GameConst.TEMPLE_ROOM_ID:

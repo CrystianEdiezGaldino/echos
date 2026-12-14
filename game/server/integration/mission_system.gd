@@ -83,6 +83,7 @@ func _send_affinity(player_id: String) -> void:
 	var affinity := CharacterAffinity.affinity_of(character)
 	_session.send_event(player_id, "character_affinity", {"character_id": character,
 		"name": CharacterAffinity.name_of(character), "affinity": affinity})
+	(_session.players[player_id] as SessionPlayer).sim.set_affinity(affinity)   # combos por afinidade (Movimento)
 
 
 func push_event(event: Dictionary) -> void:

@@ -1,7 +1,8 @@
 class_name ObjectiveAltar3D
 extends Node3D
 ## Altar da cisterna (apresentação). A espiral acende e permanece após a confirmação do servidor
-## (EventBus.altar_state_changed).
+## (EventBus.altar_state_changed). O altar aceso é "por onde eu vou": dourado do Tempo, nunca o ciano do Eco
+## (07-Arte, "Uma cor para cada pergunta").
 
 const COLOR_STONE := Color("#6B6F78")
 const COLOR_OFF := Color("#3E4048")
@@ -18,7 +19,7 @@ func _ready() -> void:
 
 
 func spiral_color() -> Color:
-	return GameConst.COLOR_ECHO
+	return GameConst.COLOR_TIME
 
 
 func _build() -> void:

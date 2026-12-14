@@ -24,6 +24,7 @@ signal echo_spawned(echo_id: String, owner_id: String, path: PackedVector3Array,
 signal echo_removed(echo_id: String)
 signal plate_contact_changed(plate_id: String, active: bool)
 signal gate_state_changed(gate_id: String, open: bool, locked: bool)
+signal farol_estado(valor: int)
 signal room_changed(room_id: String)
 
 # --- Perigo e combate ---
@@ -98,3 +99,6 @@ signal dialogue_topic_requested(npc_id: String, topic_id: String)  # conversa co
 
 # --- Ilhas (blocagem e portões) ---
 signal island_completed(island_id: String)  # ilha concluída (GameConst.ISLAND_IDS): abre o portão da saída; quem emite é a frente de missões
+
+# --- Chefes (estudo Kena) ---
+signal boss_calmed(boss_id: String)  # zero PV: o chefe para de atacar; o ponto claro se apaga e soa "Acalmado" com o motivo do sino

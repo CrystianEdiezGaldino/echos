@@ -67,7 +67,7 @@ func test_two_across_the_bridge_start_the_arena_and_phase_reaches_client() -> vo
 	rig.close()
 
 
-func test_zero_hp_frees_the_deer_completes_m04_and_enables_bell() -> void:
+func test_zero_hp_then_release_mask_completes_m04_and_enables_bell() -> void:
 	var rig := _open(82)
 	var ari := rig.add_client("Ari")
 	var bram := rig.add_client("Bram")
@@ -81,8 +81,23 @@ func test_zero_hp_frees_the_deer_completes_m04_and_enables_bell() -> void:
 		session.move_player_to_room(c.player_id(), GameConst.CERVO_ROOM_ID, FAR_SPOT)
 	await rig.pump_for(0.4)
 	cervo.world.get_combatant(CervoSystem.BOSS_ID).hp = 0.0
+	var calmo := await rig.pump_until(LIBERATE_SECONDS, func() -> bool: return ari.count("boss_calmed") > 0)
+	check(calmo,"zero PV acalma o Cervo")
+	check(not missions.run_flag("bell_unlocked"),"a máscara ainda precisa ser solta")
+	var alvo := session.interactions.get_target(CervoSystem.RELEASE_ID)
+	if alvo.is_empty():
+		check(false,"interação de soltar a máscara disponível")
+		rig.close()
+		return
+	check_eq(alvo["duration"],GameConst.CHEFE_RELEASE_HOLD_TIME)
+	session.reposition_player(ari.player_id(),alvo["position"],0.0)
+	var liberar := func(step: int) -> bool:
+		if step == 5:
+			ari.queue_intent("interact")
+		return step > HOLD_STEPS
+	await rig.run(TIMEOUT_SECONDS,liberar)
 	var liberated := await rig.pump_until(LIBERATE_SECONDS, func() -> bool: return missions.run_flag("bell_unlocked"))
-	check(liberated, "zero PV libera o Cervo e destrava o sino")
+	check(liberated, "soltar a máscara libera o Cervo e destrava o sino")
 	check_eq(missions.state_of(ari.player_id(), MissionIds.M04), MissionIds.STATE_COMPLETED, "M04 completa")
 	check(temple.bell_enabled(), "sino habilitado no templo")
 	check_eq(ari.last("boss_state_changed").get("phase", -1), MissionSystem.BOSS_PHASE_OFF, "chefe desligado")

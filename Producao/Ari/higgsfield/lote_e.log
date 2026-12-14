@@ -1,0 +1,55 @@
+== brasa_golpe_1_e
+HF_JOB b1eada14-2b80-4be2-b403-3a011fd89787 creditos 0.1 saldo 90.54
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\brasa_golpe_1_e.blend <Vector (1.0000, 46.0000)>
+== brasa_golpe_1_f
+HF_JOB d9b84c0a-7133-48a2-a34a-c2514ed3b414 creditos 0.1 saldo 90.44
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\brasa_golpe_1_f.blend <Vector (1.0000, 46.0000)>
+== brasa_golpe_1_g
+HF_JOB 17287447-8ec0-473f-b920-e4d3ca06554e creditos 0.1 saldo 90.34
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\brasa_golpe_1_g.blend <Vector (1.0000, 46.0000)>
+== brasa_golpe_2_e
+HF_JOB c35c1a54-70aa-4020-8c0b-73836fa35859 creditos 0.1 saldo 90.24
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\brasa_golpe_2_e.blend <Vector (1.0000, 46.0000)>
+== brasa_golpe_2_f
+HF_JOB fd9425b9-0e31-438c-a528-c31b4b40330d creditos 0.1 saldo 90.14
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\brasa_golpe_2_f.blend <Vector (1.0000, 46.0000)>
+== brasa_golpe_2_g
+HF_JOB bffc9c3a-8cee-45c3-bfa4-769aa4d1aa9b creditos 0.1 saldo 90.04
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\brasa_golpe_2_g.blend <Vector (1.0000, 46.0000)>
+== brasa_golpe_3_e
+HF_JOB 5caab64f-acf8-4181-9768-8a07e2adab07 creditos 0.1 saldo 89.94
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\brasa_golpe_3_e.blend <Vector (1.0000, 48.0000)>
+== brasa_golpe_3_f
+HF_JOB d4ae22c5-39bc-43fa-8496-71b4b4ea9a42 creditos 0.1 saldo 89.84
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\brasa_golpe_3_f.blend <Vector (1.0000, 48.0000)>
+== brasa_golpe_3_g
+HF_JOB 8b0169f1-fd0f-4757-8e77-b8887376bdc6 creditos 0.1 saldo 89.74
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\brasa_golpe_3_g.blend <Vector (1.0000, 48.0000)>
+== brasa_dash_golpe_e
+higgsfield._exceptions.HiggsfieldError: Job 059a86f7-2903-4bf8-b19c-d8be28de5f3e ended with status "failed".
+== brasa_dash_golpe_f
+higgsfield._exceptions.HiggsfieldError: Job 3be5d795-f916-405d-9783-aacef8906422 ended with status "failed".
+== brasa_dash_golpe_g
+higgsfield._exceptions.HiggsfieldError: Job 69e7011f-03e3-4cb1-9e26-b887b8255a7f ended with status "failed".
+== reacao_golpe_e
+HF_JOB ae2ca1df-6461-44f5-9415-01a15e939d4c creditos 0.1 saldo 89.64
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\reacao_golpe_e.blend <Vector (1.0000, 46.0000)>
+== reacao_golpe_f
+HF_JOB f3c30c83-f2ae-4a2c-b49e-fbf87a709f44 creditos 0.1 saldo 89.54
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\reacao_golpe_f.blend <Vector (1.0000, 46.0000)>
+== reacao_golpe_g
+HF_JOB ba040f60-3233-4895-b47d-3f6bd11a99ba creditos 0.1 saldo 89.44
+HF_BLEND C:\Users\Administrador\Desktop\ECHOES OF FATE\Producao\Ari\higgsfield\reacao_golpe_g.blend <Vector (1.0000, 46.0000)>
+== dash_e
+higgsfield._exceptions.HiggsfieldError: Job 401342ac-3653-4932-8d00-ece0abddc8bb ended with status "failed".
+== dash_f
+higgsfield._exceptions.HiggsfieldError: Request failed with status 503
+== dash_g
+higgsfield._exceptions.HiggsfieldError: Job 2f9f45f2-795c-4034-ac38-a870304a4714 ended with status "failed".
+== pulo_inicio_e
+higgsfield._exceptions.HiggsfieldError: Job f5e884de-3942-463b-beab-864d4a11616b ended with status "failed".
+== pulo_inicio_f
+higgsfield._exceptions.HiggsfieldError: Job 5e6d59ae-d2c9-4961-ab11-1d10e807e976 ended with status "failed".
+== pulo_inicio_g
+higgsfield._exceptions.HiggsfieldError: Job a1d9adc9-c929-430e-88a1-24d8098b0c6d ended with status "failed".
+JOBS_ENVIADOS 21

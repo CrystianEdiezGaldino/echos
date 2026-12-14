@@ -93,6 +93,7 @@ func _add_member(pid: String, player: SessionPlayer) -> void:
 	world.add_combatant(c)
 	var affinity := CharacterAffinity.affinity_of(CharacterAffinity.for_player(_session, pid))
 	world.abilities.set_loadout(pid, CharacterAffinity.unlocked_for(affinity), CharacterAffinity.slots_for(affinity))
+	world.bind_player_sim(pid, player.sim)   # golpes seguem o combo da afinidade (Movimento)
 	_members[pid] = true
 	_send_dummy_state(pid, true)
 

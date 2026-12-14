@@ -1,0 +1,6 @@
+{
+	"versao": 1,
+	"salas": {
+		"treino": {"titulo": "Treino da placa", "meta_passos": 2}
+	}
+}

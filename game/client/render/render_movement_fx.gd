@@ -26,7 +26,7 @@ const TRAIL_ALPHA := 0.5
 const PUFF_SIZES := {"saida": 1.1, "pouso": 1.6}   # m de diâmetro final
 const PUFF_LIFE := 0.35
 const ARC_SIZE := 3.2                  # m de diâmetro (alcance do básico ~2,5 m)
-const ARC_HEIGHT := 0.9
+const ARC_HEIGHT := 1.22
 const ARC_LIFE := 0.24
 const ARC_SPAN := 2.3                  # rad dos golpes 1 e 2 (o 3º é volta inteira)
 const SPARK_SIZE := 2.4
@@ -55,16 +55,24 @@ void fragment() {
 	float wob = (noise(p * 3.0 + seed) - 0.5) * 0.22;
 	float a = 0.0;
 	if (shape == 0) {
-		a = smoothstep(1.0, 0.45, r + wob) * (0.7 + 0.3 * noise(p * 7.0 + seed * 2.0));
+		a = (1.0 - smoothstep(0.45, 1.0, r + wob)) * (0.7 + 0.3 * noise(p * 7.0 + seed * 2.0));
 	} else {
-		float band = smoothstep(inner - 0.1, inner + 0.06, r + wob * 0.5) * smoothstep(1.0, 0.8, r + wob * 0.5);
+		float band = smoothstep(inner - 0.1, inner + 0.06, r + wob * 0.5) * (1.0 - smoothstep(0.8, 1.0, r + wob * 0.5));
 		if (shape == 1) {
 			a = band;
 		} else {
 			float t = (atan(p.y, p.x) + span * 0.5) / span;
 			t = mix(t, 1.0 - t, reverse);
-			float inside = step(0.0, t) * step(t, 1.0) * step(t, sweep);
-			a = band * inside * smoothstep(sweep - 0.75, sweep, t);
+			float aa = clamp(fwidth(t), 0.006, 0.035);
+			float inside = smoothstep(0.0,aa,t) * (1.0-smoothstep(sweep-aa,sweep,t));
+			float brush = r + wob*0.26;
+			float core = 1.0 - smoothstep(0.012,0.056,abs(brush-0.85));
+			float edge = 1.0 - smoothstep(0.006,0.023,abs(brush-0.94));
+			float flow = smoothstep(sweep-0.72,sweep,t);
+			a = inside * flow * (band * 0.52 + core * 0.64 + edge * 0.55);
+			if (shape == 3) {
+				a = inside * (core + edge * 0.75 + band * 0.16);
+			}
 		}
 	}
 	ALBEDO = tint.rgb;
@@ -112,11 +120,13 @@ func puff(pos: Vector3, kind: String) -> void:
 
 
 ## Arco do golpe na altura da cintura, de frente para onde o golpe vai. index 2 = volta inteira dourada.
-func swing_arc(pos: Vector3, yaw: float, index: int) -> void:
+func swing_arc(pos: Vector3, yaw: float, index: int, altura := 0.0) -> void:
 	var finisher := index >= 2
 	var color := ARC_FINISH_COLOR if finisher else ARC_COLOR
-	var piece := _spawn(Vector3(pos.x, pos.y + ARC_HEIGHT, pos.z), Vector2(ARC_SIZE, ARC_SIZE), yaw - PI * 0.5,
+	var piece := _spawn(Vector3(pos.x, pos.y + ARC_HEIGHT + altura, pos.z), Vector2(ARC_SIZE, ARC_SIZE), yaw - PI * 0.5,
 		color, SHAPE_ARC)
+	var plano := piece["node"] as MeshInstance3D
+	plano.rotate_object_local(Vector3.RIGHT, [0.23,-0.29,0.12][clampi(index,0,2)])
 	piece["life"] = ARC_LIFE
 	piece["sweep"] = true
 	var mat := piece["mat"] as ShaderMaterial
@@ -127,6 +137,25 @@ func swing_arc(pos: Vector3, yaw: float, index: int) -> void:
 
 
 ## Anel de luz em volta do personagem: a esquiva confirmada pelo servidor protegeu.
+## Respingos de tinta apenas no contato confirmado. Usa o mesmo ciclo de vida dos arcos.
+func impacto(ponto: Vector3, forte: bool) -> void:
+	var settings := get_node_or_null("/root/Settings")
+	if settings != null and bool(settings.get_value("reduce_flashes")):
+		return
+	var qtd := 9 if forte else 6
+	for i in qtd:
+		var ang := TAU*i/qtd + 0.27
+		var eixo := Vector3(cos(ang),sin(ang),cos(ang*3.0)).normalized()
+		var gota := _spawn(ponto,Vector2(0.09,0.18),0.0,ARC_FINISH_COLOR if i%2 else ARC_COLOR,SHAPE_BLOT)
+		var no := gota["node"] as MeshInstance3D
+		no.rotation.x = PI*0.5
+		no.rotation.z = ang
+		gota["origem"] = ponto
+		gota["impulso"] = eixo*(0.73 if forte else 0.48)
+		gota["life"] = 0.22 + 0.02 * (i%3)
+		gota["alpha"] = 0.92
+
+
 func dodge_spark(pos: Vector3) -> void:
 	var piece := _spawn(Vector3(pos.x, FX_LIFT + 0.5, pos.z), Vector2(SPARK_SIZE, SPARK_SIZE), 0.0, SPARK_COLOR, SHAPE_RING)
 	piece["life"] = SPARK_LIFE
@@ -167,8 +196,11 @@ func _step_pieces(delta: float) -> void:
 		piece["age"] = float(piece["age"]) + delta
 		var k := clampf(float(piece["age"]) / float(piece["life"]), 0.0, 1.0)
 		var mat := piece["mat"] as ShaderMaterial
+		if piece.has("impulso"):
+			node.global_position = piece["origem"] + piece["impulso"] * ease(k,0.42) + Vector3.DOWN*0.2*k*k
+			node.scale = Vector3.ONE*(1.0-k*k)
 		if piece.get("sweep", false):
-			mat.set_shader_parameter("sweep", ease(minf(1.0, k * 1.6), 0.5))
+			mat.set_shader_parameter("sweep", smoothstep(0.04, 0.78, k))
 		if piece.get("grow", false):
 			node.scale = Vector3.ONE * lerpf(0.4, 1.0, ease(k, 0.4))
 		mat.set_shader_parameter("alpha", float(piece["alpha"]) * (1.0 - k * k))

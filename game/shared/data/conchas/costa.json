@@ -1,0 +1,31 @@
+{
+	"versao": 1,
+	"conchas": [
+		{"id": "rede_do_pescador", "dono": "abilio", "lembranca": "Um pescador canta baixinho, sem pressa, sobre a rede que volta cheia.", "devolucao": "Essa eu tinha dado por perdida. Obrigado por trazer de volta."},
+		{"id": "nome_da_avo", "dono": "teodora", "lembranca": "Uma avó conta um nome que o mar levou, letra por letra.", "devolucao": "Você ouviu o nome? Eu ainda sei de cor cada letra."},
+		{"id": "assobio_da_crianca", "dono": "livia", "lembranca": "Uma criança tenta assobiar duas notas e ri quando sai só vento.", "devolucao": "Eu consegui assobiar! Duas notas, viu?"},
+		{"id": "barco_a_remo", "dono": "bento", "lembranca": "Remos batendo devagar na água e uma voz contando as braçadas.", "devolucao": "Achei que o barco tinha levado essa junto com a rede."},
+		{"id": "marisqueira", "dono": "joaquina", "lembranca": "Uma mulher conta quantas conchas cabem numa poça de maré, e ri do próprio número.", "devolucao": "Eu guardava essa na poça para o mar não levar. Obrigada por trazer."},
+		{"id": "prego_do_carpinteiro", "dono": "nestor", "lembranca": "Martelo batendo em madeira de barco, devagar, para cada prego ficar firme.", "devolucao": "Cada prego que eu bato deixa um pouco de barulho. Esse é o meu."},
+		{"id": "forno_da_padaria", "dono": "rosana", "lembranca": "Estalo de pão saindo do forno e uma voz pedindo para esperar esfriar.", "devolucao": "O pão esfria enquanto eu procuro isto. Obrigada por achar."},
+		{"id": "balcao_do_peixe", "dono": "ivo", "lembranca": "Um homem anuncia o peixe do dia, com o mesmo tom de sempre.", "devolucao": "Eu sinto falta dela no balcão. Bom que voltou."},
+		{"id": "vela_costurada", "dono": "dalva", "lembranca": "Agulha puxando linha de vela, e uma canção de trabalho pela metade.", "devolucao": "Costurei uma vela com essa voz dentro. Ainda bem que voltou."},
+		{"id": "gaita_do_cais", "dono": "caetano", "lembranca": "Três notas de gaita, tocadas pela metade, como quem espera a resposta.", "devolucao": "Toquei essa gaita a vida toda. Obrigado por cuidar dela."},
+		{"id": "escola_da_ilha", "dono": "miriam", "lembranca": "Uma professora lê o nome de cada criança, e todas respondem presente.", "devolucao": "Ensinei tanta criança com essa concha. Bom saber que ela voltou."},
+		{"id": "lampiao_do_cais", "dono": "otavio", "lembranca": "O estalo do fósforo e uma voz contando os lampiões do cais, um a um.", "devolucao": "Eu contava os lampiões ouvindo isso. Fico feliz que alguém ouviu."}
+	],
+	"donos": [
+		{"id": "abilio", "nome": "Abílio", "papel": "pescador de rede"},
+		{"id": "teodora", "nome": "Teodora", "papel": "avó que guarda nomes"},
+		{"id": "livia", "nome": "Lívia", "papel": "criança que aprende a assobiar"},
+		{"id": "bento", "nome": "Bento", "papel": "remador do barco a remo"},
+		{"id": "joaquina", "nome": "Joaquina", "papel": "marisqueira"},
+		{"id": "nestor", "nome": "Nestor", "papel": "carpinteiro de barcos"},
+		{"id": "rosana", "nome": "Rosana", "papel": "padeira"},
+		{"id": "ivo", "nome": "Ivo", "papel": "vendedor de peixe"},
+		{"id": "dalva", "nome": "Dalva", "papel": "costureira de velas"},
+		{"id": "caetano", "nome": "Caetano", "papel": "gaiteiro do cais"},
+		{"id": "miriam", "nome": "Miriam", "papel": "professora da ilha"},
+		{"id": "otavio", "nome": "Otávio", "papel": "acendedor de lampiões"}
+	]
+}

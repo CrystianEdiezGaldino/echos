@@ -1,0 +1,20 @@
+{
+  "affinity": "vendaval",
+  "name": "Vendaval",
+  "rules": {
+    "counter_window": 0.5,
+    "dash_follow_window": 0.35,
+    "mark_explode_coef": 0.0,
+    "technique_lock_cut": 0.12,
+    "technique_bonus": 0.1
+  },
+  "chain": [
+    {"clip": "vendaval_golpe_1", "time": 0.25, "coef": 0.65, "shape": "cone", "range": 2.8, "arc": 100, "lunge": 0.25, "hitstop": 0.04, "trauma": 0.15},
+    {"clip": "vendaval_golpe_2", "time": 0.25, "coef": 0.70, "shape": "cone", "range": 2.8, "arc": 100, "lunge": 0.25, "hitstop": 0.04, "trauma": 0.15},
+    {"clip": "vendaval_golpe_3", "time": 0.25, "coef": 0.75, "shape": "cone", "range": 3.0, "arc": 110, "lunge": 0.30, "hitstop": 0.05, "trauma": 0.18},
+    {"clip": "vendaval_golpe_4", "time": 0.50, "coef": 0.90, "shape": "line", "range": 3.6, "width": 1.2, "push": 1.5, "lunge": 0.40, "hitstop": 0.08, "trauma": 0.25}
+  ],
+  "air": {"clip": "vendaval_aereo", "time": 0.45, "coef": 0.80, "shape": "cone", "range": 2.6, "arc": 140, "lunge": 0.20, "hitstop": 0.05, "trauma": 0.18},
+  "dash": {"clip": "vendaval_dash_golpe", "time": 0.40, "coef": 0.90, "shape": "line", "range": 3.2, "width": 1.4, "lunge": 0.50, "hitstop": 0.06, "trauma": 0.20},
+  "counter": {"clip": "vendaval_contra", "time": 0.40, "coef": 1.20, "shape": "cone", "range": 3.0, "arc": 120, "push": 1.0, "lunge": 0.30, "hitstop": 0.10, "trauma": 0.30}
+}

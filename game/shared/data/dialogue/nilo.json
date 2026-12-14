@@ -23,6 +23,15 @@
       ]
     },
     {
+      "id": "ponte_quebrada",
+      "priority": 15,
+      "manual": true,
+      "conditions": [{"mission": "M04", "is": ["available", "active"]}],
+      "lines": [
+        {"speaker": "Nilo (voz da bússola)", "text": "Ponte quebrada. As tábuas sobem com peso na pedra. Saiu da pedra, afundam.", "subtitle": {"text": "Nilo (bússola): Ponte quebrada. As tábuas sobem com peso na pedra. Saiu da pedra, afundam.", "direction": [0.0, 0.0, 0.0], "duration": 6.0}}
+      ]
+    },
+    {
       "id": "assobio",
       "priority": 10,
       "manual": true,

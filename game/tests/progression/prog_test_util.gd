@@ -8,7 +8,10 @@ static var _counter := 0
 
 static func new_dir() -> String:
 	_counter += 1
-	return "user://test_runs/prog_%d_%d_%d" % [Time.get_unix_time_from_system(), Time.get_ticks_usec(), _counter]
+	var base := OS.get_environment("ECHO_TEST_DIR")
+	if not base.is_absolute_path():
+		base = "user://test_runs"
+	return base.path_join("prog_%d_%d_%d" % [Time.get_unix_time_from_system(), Time.get_ticks_usec(), _counter])
 
 
 static func make_service(dir: String) -> ProgressionService:

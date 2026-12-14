@@ -93,7 +93,16 @@ void fragment() {
 	vec3 col = texture(screen_tex, uv).rgb;
 	vec3 soft = 0.25 * (texture(screen_tex, uv + jit * b).rgb + texture(screen_tex, uv - jit * b).rgb
 			+ texture(screen_tex, uv + vec2(-jit.y, jit.x) * b).rgb + texture(screen_tex, uv + vec2(jit.y, -jit.x) * b).rgb);
-	col = mix(col, soft, 0.55);
+	// Preserva detalhes próximos e afasta o horizonte em camadas de tinta.
+	float depth_m = linear_depth(uv, INV_PROJECTION_MATRIX);
+	float geometry = 1.0 - step(999.0, depth_m);
+	float haze = smoothstep(19.0, 84.0, depth_m) * geometry;
+	float detail = smoothstep(0.025, 0.18, abs(wc_luma(col) - wc_luma(soft)));
+	col = mix(col, soft, mix(0.45, 0.16, detail) * (1.0 - 0.5 * contrast_boost));
+	float lightness = wc_luma(col);
+	vec3 grade = mix(vec3(0.92, 1.015, 1.075), vec3(1.04, 1.005, 0.945), smoothstep(0.04,0.62,lightness));
+	col *= mix(vec3(1.0),grade,geometry);
+	col = mix(col, vec3(0.53,0.67,0.74) * (0.38 + 0.62 * lightness), haze * 0.54 * (1.0 - contrast_boost));
 
 	// 2. pigmento nas bordas das aguadas (halo largo e suave de profundidade/normal)
 	float wide = edge_at(uv, px * 2.6 * res_scale, INV_PROJECTION_MATRIX);
@@ -118,7 +127,7 @@ void fragment() {
 		float gap = smoothstep(0.32, 0.5, wc_noise(frag * 0.04 + vec2(3.0, 7.0)));
 		float strength = clamp(outline_strength + contrast_boost * 0.28, 0.0, 1.0);
 		vec3 ink = pow(sepia_color.rgb, vec3(1.0 / 2.2));
-		g = mix(g, ink, line * gap * strength * sepia_outline);
+		g = mix(g, ink, line * gap * strength * sepia_outline * (1.0 - haze * 0.75 * (1.0 - contrast_boost)));
 	}
 
 	// 5. papel: tom quente, grão que pesa mais nas cores escuras, vinheta suave
@@ -137,7 +146,7 @@ void fragment() {
 
 	// 6. sem preto puro; teto de brilho opcional (reduce_flashes)
 	vec3 floor_c = pow(black_floor.rgb, vec3(1.0 / 2.2));
-	g = floor_c + g * (vec3(1.0) - floor_c);
+	g = max(g, floor_c * 0.65) + floor_c * 0.12 * (1.0 - g);
 	g = min(g, vec3(flash_limit));
 	ALBEDO = pow(max(g, vec3(0.0)), vec3(2.2));
 	ALPHA = 1.0;

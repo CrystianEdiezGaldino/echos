@@ -32,7 +32,7 @@ void sky() {
 	vec3 nuvens = texture(panorama, vec2(u, clamp(0.65 - el * 0.42, 0.01, 0.99))).rgb;
 	float borda_uv = smoothstep(0.0, 0.065, min(u, 1.0-u));
 	float faixa = smoothstep(-0.22, 0.01, altura) * (1.0-smoothstep(0.70, 0.99, altura));
-	vec2 uv = vec2(0.5 + az / 1.42, 0.86 - el * 2.75);
+	vec2 uv = vec2(0.5 + az / 1.12, 0.86 - el * 3.35);
 	vec3 ilhas = texture(arquipelago, uv).rgb;
 	float janela = smoothstep(0.0,0.10,min(uv.x,1.0-uv.x)) * smoothstep(0.0,0.14,uv.y);
 	janela *= 1.0 - smoothstep(0.79,0.87,uv.y);

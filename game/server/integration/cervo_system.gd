@@ -5,7 +5,8 @@ extends RefCounted
 ##     (EV_BRIDGE_CROSSED). Sem travessia, a arena não começa.
 ##   - Arena: depois da ponte, o Cervo (AiCervoDaMare) age. Golpes e esquivas passam pelo CombatWorld
 ##     (guarda, esquiva, segunda chance). O dano dos personagens chega à IA pela diferença de PV.
-##   - Zero PV: libertado (EV_DEER_FREED), chefe desligado e sino habilitado no templo.
+##   - Zero PV: o Cervo para (boss_calmed), sai da luta e o objetivo vira "Soltar a máscara". Segurar E perto dele
+##     por CHEFE_RELEASE_HOLD_TIME o libera (EV_DEER_FREED), desliga o chefe e habilita o sino no templo. Sair do alcance cancela.
 ##   - Segunda chance (solo ou grupo caído): reinicia a sala e o Cervo com PV cheios, e mantém o relógio.
 ##   - Campanha: cair sem chance de volta também reinicia a sala (sem limite e sem tela de derrota).
 ##   - Relógio zerado (MissionSystem.run_expired): todos voltam ao começo da ponte; a ponte segue atravessada.
@@ -18,6 +19,9 @@ const EV_RETRY := "room_retry"
 const EV_LIBERATED := "cervo_liberated"
 const TOPIC_MASK_FALLS := "cap3_cervo"   # queda da máscara do Cervo (anil.json)
 const EV_MOVED := "boss_moved"
+const EV_CALM := "boss_calmed"
+const EV_OBJECTIVE := "objective_changed"
+const RELEASE_ID := "cervo_soltar_mascara"   # gesto final (segurar E) perto do Cervo calmo
 const GATE_ISLAND := GameConst.ISLAND_PORTO       # ilha que precisa estar concluída para atravessar
 const GATE_RECT := Rect2(-2.0, 11.8, 4.0, 0.4)     # faixa da ponte (x -2..2, meia largura da ponte) logo após a entrada
 
@@ -40,6 +44,7 @@ var _warnings: Dictionary = {}         # warning_id -> true
 var _alert := false
 var _moved_timer := 0.0
 var _gate_open := false
+var _nilo := PonteNilo.new()
 
 
 func _init(session: NetSession, missions: MissionSystem, temple: TempleSystem, proof: ProofRoomSystem) -> void:
@@ -179,7 +184,7 @@ func _add_boss() -> void:
 
 ## Reinício da arena (segunda chance ou derrota): Cervo de volta com os PV de início.
 func _reset_boss() -> void:
-	if not _engaged or _freed:
+	if not _engaged or _freed or _is_calming():
 		return
 	_ai = _new_ai()
 	_add_boss()
@@ -241,6 +246,8 @@ func _dispatch_ai(events: Array[Dictionary]) -> void:
 				_broadcast_boss_state()
 			"stunned":
 				_session.broadcast_event("boss_stunned", {"boss_id": BOSS_ID, "duration": e["duration"]})
+			"calm_ready":
+				_on_calm_ready()
 			"liberation":
 				_on_liberated(e)
 	_update_alert()
@@ -249,6 +256,32 @@ func _dispatch_ai(events: Array[Dictionary]) -> void:
 ## O golpe chega ao CombatWorld com a base; a defesa do alvo entra lá (sem contar duas vezes).
 func _boss_hit(e: Dictionary) -> void:
 	GroundStrikes.apply_hit(world, e, _ai.position)
+
+
+## Zero PV: o Cervo sai da luta (o combatente some, então dano nenhum chega a ele) e o E segurado libera.
+func _on_calm_ready() -> void:
+	world.remove_combatant(BOSS_ID)
+	_session.register_interactable({"id": RELEASE_ID, "type": "objective", "room": ROOM,
+		"position": _ai.position, "radius": GameConst.CHEFE_RELEASE_RADIUS, "name": AiCervoDaMare.DISPLAY_NAME,
+		"label": GameConst.CERVO_RELEASE_TEXT, "duration": GameConst.CHEFE_RELEASE_HOLD_TIME,
+		"enabled": Callable(self, "_is_calming"), "on_complete": Callable(self, "_on_release_held")})
+	_session.broadcast_event(EV_CALM, {"boss_id": BOSS_ID})
+	_session.broadcast_event(EV_OBJECTIVE, {"text": GameConst.CERVO_RELEASE_TEXT})
+
+
+## Gesto final concluído: o Cervo é libertado uma vez; o objetivo some.
+func _on_release_held(_player_id: String, _target_id: String) -> void:
+	_session.unregister_interactable(RELEASE_ID)
+	_session.broadcast_event(EV_OBJECTIVE, {"text": ""})
+	_dispatch_ai(_ai.release())
+
+
+func _is_calming() -> bool:
+	return _ai != null and _ai.is_calming()
+
+
+func released() -> bool:
+	return _freed
 
 
 func _on_liberated(e: Dictionary) -> void:
@@ -296,7 +329,18 @@ func _add_member(pid: String, player: SessionPlayer) -> void:
 	world.add_combatant(c)
 	var affinity := CharacterAffinity.affinity_of(CharacterAffinity.for_player(_session, pid))
 	world.abilities.set_loadout(pid, CharacterAffinity.unlocked_for(affinity), CharacterAffinity.slots_for(affinity))
+	world.bind_player_sim(pid, player.sim)   # golpes seguem o combo da afinidade (Movimento)
 	_members[pid] = true
+	_nilo_line(pid)
+
+
+## Nilo pela bússola na entrada da ponte, antes da travessia: só o problema, em legenda (PonteNilo).
+func _nilo_line(pid: String) -> void:
+	if not StoryCues.linked or _crossed:
+		return
+	var line := _nilo.take_for(pid)
+	if not line.is_empty():
+		_session.send_event(pid, PonteNilo.EVENT, line)
 
 
 func _drop_member(pid: String) -> void:
