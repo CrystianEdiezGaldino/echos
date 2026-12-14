@@ -8,6 +8,7 @@ extends UiRoot
 
 const STAMINA_OFFSET := Vector2(-48, 40)
 const MARGIN := 16
+const SUBTITLE_GAP := 24   # legenda fica acima do painel de técnicas
 const INVENTORY_ACTION := "inventory"
 
 var bus: Node
@@ -88,14 +89,11 @@ func _build() -> void:
 	_slot(legend, Control.SIZE_SHRINK_BEGIN, Control.SIZE_SHRINK_END, Vector4i(MARGIN, 0, 0, MARGIN))
 	echo = _bus_widget(UiEchoWidget.new())
 	abilities = _bus_widget(UiAbilityBar.new())
-	var bottom := HBoxContainer.new()
-	bottom.add_theme_constant_override("separation", 12)
-	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
-	bottom.add_child(echo)
-	bottom.add_child(abilities)
-	_slot(bottom, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, MARGIN))
+	abilities.attach_echo(echo)   # o V fica dentro do painel da barra de técnicas
+	_slot(abilities, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, MARGIN))
 	subtitles = _bus_widget(UiSubtitles.new())
-	_slot(subtitles, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, 100))
+	var above_bar := roundi(UiSkillArt.PANEL.y * UiSkillArt.SCALE) + MARGIN + SUBTITLE_GAP
+	_slot(subtitles, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, above_bar))
 	prompt = _bus_widget(UiInteractPrompt.new())
 	_slot(prompt, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_CENTER, Vector4i(0, 200, 0, 0))
 	stamina = _bus_widget(UiStaminaBar.new())

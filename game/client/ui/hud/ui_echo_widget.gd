@@ -1,6 +1,9 @@
 class_name UiEchoWidget
 extends UiBusWidget
-## Widget de V: duas cargas, histórico de 4 s e três resultados com texto e forma próprios.
+## Eco (V) com a arte da forja: ícone com placa da tecla, duas cargas e quatro pontos de
+## histórico (um por segundo). Acima dele, uma legenda curta aparece só quando há algo a
+## dizer: resultado do último V, ponto seguro ou falta de cargas, cada um com texto e forma próprios.
+## Encaixado na barra de técnicas por UiAbilityBar.attach_echo.
 
 const RESULT_SECONDS := 1.6
 const READY_TEXT := "Eco pronto"
@@ -20,44 +23,54 @@ const RESULT_SHAPES := {
 	"no_charges": "no_history",
 	"already_active": "check",
 }
+const CAPTION_HEIGHT := 34.0
+const CAPTION_GAP := 6.0
+const ICON_SIZE := 28.0
+const CAPTION_FONT := 24
 
 var charges: int = 0
 var history_seconds: float = 0.0
 var safe_point: bool = false
 var result: String = ""
 var result_left: float = 0.0
-var key_label: Label
+var key_text: String = ""
+var caption: HBoxContainer
 var state_label: Label
 var state_icon: UiShape
-var history: UiMeter
-var _charge_icons: Array[UiShape] = []
+var canvas: Control
 
 
 func _init() -> void:
-	var col := VBoxContainer.new()
-	add_child(col)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	col.add_child(row)
-	key_label = Label.new()
-	key_label.text = "V"
-	row.add_child(key_label)
-	for i in GameConst.ECHO_CHARGES:
-		var icon := UiShape.new("echo_empty", GameConst.COLOR_ECHO, 26.0)
-		_charge_icons.append(icon)
-		row.add_child(icon)
-	state_icon = UiShape.new("echo", GameConst.COLOR_ECHO, 24.0)
-	state_icon.visible = false
-	row.add_child(state_icon)
-	state_label = Label.new()
-	state_label.theme_type_variation = "HintLabel"
-	state_label.custom_minimum_size = Vector2(170, 0)
-	row.add_child(state_label)
-	history = UiMeter.new(GameConst.COLOR_ECHO, Vector2(260, 14))
-	history.ticks = int(GameConst.ECHO_SECONDS) - 1
-	history.mark_fraction = GameConst.ECHO_MIN_REMAINING / GameConst.ECHO_SECONDS
-	col.add_child(history)
+	theme_type_variation = ""
+	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	custom_minimum_size = UiSkillArt.ECHO_AREA.size * UiSkillArt.SCALE
+	pivot_offset = custom_minimum_size * 0.5
+	canvas = Control.new()
+	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.draw.connect(_draw_echo)
+	add_child(canvas)
+	_build_caption()
+	key_text = UiKeys.label("echo")
 	_refresh()
+
+
+func _build_caption() -> void:
+	caption = HBoxContainer.new()
+	caption.alignment = BoxContainer.ALIGNMENT_CENTER
+	caption.add_theme_constant_override("separation", 6)
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.position = Vector2(0, -CAPTION_HEIGHT - CAPTION_GAP)
+	caption.size = Vector2(custom_minimum_size.x, CAPTION_HEIGHT)
+	canvas.add_child(caption)
+	state_icon = UiShape.new("echo", GameConst.COLOR_ECHO, ICON_SIZE)
+	caption.add_child(state_icon)
+	state_label = Label.new()
+	state_label.add_theme_font_override("font", UiTheme.serif_font())
+	state_label.add_theme_font_size_override("font_size", CAPTION_FONT)
+	state_label.add_theme_color_override("font_color", UiTheme.CREAM)
+	state_label.add_theme_color_override("font_outline_color", UiTheme.INDIGO)
+	state_label.add_theme_constant_override("outline_size", 6)
+	caption.add_child(state_label)
 
 
 func _bind_signals() -> void:
@@ -74,6 +87,16 @@ func state_text() -> String:
 	if safe_point and charges > 0:
 		return SAFE_TEXT
 	return READY_TEXT if charges > 0 else NO_CHARGES_TEXT
+
+
+## Fração do histórico de 4 s já guardado (0 a 1).
+func history_fraction() -> float:
+	return clampf(history_seconds / GameConst.ECHO_SECONDS, 0.0, 1.0)
+
+
+## Pontos acesos: um por segundo de histórico.
+func lit_dots() -> int:
+	return clampi(int(floor(history_seconds + 0.001)), 0, UiSkillArt.DOT_X.size())
 
 
 func tick(delta: float) -> void:
@@ -108,17 +131,35 @@ func _on_result(p_id: String, p_result: String) -> void:
 
 func _on_setting(key: String, _v: Variant) -> void:
 	if key == "bindings":
-		key_label.text = UiKeys.label("echo")
+		key_text = UiKeys.label("echo")
+		canvas.queue_redraw()
 
 
 func _refresh() -> void:
-	for i in _charge_icons.size():
-		_charge_icons[i].set_kind("echo" if i < charges else "echo_empty", GameConst.COLOR_ECHO)
-	history.set_values(history_seconds, GameConst.ECHO_SECONDS, "%.1f s" % history_seconds)
 	state_label.text = state_text()
 	state_icon.visible = result != ""
 	if result != "":
 		state_icon.set_kind(RESULT_SHAPES.get(result, "echo"), GameConst.COLOR_ECHO)
-	elif safe_point:
+	elif safe_point and charges > 0:
 		state_icon.visible = true
 		state_icon.set_kind("time", GameConst.COLOR_TIME)
+	caption.visible = result != "" or safe_point or charges <= 0
+	canvas.queue_redraw()
+
+
+func _draw_echo() -> void:
+	var origin := UiSkillArt.ECHO_AREA.position
+	var icon_tint := Color.WHITE if charges > 0 else UiSkillArt.DIM
+	var icon_area := UiSkillArt.rect(UiSkillArt.ECHO_CENTER, UiSkillArt.ECHO_ICON, origin)
+	UiSkillArt.draw_piece(canvas, UiSkillArt.hud_texture("eco-icone"), icon_area, icon_tint)
+	for i in UiSkillArt.CHARGE_CENTERS.size():
+		var piece := "eco-carga-cheia" if i < charges else "eco-carga-vazia"
+		var area := UiSkillArt.rect(UiSkillArt.CHARGE_CENTERS[i], UiSkillArt.CHARGE, origin)
+		UiSkillArt.draw_piece(canvas, UiSkillArt.hud_texture(piece), area)
+	var lit := lit_dots()
+	for i in UiSkillArt.DOT_X.size():
+		var piece := "eco-ponto-aceso" if i < lit else "eco-ponto-apagado"
+		var center := Vector2(UiSkillArt.DOT_X[i], UiSkillArt.DOT_Y)
+		UiSkillArt.draw_piece(canvas, UiSkillArt.hud_texture(piece), UiSkillArt.rect(center, UiSkillArt.DOT, origin))
+	var key_center := (Vector2(UiSkillArt.ECHO_CENTER.x, UiSkillArt.KEY_Y) - origin) * UiSkillArt.SCALE
+	UiSkillArt.draw_key(canvas, key_center, key_text)

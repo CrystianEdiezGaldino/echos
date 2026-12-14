@@ -20,7 +20,11 @@ const FONT_SIZE := 20
 const FONT_SIZE_SMALL := 16
 const FONT_SIZE_TITLE := 30
 
+const SERIF_NAMES: Array[String] = ["Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman", "serif"]
+const SERIF_WEIGHT := 700
+
 static var _cache: Dictionary = {}
+static var _serif: Font
 
 
 ## Textura em metade do tamanho (cache). Nula se o arquivo não existir.
@@ -40,6 +44,29 @@ static func half_texture(file: String) -> Texture2D:
 	var out := ImageTexture.create_from_image(img)
 	_cache[file] = out
 	return out
+
+
+## Textura no tamanho do PNG (cache), para peças que se desenham na própria escala.
+static func full_texture(file: String) -> Texture2D:
+	var key := "full:" + file
+	if _cache.has(key):
+		return _cache[key] as Texture2D
+	if not ResourceLoader.exists(ART + file):
+		push_error("UiTheme: textura ausente %s" % file)
+		return null
+	var tex := load(ART + file) as Texture2D
+	_cache[key] = tex
+	return tex
+
+
+## Serifada do sistema para letras de tecla e números de recarga (o projeto não traz fonte).
+static func serif_font() -> Font:
+	if _serif == null:
+		var f := SystemFont.new()
+		f.font_names = PackedStringArray(SERIF_NAMES)
+		f.font_weight = SERIF_WEIGHT
+		_serif = f
+	return _serif
 
 
 static func settings_node() -> Node:

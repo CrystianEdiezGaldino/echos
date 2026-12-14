@@ -53,7 +53,8 @@ func test_echo_widget_charges_history_and_return_to_ready() -> void:
 	var w: UiEchoWidget = _bound(UiEchoWidget.new())
 	bus.echo_state_changed.emit("p1", 2, 3.0, false)
 	check_eq(w.charges, 2, "duas cargas")
-	check_near(w.history.fraction(), 0.75, 0.001, "histórico de 3 s em 4 s")
+	check_near(w.history_fraction(), 0.75, 0.001, "histórico de 3 s em 4 s")
+	check_eq(w.lit_dots(), 3, "três pontos acesos")
 	check_eq(w.state_label.text, UiEchoWidget.READY_TEXT, "pronto")
 	bus.echo_result.emit("p1", "blocked")
 	check_eq(w.state_label.text, "Caminho bloqueado", "bloqueado")
@@ -145,6 +146,35 @@ func test_ability_bar_cooldowns_and_awaken_ready() -> void:
 	check_eq(a.slot_node("q").key_text, "Q", "tecla Q")
 	bus.ability_cooldowns_changed.emit("p1", {"t": 0.0})
 	check(a.t_ready and a.slot_node("t").expanded, "T expande quando pronta")
+
+
+func test_ability_bar_icons_follow_affinity_and_art_exists() -> void:
+	var a: UiAbilityBar = _bound(UiAbilityBar.new())
+	check_eq(a.slot_node("q").icon, "mare-arco", "Maré por padrão")
+	a.set_affinity("brasa")
+	check_eq(a.slot_node("c").icon, "brasa-estopim", "Brasa no C")
+	for aff in UiSkillArt.ICONS.keys():
+		for slot in ["q", "r", "f", "c"]:
+			check(UiSkillArt.icon_texture(UiSkillArt.icon_name(aff, slot)) != null, "ícone %s %s" % [aff, slot])
+	for piece in ["tecnicas-painel", "tecnica-espaco", "tecnica-moldura", "tecnica-recarga", "tecla-placa",
+			"despertar-pronto", "despertar-carregando", "eco-icone", "eco-carga-cheia", "eco-carga-vazia",
+			"eco-ponto-aceso", "eco-ponto-apagado"]:
+		check(UiSkillArt.hud_texture(piece) != null, "peça %s" % piece)
+
+
+func test_cooldown_veil_starts_at_noon_and_turns_clockwise() -> void:
+	var quarter := UiSkillArt.veil_points(0.25)
+	check_eq(quarter[0], Vector2.ZERO, "leque parte do centro")
+	check(quarter[1].is_equal_approx(Vector2(0, -0.5)), "começa nas 12 h")
+	check(quarter[quarter.size() - 1].is_equal_approx(Vector2(0.5, 0)), "um quarto termina nas 3 h")
+	var corner := false
+	for p in quarter:
+		corner = corner or p.is_equal_approx(Vector2(0.5, -0.5))
+	check(corner, "inclui o canto de cima à direita")
+	var a: UiAbilityBar = _bound(UiAbilityBar.new())
+	bus.ability_cooldowns_changed.emit("p1", {"r": 8.0})
+	bus.ability_cooldowns_changed.emit("p1", {"r": 2.0})
+	check_near(a.slot_node("r").cooldown_fraction(), 0.25, 0.001, "véu cobre o que falta")
 
 
 func test_stamina_bar_only_while_spending() -> void:

@@ -103,11 +103,20 @@ func test_binder_attaches_ghost_to_status_panel_meters_only() -> void:
 	var echo := UiEchoWidget.new()
 	root.add_child(echo)
 	check(_has_ghost(status.hp_meter) and _has_ghost(status.mana_meter), "PV e mana ganham fantasma")
-	check(not _has_ghost(echo.history), "histórico do eco não ganha")
+	check(not _ghost_below(echo), "histórico do eco (pontos da forja) não ganha")
 	var opt_in := UiMeter.new()
 	opt_in.set_meta(UiMotionBinder.META_GHOST_METER, true)
 	root.add_child(opt_in)
 	check(_has_ghost(opt_in), "meta força a barra fantasma")
+
+
+func _ghost_below(n: Node) -> bool:
+	if n is UiMeterGhost:
+		return true
+	for ch in n.get_children():
+		if _ghost_below(ch):
+			return true
+	return false
 
 
 func _has_ghost(m: Node) -> bool:
