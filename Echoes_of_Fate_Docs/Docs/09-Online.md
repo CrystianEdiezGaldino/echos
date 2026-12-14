@@ -2,7 +2,7 @@
 
 Versão 0.2 · 14/12/2026. O jogo base é solo (capítulo 01). Todo o multiplayer passa a ser uma DLC vendida à parte, chamada aqui de **Ecos Compartilhados**. As regras de grupo, rede e convivência abaixo continuam válidas, agora como escopo da DLC. Como vender está no [capítulo 10](10-Loja.md).
 
-**Decisão para o criador:** nome da DLC "Ecos Compartilhados".
+**Decisão aprovada pelo criador (14/12/2026):** nome da DLC "Ecos Compartilhados".
 - Alternativa: "Orla em Grupo".
 - Alternativa: "Tripulação".
 

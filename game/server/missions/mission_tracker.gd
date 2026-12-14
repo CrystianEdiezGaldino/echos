@@ -8,9 +8,9 @@ extends RefCounted
 var char_id: String
 var profile: MissionProfile
 var catalog: MissionCatalog
+var character_id: String = ""      # aria | bram | iris: marca "personagem_<id>" nas falas
 var progress: Dictionary = {}      # mission_id -> {step: Array de valores distintos}
 var _done_in_run: Dictionary = {}  # mission_id -> true
-var failed: Dictionary = {}        # mission_id -> true (falhou nesta instância; não é conta)
 var log: Dictionary = _new_log()
 
 
@@ -38,8 +38,6 @@ func state_of(mission_id: String) -> String:
 		return MissionIds.STATE_LOCKED
 	if profile.is_completed(mission_id):
 		return MissionIds.STATE_COMPLETED
-	if failed.has(mission_id):
-		return MissionIds.STATE_FAILED
 	if progress.has(mission_id):
 		return MissionIds.STATE_ACTIVE
 	return MissionIds.STATE_AVAILABLE if is_eligible(def) else MissionIds.STATE_LOCKED
@@ -183,24 +181,18 @@ func _apply_rewards(def: MissionDef, result: Dictionary) -> void:
 ## Contexto de diálogo da conta: dados simples que o servidor envia ao cliente.
 ## O cliente avalia condições de fala sobre isto; nunca altera missão.
 func dialogue_context(run_flags: Dictionary = {}, level: int = 1) -> Dictionary:
+	var flags := {
+		"nilo_rescued": profile.has_flag("nilo_rescued"),
+		"bridge_access": profile.has_flag("bridge_access"),
+		"compass_given": profile.has_flag("compass_given"),
+	}
+	for mark in profile.story_flags:
+		flags[mark] = true
+	if character_id != "":
+		flags[MissionIds.CHARACTER_FLAG_PREFIX + character_id] = true
 	return {
 		"missions": states(),
-		"flags": {
-			"nilo_rescued": profile.has_flag("nilo_rescued"),
-			"bridge_access": profile.has_flag("bridge_access"),
-			"compass_given": profile.has_flag("compass_given"),
-		},
+		"flags": flags,
 		"run": run_flags.duplicate(),
 		"level": level,
 	}
-
-
-## Relógio zerou ou a expedição falhou: as missões iniciadas e não concluídas viram "failed".
-## A conta não muda: a conclusão anterior continua valendo e a próxima instância recomeça.
-func mark_failed() -> Array:
-	var marked: Array = []
-	for mission_id in progress:
-		if not profile.is_completed(mission_id) and not failed.has(mission_id):
-			failed[mission_id] = true
-			marked.append(mission_id)
-	return marked

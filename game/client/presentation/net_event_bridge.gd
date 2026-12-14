@@ -3,6 +3,8 @@ extends Node
 ## Converte eventos de rede do servidor em sinais do EventBus. Só apresenta o que o servidor
 ## confirmou: nada aqui concede dano, abre grade ou conclui objetivo. Tipos sem apresentação são ignorados.
 
+const MISSAO_CONCLUIDA := "completed"   # mesmo valor de MissionIds.STATE_COMPLETED no servidor
+
 var local_id := ""
 
 
@@ -51,7 +53,11 @@ func on_event(kind: String, data: Dictionary) -> void:
 			EventBus.training_dummy_changed.emit(str(data.get("dummy_id", "")), data.get("pos", Vector3.ZERO),
 				int(data.get("hp", 0)), int(data.get("hp_max", 0)))
 		"mission_state_changed":
-			EventBus.mission_state_changed.emit(str(data.get("mission_id", "")), str(data.get("state", "")))
+			var mission_id := str(data.get("mission_id", ""))
+			var state := str(data.get("state", ""))
+			EventBus.mission_state_changed.emit(mission_id, state)
+			if state == MISSAO_CONCLUIDA and GameConst.ISLAND_BY_MISSION.has(mission_id):
+				EventBus.island_completed.emit(GameConst.ISLAND_BY_MISSION[mission_id])
 		"mission_context":
 			EventBus.mission_context_changed.emit(data.get("context", {}))
 		"reward_summary":
@@ -94,5 +100,22 @@ func on_event(kind: String, data: Dictionary) -> void:
 			EventBus.arena_defeated.emit(str(data.get("reason", "")))
 		"character_affinity":
 			EventBus.character_affinity_changed.emit(str(data.get("character_id", "")), str(data.get("affinity", "")))
+		# --- Integração do Ato I: relógio, céu e história ---
+		"expedition_timer_changed":
+			EventBus.expedition_timer_changed.emit(float(data.get("seconds_left", 0.0)))
+		"expedition_timer_warning":
+			EventBus.expedition_timer_warning.emit(float(data.get("seconds_left", 0.0)))
+		"expedition_expired":
+			EventBus.expedition_expired.emit()
+		"sky_state_requested":
+			EventBus.sky_state_requested.emit(int(data.get("state", 0)), float(data.get("seconds", 0.0)))
+		"narration_requested":
+			EventBus.narration_requested.emit(str(data.get("topic_id", "")))
+		"prologue_requested":
+			EventBus.prologue_requested.emit()
+		"chapter_started":
+			EventBus.chapter_started.emit(int(data.get("number", 0)), str(data.get("title", "")))
+		"dialogue_topic_requested":
+			EventBus.dialogue_topic_requested.emit(str(data.get("npc_id", "")), str(data.get("topic_id", "")))
 		_:
 			pass

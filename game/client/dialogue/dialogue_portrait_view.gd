@@ -16,6 +16,7 @@ var _tween: Tween
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tex = TextureRect.new()
+	_tex.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE

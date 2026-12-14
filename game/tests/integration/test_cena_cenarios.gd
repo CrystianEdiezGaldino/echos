@@ -2,7 +2,7 @@ extends TestCase
 ## A cena de teste (tests/cenas) acha e instancia cada cenário pelo nome, e um nome desconhecido não derruba
 ## o jogo: vira o cenário vazio. Sem abrir janela nem servidor.
 
-const SCENARIOS := ["treino", "templo", "dialogo", "ponte", "sino"]
+const SCENARIOS := ["treino", "templo", "dialogo", "ponte", "sino", "ato1_campanha", "ato1_sequencia"]
 
 
 func test_every_scenario_file_loads_as_a_cena_cenario() -> void:

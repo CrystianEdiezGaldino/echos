@@ -6,6 +6,9 @@ extends Node3D
 
 const GRADE := 256                  # vértices por lado (a fonte tem 512; passo de 2)
 const PASSO := 0.4                  # metros entre vértices: 256 x 0,4 = 102 m
+const PASSO_Z := 0.86
+const Desenho = preload("res://world/ilhas/desenho.gd")
+var desenho := Desenho.new()
 const RAIO_TERRA := 22.0            # até aqui a forja fica como está
 const RAIO_MAR := 32.0              # a partir daqui a borda afunda no mar
 const AFUNDAMENTO := 14.0           # metros que a borda desce no mar
@@ -45,10 +48,13 @@ func _ready() -> void:
 	if altura == null or splat == null:
 		push_error("IlhaTerreno: não carregou a altura ou o splat de %s" % name)
 		return
+	desenho.configurar(name)
 	_construir_alturas(altura)
 	for plato in platos:
 		_aplainar(plato)
+	desenho.esculpir(self)
 	_montar_malha(splat)
+	desenho.decorar(self)
 	_assentar_filhos()
 
 
@@ -60,8 +66,12 @@ func _imagem(caminho: String) -> Image:
 ## Altura do chão, em metros, na posição local (x, z) da ilha.
 func altura_em(x: float, z: float) -> float:
 	var i := clampi(roundi(x / PASSO + (GRADE - 1) * 0.5), 0, GRADE - 1)
-	var j := clampi(roundi(z / PASSO + (GRADE - 1) * 0.5), 0, GRADE - 1)
+	var j := clampi(roundi(z / PASSO_Z + (GRADE - 1) * 0.5), 0, GRADE - 1)
 	return alturas[j * GRADE + i]
+
+
+func _z_de(indice: int) -> float:
+	return (indice - (GRADE - 1) * 0.5) * PASSO_Z
 
 
 func _x_de(indice: int) -> float:
@@ -77,7 +87,7 @@ func _construir_alturas(imagem: Image) -> void:
 			var py := roundi(float(j) * lado / (GRADE - 1))
 			var h := imagem.get_pixel(px, py).r
 			var x := _x_de(i)
-			var z := _x_de(j)
+			var z := _z_de(j)
 			var distancia := Vector2(x, z).length() + COSTA_RUIDO * _ruido_costa.get_noise_2d(x, z)
 			h -= AFUNDAMENTO * smoothstep(RAIO_TERRA, RAIO_MAR, distancia)
 			alturas[j * GRADE + i] = h
@@ -89,7 +99,7 @@ func _aplainar(plato: Vector3) -> void:
 	var alvo := altura_em(centro.x, centro.y)
 	for j in GRADE:
 		for i in GRADE:
-			var peso := 1.0 - smoothstep(raio, raio + TRANSICAO_PLATO, Vector2(_x_de(i), _x_de(j)).distance_to(centro))
+			var peso := 1.0 - smoothstep(raio, raio + TRANSICAO_PLATO, Vector2(_x_de(i), _z_de(j)).distance_to(centro))
 			var indice := j * GRADE + i
 			alturas[indice] = lerpf(alturas[indice], alvo, peso)
 
@@ -103,8 +113,9 @@ func _montar_malha(splat: Image) -> void:
 			var px := roundi(float(i) * lado_splat / (GRADE - 1))
 			var py := roundi(float(j) * lado_splat / (GRADE - 1))
 			st.set_color(splat.get_pixel(px, py))
-			st.set_uv(Vector2(_x_de(i), _x_de(j)))
-			st.add_vertex(Vector3(_x_de(i), alturas[j * GRADE + i], _x_de(j)))
+			st.set_uv2(Vector2(desenho.distancias[j * GRADE + i], 0))
+			st.set_uv(Vector2(_x_de(i), _z_de(j)))
+			st.add_vertex(Vector3(_x_de(i), alturas[j * GRADE + i], _z_de(j)))
 	for j in GRADE - 1:
 		for i in GRADE - 1:
 			var a := j * GRADE + i

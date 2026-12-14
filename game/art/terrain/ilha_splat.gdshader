@@ -24,7 +24,7 @@ uniform vec2 piso_centro = vec2(0.0);
 uniform vec3 piso_tom = vec3(1.0);       // tom do piso (templo: azul-violeta)
 uniform float piso_tom_forca = 0.0;
 uniform float grama_saturacao : hint_range(0.0, 1.0) = 0.5;   // a grama da forja é muito verde
-uniform float saturacao : hint_range(0.0, 1.5) = 0.6;
+uniform float saturacao : hint_range(0.0, 1.5) = 0.86;
 uniform float pigmento_borda : hint_range(0.0, 1.0) = 0.55;   // escurecimento do pigmento nas bordas
 uniform float grao : hint_range(0.0, 0.2) = 0.05;             // grão fino do papel
 
@@ -75,6 +75,8 @@ void fragment() {
 	}
 
 	// Aguada: variação lenta de tom, em duas escalas, sem degradê liso.
+	float trilha = 1.0 - smoothstep(1.25, 2.25, UV2.x + ruido(uv * 0.9) * 0.6);
+	cor = mix(cor, terra * vec3(1.26, 1.07, 0.82), trilha * 0.88);
 	float aguada = ruido(uv * 0.04) * 0.6 + ruido(uv * 0.11 + 7.1) * 0.4;
 	cor *= mix(0.9, 1.07, aguada);
 

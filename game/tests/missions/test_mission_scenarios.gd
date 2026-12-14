@@ -39,17 +39,15 @@ func test_t12_first_without_rescue_keeps_that_as_first_final() -> void:
 	check_eq(s["current"]["final"], "nilo_livre", "atual distinto do histórico")
 
 
-func test_time_expired_after_m04_has_no_m05() -> void:
+func test_time_expired_after_m04_returns_to_bridge_and_keeps_m04() -> void:
 	var p := F.profile_with(["M01", "M02", "M03"])
 	var run := F.run_with({"a": p})
 	F.finish_bridge(run)
 	check(p.is_completed("M04"), "M04 concluída")
 	var r := run.apply_event(F.ev("time_expired"))
-	check(r["accepted"] and r["run"]["ended"], "instância encerrada")
-	check_eq(r["run"]["outcome"], "expired", "resultado")
-	var bell := run.apply_event(F.ev("bell_rung", {"actor": "a"}))
-	check(not bell["accepted"], "sino depois do tempo recusado")
-	check(not p.is_completed("M05"), "sem M05")
+	check(r["accepted"] and not r["run"]["ended"], "expiração volta à ponte sem encerrar")
+	check_eq(r["run"]["outcome"], "expired", "resultado da volta")
+	check(p.is_completed("M04"), "M04 continua valendo")
 	check_eq(p.diary["first_final"], "", "diário sem final")
 	check_eq(run.summary("a")["current"]["outcome"], "expired", "resumo")
 

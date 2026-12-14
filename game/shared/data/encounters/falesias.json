@@ -1,0 +1,19 @@
+{
+  "ilha": "falesias",
+  "encontros": [
+    {"id": "vigias_das_passarelas", "gatilho": "inicio", "semente": 2026,
+     "inimigos": [
+       {"ficha": "vigia_oco", "pos": [-4, 0, 2]},
+       {"ficha": "vigia_oco", "pos": [4, 0, 2]}
+     ]},
+    {"id": "musgo_dos_arcos", "gatilho": "inicio", "semente": 2027,
+     "inimigos": [
+       {"ficha": "musgo_vivo", "pos": [0, 0, -4]}
+     ]},
+    {"id": "topo_e_sineiro", "gatilho": "encontro:vigias_das_passarelas", "semente": 2028,
+     "inimigos": [
+       {"ficha": "gaivota_de_vidro", "pos": [-5, 0, -6]},
+       {"ficha": "sineiro_vazio", "pos": [5, 0, -6]}
+     ]}
+  ]
+}

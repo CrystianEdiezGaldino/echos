@@ -23,3 +23,5 @@ Produzir árvores com 600–1.800 triângulos e atlas 1024 como ponto de partida
 ## Câmeras de revisão
 
 Usar vista de cima a 55° com campo vertical de 40°. Ari ocupa 9–12% da altura, ou 7–9% no chefe. Conferir o porto em Passeio a 40°, com campo de 45°. Na zona Cena, inspecionar de perto a fachada e o horizonte. No Quadro fixo, guiar o olhar pela diagonal da passagem. Ao entrar em perigo, testar o retorno à vista de cima em 0,4 s.
+
+[Blocagem da Maré e metas por ilha](BlocagemMare.md) · [Estudo de referência: Kena](../../Referencias/Kena/para-echoes.md)

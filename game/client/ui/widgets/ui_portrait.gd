@@ -17,6 +17,7 @@ var initial: String = FALLBACK_INITIAL
 
 
 func setup(id: String, display_name: String, diameter: float) -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	custom_minimum_size = Vector2(diameter, diameter)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	initial = display_name.substr(0, 1).to_upper() if display_name != "" else FALLBACK_INITIAL

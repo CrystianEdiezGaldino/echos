@@ -12,7 +12,6 @@ repeatable = true
 steps = Array[String](["sino"])
 bindings = Array[Dictionary]([{
 "event": "bell_rung",
-"forbids_run": ["expired"],
 "requires_run": ["bell_unlocked"],
 "scope": "all",
 "step": "sino"

@@ -1,0 +1,1490 @@
+[
+  {
+    "inicio": "00:00:00",
+    "fim": "00:03:00",
+    "area": "Abertura: menu, cutscene e primeira caverna",
+    "tipo": "historia",
+    "resumo": "Menu de dificuldade sobre fundo escuro, texto narrado sobre máscaras de madeira que voltam ao pó, cutscene de uma figura na névoa e diálogo com um espírito. Termina numa caverna escura onde uma luz azul indica o caminho.",
+    "composicao": [
+      "Tela preta e textos lentos abrem o luto antes de qualquer controle",
+      "Pontos de luz azul-clara guiam o olhar dentro da escuridão, sem seta",
+      "Planeta grande no horizonte dá escala antes de a câmera descer para a caverna"
+    ],
+    "mecanica": [
+      "movimento básico",
+      "luz que guia"
+    ],
+    "ensino": "Sem tutorial: a luz azul que aparece à frente ensina para onde ir. O diálogo com o espírito dá o objetivo.",
+    "ritmo": "silêncio e luto, depois alívio ao encontrar a luz",
+    "prints": [
+      "prints/00-01-20_luz-guia-caverna.jpg"
+    ],
+    "licao_echoes": "A primeira caverna do farol pode ser guiada por um fio de luz de maré, sem texto, como o eco que aponta o caminho."
+  },
+  {
+    "inicio": "00:03:00",
+    "fim": "00:04:40",
+    "area": "Primeiro combate na mata escura e selo de runa",
+    "tipo": "combate",
+    "resumo": "Primeiro combate com inimigos sombrios marcados por um losango vermelho acima da cabeça. A protagonista ergue uma bolha azul de proteção. Em seguida, um disco de pedra gravado no chão marca a passagem.",
+    "composicao": [
+      "Marcador vermelho sobre cada inimigo lê de longe, mesmo na penumbra",
+      "Disco de runa no chão funciona como marco que anuncia a próxima área"
+    ],
+    "mecanica": [
+      "ataque corpo a corpo",
+      "defesa com bolha espiritual",
+      "marcador de inimigo"
+    ],
+    "ensino": "A bolha azul aparece durante a luta e o marcador vermelho diz quem é a ameaça. Sem texto.",
+    "ritmo": "tensão curta, depois alívio com o marco no chão",
+    "prints": [],
+    "licao_echoes": "O primeiro combate pode ensinar a defesa com o eco de forma visual, com um marcador claro sobre a ameaça, sem texto."
+  },
+  {
+    "inicio": "00:04:40",
+    "fim": "00:08:00",
+    "area": "Trilha da floresta com monolitos e primeiros companheiros",
+    "tipo": "exploracao",
+    "resumo": "Sai da ruína escura e entra numa trilha de terra, com monolitos gravados e lanternas acesas. Mais adiante aparecem os primeiros companheiros pequenos, e um deles pede interação.",
+    "composicao": [
+      "Luz de cima entrando por uma fenda no alto da ruína marca o destino",
+      "Monolitos ladeiam a trilha e formam um corredor visual",
+      "Lanternas acesas e uma estátua de raposa guiam o olhar para a próxima área",
+      "Cor sai do cinza para o verde à medida que a trilha avança"
+    ],
+    "mecanica": [
+      "exploração",
+      "interação com companheiro"
+    ],
+    "ensino": "Um aviso de interação aparece na tela quando o companheiro está ao alcance, sem explicar mais nada.",
+    "ritmo": "alívio; a paleta muda de escura para verde",
+    "prints": [
+      "prints/00-04-40_luz-de-cima-na-ruina.jpg"
+    ],
+    "licao_echoes": "A saída de uma área apertada para um vale aberto pode ser marcada por luz vinda do alto e lanternas em trilha, como as ilhas que se abrem para o farol."
+  },
+  {
+    "inicio": "00:08:00",
+    "fim": "00:10:00",
+    "area": "Coleta dos companheiros pequenos em clareira com flores roxas",
+    "tipo": "coleta",
+    "resumo": "Clareira com flores roxas e pedras. O jogador interage com companheiros pequenos escondidos, que aparecem com contador de progresso no topo da tela (1 de 5, depois 2 de 5, 3 de 5).",
+    "composicao": [
+      "Flores roxas e vegetação alta destacam os pontos de coleta contra o verde",
+      "Brilho sutil no companheiro dá o ponto de interação",
+      "Pedras e tronco caído formam pequenos obstáculos sem bloquear a passagem"
+    ],
+    "mecanica": [
+      "coleta",
+      "contador de progresso"
+    ],
+    "ensino": "O primeiro achado ensina a coleta: um contador aparece no topo com o total. Depois da primeira vez, o jogador já sabe o que fazer.",
+    "ritmo": "recompensa leve, repetida a cada achado",
+    "prints": [
+      "prints/00-08-22_contador-de-coleta.jpg"
+    ],
+    "licao_echoes": "Os companheiros do eco podem ser coletados com um contador discreto no topo da tela, que dá à exploração uma meta sem interromper a calma."
+  },
+  {
+    "inicio": "00:10:00",
+    "fim": "00:12:00",
+    "area": "Raiz corrompida, fonte curada e ponte de pedra",
+    "tipo": "exploracao",
+    "resumo": "Em um altar com folhagem, um companheiro pequeno senta-se sobre uma almofada. Logo adiante, uma árvore cercada por vermelho corrompido. Depois, uma fonte com flores azuis cresce ao redor de um disco de pedra, mostrando a mesma área depois de purificada. Por fim, uma ponte de pedra sobre a água.",
+    "composicao": [
+      "Vermelho saturado e brilhante contra o verde sinaliza corrupção, de longe",
+      "Flores azuis e cristais brancos cercam o disco da fonte, dando a cura pela cor",
+      "Cascata ao fundo e pedra em arco guiam para a ponte"
+    ],
+    "mecanica": [
+      "exploração",
+      "ponte de pedra"
+    ],
+    "ensino": "A diferença entre o vermelho doente e o azul curado mostra o efeito da purificação sem texto.",
+    "ritmo": "tensão suave no vermelho, alívio na fonte",
+    "prints": [
+      "prints/00-10-24_raiz-corrompida-vermelha.jpg",
+      "prints/00-10-40_texto-purificar-coracao.jpg"
+    ],
+    "licao_echoes": "Uma fonte da maré curada pode ser mostrada por contraste direto com a mesma área corrompida, com a cor azul brotando ao redor do marco."
+  },
+  {
+    "inicio": "00:12:00",
+    "fim": "00:13:20",
+    "area": "Combate ensinando o companheiro a atacar e a empurrar",
+    "tipo": "combate",
+    "resumo": "Combate numa clareira com inimigos avermelhados. Ao atacar, a barra de coragem enche. Um painel lateral explica que os companheiros afastam os inimigos e que a coragem pode ser gasta em ações. Depois aparece a ação do companheiro.",
+    "composicao": [
+      "Inimigos avermelhados ficam no fundo, enquanto a personagem avança com o olhar pelo centro",
+      "Explosão vermelha ao acertar marca o impacto"
+    ],
+    "mecanica": [
+      "combate",
+      "barra de coragem",
+      "ação do companheiro"
+    ],
+    "ensino": "Um painel lateral com imagem pequena mostra a coragem e o gasto, sem bloquear a luta. A primeira vez que a ação aparece, ela já vem com o aviso 'pronto para agir'.",
+    "ritmo": "tensão curta, depois instrução no meio da ação",
+    "prints": [
+      "prints/00-12-41_painel-coragem-e-companheiro.jpg"
+    ],
+    "licao_echoes": "Uma ação de eco pode ser apresentada no meio do combate com um painel pequeno e uma imagem, para não parar a luta."
+  },
+  {
+    "inicio": "00:13:20",
+    "fim": "00:15:40",
+    "area": "Ponte de pedra com objeto a ser empurrado pelo companheiro",
+    "tipo": "puzzle",
+    "resumo": "Depois de uma luta, um companheiro pode pegar objetos do ambiente. Um painel ensina que basta apertar para pegar e mirar com o analógico para dizer para onde levar. A personagem solta o objeto no ponto certo.",
+    "composicao": [
+      "O objeto pesado fica no caminho da passagem, em destaque por luz e sombra",
+      "O ponto de soltura é uma área plana marcada pelo contraste do chão"
+    ],
+    "mecanica": [
+      "companheiro pega objeto",
+      "mirar e soltar",
+      "transporte"
+    ],
+    "ensino": "Painel de texto curto com ícones, aparecendo logo ao lado do objeto. Na primeira vez, o jogo mostra o comando de soltar ao pé da tela ('Release Object').",
+    "ritmo": "alívio e recompensa com o caminho liberado",
+    "prints": [
+      "prints/00-14-02_painel-objeto-companheiro.jpg"
+    ],
+    "licao_echoes": "O eco pode pegar uma placa ou pedra e levá-la até o ponto que o jogador mirar, ensinado num painel curto logo ao lado do objeto."
+  },
+  {
+    "inicio": "00:15:40",
+    "fim": "00:16:40",
+    "area": "Ruínas de pedra com barris e inimigos na escadaria",
+    "tipo": "combate",
+    "resumo": "Ruína com escadaria de pedra e barris. Uma corrida rápida leva a um grupo de inimigos que sobe a escada. A personagem luta na subida.",
+    "composicao": [
+      "Escadaria diagonal leva o olhar para cima, para a próxima área",
+      "Vegetação densa em volta das bordas separa caminho e decoração"
+    ],
+    "mecanica": [
+      "combate em escada",
+      "corrida"
+    ],
+    "ensino": "Nenhum novo; reaproveita o combate já ensinado.",
+    "ritmo": "tensão crescente na escada",
+    "prints": [],
+    "licao_echoes": "Uma escadaria de pedra com inimigos subindo funciona como gargalo visual, que força o combate num lugar já conhecido."
+  },
+  {
+    "inicio": "00:16:40",
+    "fim": "00:18:40",
+    "area": "Arena de raízes corrompidas com chefe de máscara",
+    "tipo": "chefe",
+    "resumo": "Antes da luta, um close-up de uma criatura com máscara ornamentada e manto. O texto diz que morte e corrupção são tudo o que resta. A luta acontece num espaço de pedra com raízes vermelhas, com barra de vida no topo. Em momentos da luta, a personagem solta um golpe azul que aparece como explosão na arena.",
+    "composicao": [
+      "Close-up da máscara abre a luta como cena, antes do primeiro golpe",
+      "Raízes vermelhas em volta da arena limitam o espaço sem paredes",
+      "Portal de pedra ao fundo funciona como destino da luta"
+    ],
+    "mecanica": [
+      "chefe",
+      "esquiva",
+      "purificação com onda azul"
+    ],
+    "ensino": "A barra de vida do chefe aparece no topo, e os golpes são lidos pela animação do corpo antes de atingir.",
+    "ritmo": "tensão alta; a purificação dá alívio no fim da luta",
+    "prints": [
+      "prints/00-18-17_chefe-explosao-azul.jpg"
+    ],
+    "licao_echoes": "O chefe do eco pode aparecer em close-up da máscara antes da luta, e o golpe azul de maré pode aparecer no meio da luta para lembrar a cura."
+  },
+  {
+    "inicio": "00:19:00",
+    "fim": "00:20:40",
+    "area": "Conversa com os irmãos sobre a máscara",
+    "tipo": "historia",
+    "resumo": "A personagem se agacha entre os companheiros, que se aproximam, e os irmãos conversam sobre um espírito que usava uma máscara com chifres. O diálogo é curto e tem legenda na parte de baixo da tela.",
+    "composicao": [
+      "Enquadramento próximo dos personagens, com fundo desfocado de floresta",
+      "Luz quente vinda de uma lanterna atrás guia o olhar para o grupo"
+    ],
+    "mecanica": [
+      "diálogo",
+      "companheiros"
+    ],
+    "ensino": "A legenda aparece em linha única na parte de baixo, sem caixa grande.",
+    "ritmo": "alívio e calor humano depois do chefe",
+    "prints": [],
+    "licao_echoes": "Depois de um chefe, uma cena curta com os companheiros do eco, em enquadramento próximo e luz quente, devolve o clima de paz."
+  },
+  {
+    "inicio": "00:20:40",
+    "fim": "00:22:20",
+    "area": "Escadaria de pedra até o mirante com árvore de habilidades",
+    "tipo": "exploracao",
+    "resumo": "Sobe uma escadaria de pedra em direção à luz do alto. No mirante, aparece a vista de montanhas. Um aviso indica o mapa disponível, e depois a tela de habilidades abre com o progresso dos companheiros.",
+    "composicao": [
+      "Escadaria em diagonal com luz no topo marca o destino",
+      "Lanterna na lateral indica o caminho e separa o caminho da decoração",
+      "Vista do mirante mostra o próximo grande espaço ao longe"
+    ],
+    "mecanica": [
+      "exploração",
+      "mapa",
+      "árvore de habilidades",
+      "progresso dos companheiros"
+    ],
+    "ensino": "O aviso de mapa aparece no canto da tela ao chegar ao mirante. A tela de habilidades usa cadeados e um nível de progresso para mostrar o que vem depois.",
+    "ritmo": "pausa para contemplar a vista; depois o ritmo volta",
+    "prints": [
+      "prints/00-20-44_escadaria-com-luz-no-topo.jpg"
+    ],
+    "licao_echoes": "Subir até um mirante com a luz no topo pode ser a forma de mostrar a próxima ilha do arquipélago antes de liberar o mapa."
+  },
+  {
+    "inicio": "00:22:20",
+    "fim": "00:23:40",
+    "area": "Caminho que escurece: corrupção crescente na floresta",
+    "tipo": "exploracao",
+    "resumo": "Um caminho de floresta verde leva a um trecho com raízes escuras cobrindo uma árvore, depois a uma pilha de pedras envolta em espinhos e, por fim, a um santuário vermelho com olhos brilhantes.",
+    "composicao": [
+      "Vegetação verde no início, depois cada quadro tem mais preto e vermelho",
+      "Raízes escuras em volta da árvore funcionam como marco de corrupção",
+      "Olhos vermelhos brilhantes no fundo são o destino visual da área"
+    ],
+    "mecanica": [
+      "exploração",
+      "corrupção"
+    ],
+    "ensino": "A mudança de paleta ensina o perigo antes de qualquer aviso escrito.",
+    "ritmo": "tensão crescente, sem combate ainda",
+    "prints": [
+      "prints/00-23-46_santuario-vermelho-olhos.jpg"
+    ],
+    "licao_echoes": "A corrupção pode crescer aos poucos, do verde para o vermelho, até um santuário doente que mostra o destino da área."
+  },
+  {
+    "inicio": "00:23:40",
+    "fim": "00:25:20",
+    "area": "Chegada à vila corrompida e missão de ajudar o aldeão",
+    "tipo": "combate",
+    "resumo": "Um aviso de missão aparece no canto: 'ajudar Taro, combater a corrupção no centro da vila'. A personagem luta contra inimigos vermelhos, passa por um portal de luz azul e chega a uma barreira de energia com uma porta.",
+    "composicao": [
+      "Portal azul ao fundo guia o olhar para o próximo espaço",
+      "Barreira de energia azul com faíscas separa a vila do resto"
+    ],
+    "mecanica": [
+      "combate",
+      "missão",
+      "barreira"
+    ],
+    "ensino": "A missão aparece em texto pequeno no canto superior esquerdo, com a meta escrita em uma linha.",
+    "ritmo": "tensão de combate, depois curiosidade diante da barreira",
+    "prints": [],
+    "licao_echoes": "A missão pode ser mostrada como uma linha pequena no canto, e a primeira entrada numa vila pode ser marcada por uma barreira de luz azul que se abre com o progresso."
+  },
+  {
+    "inicio": "00:25:20",
+    "fim": "00:26:40",
+    "area": "Vila: hub, loja e checklist de colecionáveis",
+    "tipo": "hub",
+    "resumo": "Praça da vila com casas de madeira, flores e uma árvore vermelha. Uma loja aparece com um aviso de nova cabana. O mapa aberto mostra a missão e um checklist de colecionáveis com contadores.",
+    "composicao": [
+      "Praça aberta com casas em volta, com caminho de terra que leva ao centro",
+      "Árvore vermelha no fundo indica a parte da vila ainda não visitada"
+    ],
+    "mecanica": [
+      "hub",
+      "loja",
+      "mapa",
+      "checklist de colecionáveis"
+    ],
+    "ensino": "O checklist mostra quantos itens existem em cada categoria, sem texto explicativo.",
+    "ritmo": "pausa; o jogador pode escolher o que fazer",
+    "prints": [],
+    "licao_echoes": "O hub da vila pode ter um checklist de colecionáveis por categoria, para o jogador ver o que falta sem depender de texto longo."
+  },
+  {
+    "inicio": "00:26:40",
+    "fim": "00:28:20",
+    "area": "Baú amaldiçoado em arena da vila",
+    "tipo": "combate",
+    "resumo": "Um baú amaldiçoado aparece com a meta 'derrote todos os inimigos'. A luta acontece numa arena de vila, com inimigos avermelhados e um contador de inimigos no topo. Depois de vencer, a personagem sobe a escada da vila.",
+    "composicao": [
+      "Mesa e toldos formam o limite da arena sem paredes visíveis",
+      "Baú iluminado em vermelho é o destino da luta"
+    ],
+    "mecanica": [
+      "combate em arena",
+      "baú amaldiçoado",
+      "contador de inimigos"
+    ],
+    "ensino": "A meta do baú fica escrita no canto ('Defeat all enemies') e o contador de inimigos no topo mostra quantos faltam.",
+    "ritmo": "tensão de arena, depois alívio ao vencer",
+    "prints": [],
+    "licao_echoes": "Uma arena de vila com meta escrita no canto e contador no topo deixa o combate claro sem parar a exploração."
+  },
+  {
+    "inicio": "00:28:20",
+    "fim": "00:29:40",
+    "area": "Santuário azul na vila e ponte de madeira",
+    "tipo": "travessia",
+    "resumo": "A personagem passa por uma casa de madeira, sobe uma ponte de madeira e chega a um santuário de pedra azul com flores roxas. Ao interagir, o santuário ativa um teletransporte (Warp).",
+    "composicao": [
+      "Ponte de madeira leva o olhar até a casa no alto",
+      "Pedra azul brilhante no meio das flores roxas destaca o santuário",
+      "Árvore retorcida ao lado enquadra o marco"
+    ],
+    "mecanica": [
+      "travessia",
+      "santuário de teletransporte"
+    ],
+    "ensino": "O santuário brilha quando perto, e o comando aparece na tela ('Warp') quando a personagem está ao alcance.",
+    "ritmo": "alívio; a rota fica mais curta",
+    "prints": [],
+    "licao_echoes": "Um marco de maré que brilha quando o jogador chega perto pode funcionar como ponto de teletransporte entre as ilhas do farol."
+  },
+  {
+    "inicio": "00:30:00",
+    "fim": "00:30:40",
+    "area": "Loja da vila com itens simples",
+    "tipo": "hub",
+    "resumo": "Caminho de terra leva a uma loja de madeira com uma lista de itens (vaso, cogumelo, trevo), cada um com preço. O jogador escolhe e compra, ou sai.",
+    "composicao": [
+      "Casas com telhado de palha e cores quentes à esquerda enquadram o caminho",
+      "Lista de itens com ícone à esquerda e preço à direita organiza a leitura"
+    ],
+    "mecanica": [
+      "compra de itens",
+      "moeda"
+    ],
+    "ensino": "Os comandos aparecem no rodapé da tela ('Purchase', 'Leave Store') sem explicação extra.",
+    "ritmo": "pausa de administração entre áreas",
+    "prints": [],
+    "licao_echoes": "A loja do farol pode ser uma parada curta no caminho, com lista de ícones e preço, para o jogador respirar antes da próxima área."
+  },
+  {
+    "inicio": "00:30:40",
+    "fim": "00:32:40",
+    "area": "Trilha de lanternas de pedra e história das máscaras",
+    "tipo": "historia",
+    "resumo": "Trilha iluminada por lanternas de pedra leva a um santuário. Um ancião, em close, segura algo nas mãos e fala sobre um poder que se esvaiu há muito. Uma máscara de madeira pendurada num poste com lanterna aparece em close, e os irmãos ouvem a explicação.",
+    "composicao": [
+      "Sequência de lanternas de pedra forma uma trilha iluminada até o santuário",
+      "Close-up das mãos do ancião e da lanterna dá intimidade",
+      "Máscara no poste enquadrada ao centro, com lanterna acesa ao lado"
+    ],
+    "mecanica": [
+      "diálogo",
+      "história por objeto"
+    ],
+    "ensino": "A história é contada primeiro por imagem (máscara, lanterna) e só depois pela fala, com legenda curta.",
+    "ritmo": "calma e melancolia",
+    "prints": [],
+    "licao_echoes": "A história do farol pode ser contada por objetos em close, como uma máscara ou uma lanterna, antes da fala que a explica."
+  },
+  {
+    "inicio": "00:33:00",
+    "fim": "00:34:40",
+    "area": "Caminho escuro até a missão de Taro e clareira com mancha roxa",
+    "tipo": "exploracao",
+    "resumo": "Entra num trecho escuro de pedra e pouca luz e depois volta ao verde. O aviso 'Ajudar Taro' aparece no canto. Mais adiante, uma mancha roxa de corrupção toma a grama ao lado da trilha. Uma cena breve mostra criaturas pequenas em fila diante de uma pedra.",
+    "composicao": [
+      "Escuridão no início, depois a luz volta com o caminho verde",
+      "Mancha roxa de corrupção à direita da trilha marca o desvio",
+      "Fila de criaturas pequenas diante de uma pedra forma um quadro de cena"
+    ],
+    "mecanica": [
+      "missão",
+      "corrupção visível"
+    ],
+    "ensino": "O nome da missão aparece no canto superior com uma linha curta. A corrupção é lida pela cor, sem texto.",
+    "ritmo": "tensão suave, sem combate",
+    "prints": [],
+    "licao_echoes": "A corrupção pode ser sinalizada por uma mancha de cor contrastante ao lado do caminho, sem bloquear a passagem."
+  },
+  {
+    "inicio": "00:34:40",
+    "fim": "00:35:40",
+    "area": "Ponte de madeira e portal de luz guardado por criaturas",
+    "tipo": "travessia",
+    "resumo": "Atravessa uma ponte de madeira com corrimão de corda. Uma escadaria sobe até um portal de luz azul com uma esfera dourada ao centro, ladeado por criaturas escuras e vermelhas. Os companheiros pequenos seguem a personagem, e uma legenda sugere que o caminho leva a Taro.",
+    "composicao": [
+      "Ponte de madeira leva o olhar para a frente",
+      "Portal de luz azul com esfera dourada é o destino visual, no alto da escadaria",
+      "Criaturas ladeiam o portal em simetria, marcando o acesso"
+    ],
+    "mecanica": [
+      "travessia",
+      "companheiros que seguem"
+    ],
+    "ensino": "A legenda na parte de baixo ('siga isto, talvez leve a Taro') indica o próximo passo, sem marcador.",
+    "ritmo": "tensão de portal, alívio na ponte",
+    "prints": [],
+    "licao_echoes": "Um portal de luz no alto de uma escadaria, ladeado por criaturas, pode ser o destino, com a sugestão de um personagem guia."
+  },
+  {
+    "inicio": "00:35:40",
+    "fim": "00:37:20",
+    "area": "Vila de casas de madeira, sino e carta do aldeão",
+    "tipo": "coleta",
+    "resumo": "Passa por um sino pendurado e entra numa vila de casas com telhado de palha. Sobe a escada de uma casa, examina uma gaveta e acha uma carta. Um aviso explica que o item pertence a um aldeão e deve ser devolvido à casa dele, marcada no mapa.",
+    "composicao": [
+      "Sino pendurado enquadra a entrada da vila",
+      "Escadas e corrimões levam à porta da casa",
+      "Luz quente dentro da casa destaca o objeto a pegar"
+    ],
+    "mecanica": [
+      "exploração",
+      "item de missão",
+      "mapa"
+    ],
+    "ensino": "Aviso em tela preta com ilustração do item e uma frase curta: devolva ao dono, local marcado no mapa.",
+    "ritmo": "descoberta e pequena recompensa",
+    "prints": [],
+    "licao_echoes": "Um item de missão achado dentro de uma casa, com aviso curto e local marcado no mapa, dá motivo para voltar à vila sem texto longo."
+  },
+  {
+    "inicio": "00:37:40",
+    "fim": "00:38:40",
+    "area": "Porta selada com anel dourado e combate com criaturas redondas",
+    "tipo": "combate",
+    "resumo": "Diante de uma porta de madeira com anel dourado e corrupção vermelha nas raízes, a personagem luta contra um grupo de criaturas redondas e depois contra uma criatura rosa-avermelhada com orbe azul.",
+    "composicao": [
+      "Anel dourado no centro da porta é o destino visual da área",
+      "Raízes vermelhas em volta da porta separam o caminho da corrupção"
+    ],
+    "mecanica": [
+      "combate em grupo",
+      "porta selada"
+    ],
+    "ensino": "O anel dourado sinaliza que a porta não abre antes de a área ser limpa, sem texto.",
+    "ritmo": "tensão longa de combate",
+    "prints": [],
+    "licao_echoes": "Uma porta selada com anel dourado pode dizer que a passagem só abre depois de restaurar a área, sem texto de tutorial."
+  },
+  {
+    "inicio": "00:38:40",
+    "fim": "00:40:20",
+    "area": "Casas de madeira e escadaria de pedra até a clareira escura",
+    "tipo": "exploracao",
+    "resumo": "Depois do combate, caminha por casas de madeira, passa por uma galeria de ervas altas e sobe uma escadaria de pedra até uma luz no alto. Um companheiro aparece ao fundo. Uma cena curta mostra o rosto da personagem.",
+    "composicao": [
+      "Escadaria de pedra com luz no alto é o destino",
+      "Ervas altas nos lados formam moldura para a subida"
+    ],
+    "mecanica": [
+      "exploração",
+      "subida"
+    ],
+    "ritmo": "transição e respiro antes da clareira escura",
+    "prints": [],
+    "licao_echoes": "Subir uma escadaria de pedra em direção à luz de uma clareira pode ser a passagem entre uma área calma e uma área doente."
+  },
+  {
+    "inicio": "00:40:20",
+    "fim": "00:41:40",
+    "area": "Clareira escura de raízes retorcidas com combate",
+    "tipo": "combate",
+    "resumo": "Entra numa clareira de raízes retorcidas e pedras escuras com inimigos vermelhos. A luta acontece em sequência até uma criatura grande e vermelha. A personagem ataca num giro e a barra de energia sobe.",
+    "composicao": [
+      "Raízes retorcidas e pedras escuras fecham a clareira em volta",
+      "Inimigos vermelhos marcam o perigo ao longe"
+    ],
+    "mecanica": [
+      "combate",
+      "ataque giratório"
+    ],
+    "ensino": "Nenhum novo; reaproveita o combate já conhecido.",
+    "ritmo": "tensão contínua",
+    "prints": [],
+    "licao_echoes": "Uma clareira fechada por raízes retorcidas mostra o grau de corrupção antes de o combate começar."
+  },
+  {
+    "inicio": "00:41:40",
+    "fim": "00:42:20",
+    "area": "Ensino seguro da nuvem de lágrimas da floresta",
+    "tipo": "exploracao",
+    "resumo": "Em um gramado verde plano, sem inimigos, um painel mostra as lágrimas da floresta: devolvem o companheiro à forma original e, em forma de nuvem, ele ataca inimigos, destrói barreiras e limpa a corrupção. O jogador move a nuvem com o analógico.",
+    "composicao": [
+      "Gramado verde plano sem inimigos é o espaço seguro de ensino",
+      "Nuvem azul brilhante no centro é o efeito que o painel explica"
+    ],
+    "mecanica": [
+      "nuvem de lágrimas",
+      "mover a nuvem",
+      "limpar corrupção",
+      "destruir barreira"
+    ],
+    "ensino": "Painel em tela cheia com imagem pequena do efeito e três frases curtas com ícones. Acontece num lugar seguro, antes do primeiro uso obrigatório.",
+    "ritmo": "pausa e instrução; alívio",
+    "prints": [
+      "prints/00-41-40_painel-lagrimas-da-floresta.jpg"
+    ],
+    "licao_echoes": "A mecânica de limpar corrupção pode ser ensinada num gramado vazio, com painel de imagem pequena e três frases, para o jogador aprender sem pressão."
+  },
+  {
+    "inicio": "00:42:00",
+    "fim": "00:43:00",
+    "area": "Massa vermelha de espinhos limpa pela nuvem azul",
+    "tipo": "puzzle",
+    "resumo": "Um caminho entre rochas e grama é bloqueado por uma massa vermelha de espinhos. O companheiro, em forma de nuvem, é lançado sobre ela e a dissolve. Ao fundo, uma fonte de pedra com brilho intenso aparece.",
+    "composicao": [
+      "Massa vermelha tem contraste forte com o verde e marca o bloqueio",
+      "Fonte de pedra com brilho ao fundo puxa o olhar para o próximo passo"
+    ],
+    "mecanica": [
+      "nuvem de lágrimas",
+      "limpar barreira"
+    ],
+    "ensino": "Reaproveita o ensino do painel anterior, sem novo texto.",
+    "ritmo": "tensão curta, depois alívio",
+    "prints": [],
+    "licao_echoes": "Uma barreira de corrupção pode ser o bloqueio do puzzle, e a onda de maré ou o eco que a limpa revela a passagem."
+  },
+  {
+    "inicio": "00:43:00",
+    "fim": "00:44:00",
+    "area": "Clareira em anel de pedra com objeto a levar",
+    "tipo": "puzzle",
+    "resumo": "Clareira com anel de pedras e um objeto no centro. O companheiro é mandado pegar o objeto e levá-lo até a borda do anel, onde a personagem solta. Ao lado direito, uma flor-broto azul brilha.",
+    "composicao": [
+      "Anel de pedras cria um alvo visual claro para soltar o objeto",
+      "Flores roxas nas bordas indicam a área de ação"
+    ],
+    "mecanica": [
+      "companheiro pega objeto",
+      "soltar no anel"
+    ],
+    "ensino": "Mesmo gesto da ponte, agora sem painel: o jogo repete a ação e o jogador já sabe o que fazer.",
+    "ritmo": "concentração curta",
+    "prints": [],
+    "licao_echoes": "Repetir o mesmo gesto num lugar novo, sem painel, mostra que o jogador já aprendeu; o eco pode levar objetos até um anel de maré com o mesmo comando."
+  },
+  {
+    "inicio": "00:44:00",
+    "fim": "00:44:40",
+    "area": "Flor-broto azul e descida para o poço de água",
+    "tipo": "travessia",
+    "resumo": "Caminho com uma flor-broto azul brilhante e pedras, depois uma passagem estreita por rochas escuras. A personagem desce por uma rampa e pula para uma área com água azul e pilares de pedra.",
+    "composicao": [
+      "Flor azul brilhante é o marco do destino à direita",
+      "Pilares de pedra funcionam como degraus para a descida"
+    ],
+    "mecanica": [
+      "travessia",
+      "pulo para baixo"
+    ],
+    "ensino": "Nenhum; a flor azul sugere a direção.",
+    "ritmo": "alívio e descida",
+    "prints": [],
+    "licao_echoes": "Um marco de luz azul à direita pode mostrar a rota de descida até uma queda de água da maré, com pilares de pedra como degraus."
+  },
+  {
+    "inicio": "00:45:00",
+    "fim": "00:46:00",
+    "area": "Clareira vermelha de cristais com barreira azul e água que cura",
+    "tipo": "combate",
+    "resumo": "Combate numa clareira escura com cristais vermelhos brilhando. Uma cúpula azul de proteção se ergue no centro. Depois, a água azul se espalha pelo chão e a área começa a mudar de cor, com cristais brancos e flores crescendo.",
+    "composicao": [
+      "Cristais vermelhos nas bordas marcam o perigo",
+      "A cúpula azul no centro é o alvo visual da luta e da cura",
+      "A água azul que se espalha forma um caminho claro de cura"
+    ],
+    "mecanica": [
+      "combate",
+      "barreira azul",
+      "cura pela água",
+      "ataques Slam e Spin"
+    ],
+    "ensino": "Os comandos aparecem no canto inferior direito durante a luta (Slam, Spin, Release), sem painel extra.",
+    "ritmo": "tensão e depois alívio com a cor voltando",
+    "prints": [
+      "prints/00-45-18_area-voltando-a-verde.jpg"
+    ],
+    "licao_echoes": "Uma cúpula azul no centro da clareira corrompida pode marcar o alvo da luta, e a água de maré espalhada depois mostra a cura pela cor."
+  },
+  {
+    "inicio": "00:46:00",
+    "fim": "00:47:00",
+    "area": "Mata de raízes com criatura de núcleo vermelho e anel dourado",
+    "tipo": "chefe",
+    "resumo": "Criatura grande de raízes e núcleo vermelho aparece em close. A luta acontece entre troncos secos com figuras altas e armadas. Um anel dourado aparece quando a personagem acerta a defesa no tempo certo.",
+    "composicao": [
+      "Núcleo vermelho no alto da criatura é o alvo visual",
+      "Troncos secos e brancos limitam a arena sem paredes"
+    ],
+    "mecanica": [
+      "chefe",
+      "defesa no tempo certo",
+      "anel dourado de acerto"
+    ],
+    "ensino": "O anel dourado aparece quando a defesa acerta, e a cor indica o acerto antes de qualquer texto.",
+    "ritmo": "tensão alta, luta longa",
+    "prints": [],
+    "licao_echoes": "A defesa do chefe do eco pode dar um anel dourado de acerto, uma pista visual que ensina o tempo certo sem texto."
+  },
+  {
+    "inicio": "00:47:00",
+    "fim": "00:47:40",
+    "area": "Passagem de raízes brancas até clareira verde com flor-lanterna",
+    "tipo": "travessia",
+    "resumo": "Sai de uma área escura com raízes brancas e chega a um caminho verde. Ao fundo, uma flor-lanterna com orbe azul brilhante marca a clareira seguinte.",
+    "composicao": [
+      "Raízes brancas à esquerda formam moldura escura que destaca o verde à frente",
+      "Flor-lanterna com orbe azul é o marco do destino"
+    ],
+    "mecanica": [
+      "travessia",
+      "marco de cura"
+    ],
+    "ensino": "Nenhum; o marco brilhante chama a atenção sozinho.",
+    "ritmo": "alívio, luz volta depois da escuridão",
+    "prints": [],
+    "licao_echoes": "Uma flor-lanterna com orbe de maré marca o fim da área escura e o começo da verde, sem texto."
+  },
+  {
+    "inicio": "00:48:00",
+    "fim": "00:48:40",
+    "area": "Coleta de companheiros e arco de madeira",
+    "tipo": "coleta",
+    "resumo": "Contador 'achados' aparece no topo (11 de 15). A personagem corta um bulbo rosa que solta uma explosão azul. Depois, uma mesa de madeira mostra um arco como item achado (Bow).",
+    "composicao": [
+      "Pétalas e frutos vermelhos no chão guiam para o bulbo",
+      "Mesa de madeira com itens espalhados forma uma pequena oficina"
+    ],
+    "mecanica": [
+      "coleta",
+      "contador",
+      "arma nova (arco)"
+    ],
+    "ensino": "Um nome de item aparece no topo, sem explicação maior. O uso do arco fica para depois.",
+    "ritmo": "recompensa leve",
+    "prints": [],
+    "licao_echoes": "A coleta pode terminar com um item novo mostrado em mesa de oficina, para o jogador entender o que vai usar sem texto."
+  },
+  {
+    "inicio": "00:49:00",
+    "fim": "00:50:40",
+    "area": "Floresta de névoa azul com irmãos perdidos",
+    "tipo": "historia",
+    "resumo": "Na névoa azul, os dois companheiros pedem ajuda e procuram os irmãos perdidos. Um inseto brilhante verde guia por um instante. A cena escurece e termina com o rosto de uma figura de olhos rosados.",
+    "composicao": [
+      "Névoa azul clara reduz a profundidade e cria clima de busca",
+      "Inseto verde brilhante guia o olhar no escuro",
+      "Figura de olhos rosados no fim cria o mistério do próximo passo"
+    ],
+    "mecanica": [
+      "diálogo",
+      "busca"
+    ],
+    "ensino": "A busca é contada por legendas curtas e por imagem (névoa e luz guia).",
+    "ritmo": "tensão suave que cresce até o fim",
+    "prints": [],
+    "licao_echoes": "Uma névoa azul com um ponto de luz guia pode dar o clima de busca sem texto, e o eco aponta o caminho no momento certo."
+  },
+  {
+    "inicio": "00:51:00",
+    "fim": "00:51:40",
+    "area": "Floresta enorme: dúvida de direção e mapa do destino",
+    "tipo": "exploracao",
+    "resumo": "Uma legenda pergunta como saber onde procurar numa floresta enorme. O mapa abre com o caminho da floresta marcado. Depois, uma cachoeira e um tronco-ponte aparecem numa trilha.",
+    "composicao": [
+      "Árvores secas e brancas em volta criam escala e confusão",
+      "O mapa mostra o destino com marcação clara sobre o pergaminho",
+      "Cachoeira com tronco-ponte aparece como novo ponto de passagem"
+    ],
+    "mecanica": [
+      "exploração",
+      "mapa",
+      "checklist de colecionáveis"
+    ],
+    "ensino": "O mapa usa um marcador simples sobre o pergaminho e uma lista lateral de colecionáveis.",
+    "ritmo": "dúvida e pausa, depois passagem",
+    "prints": [],
+    "licao_echoes": "O farol pode mostrar o destino no mapa com um marcador simples, para o jogador saber para onde ir sem depender de texto."
+  },
+  {
+    "inicio": "00:52:00",
+    "fim": "00:52:40",
+    "area": "Trilha de samambaias com armadura cinzenta e corrupção sob um tronco",
+    "tipo": "combate",
+    "resumo": "Caminho de samambaias. Um inimigo cinzento e armado aparece ao fundo, depois a personagem enfrenta a criatura. Uma massa vermelha sob um tronco caído cuida da passagem com faíscas douradas.",
+    "composicao": [
+      "Samambaias nas laterais guiam o caminho",
+      "Tronco caído com corrupção vermelha marca o bloqueio"
+    ],
+    "mecanica": [
+      "combate",
+      "corrupção como bloqueio"
+    ],
+    "ensino": "Nenhum; reaproveita o combate e a corrupção já vistos.",
+    "ritmo": "tensão curta",
+    "prints": [],
+    "licao_echoes": "Uma massa vermelha debaixo de um tronco pode ser o bloqueio que a nuvem do companheiro limpa, reaproveitando a pista de cor."
+  },
+  {
+    "inicio": "00:53:00",
+    "fim": "00:53:40",
+    "area": "Salto para galho e loja de cosméticos da vila",
+    "tipo": "hub",
+    "resumo": "A personagem salta até um galho que brilha em azul. Depois, uma loja de madeira mostra uma lista de itens e cosméticos (vaso, cogumelo, trevo, bastão) com contagem de coletados e uma opção de guardar.",
+    "composicao": [
+      "Galho brilhante em azul marca o ponto do salto",
+      "Lista de itens com contagem e ícones organiza a leitura da loja"
+    ],
+    "mecanica": [
+      "salto",
+      "loja",
+      "colecionáveis com contagem"
+    ],
+    "ensino": "A contagem mostra o progresso de cada item (por exemplo, 1 de 1, 4 de 4).",
+    "ritmo": "pausa leve",
+    "prints": [],
+    "licao_echoes": "A loja pode mostrar contagem de itens coletados por categoria, com ícone simples, para o jogador ver o progresso sem texto longo."
+  },
+  {
+    "inicio": "00:54:00",
+    "fim": "00:55:40",
+    "area": "Montanha de névoa, lago com cachoeira e pedra sobre a água",
+    "tipo": "travessia",
+    "resumo": "Caminho verde até uma faixa de título de nova região. Depois, uma silhueta e luzes na névoa dão escala. A personagem atravessa um lago de pedras, passando por uma cachoeira, e chega a uma trilha com lanterna.",
+    "composicao": [
+      "Título de região aparece no topo, sem interromper a passagem",
+      "Silhueta distante na névoa dá escala ao mundo",
+      "Cachoeira no fundo e pedra à frente guiam para a travessia",
+      "Lanterna na trilha marca o caminho adiante"
+    ],
+    "mecanica": [
+      "travessia",
+      "salto em pedras",
+      "interação com companheiro"
+    ],
+    "ensino": "O prompt 'Usar companheiro' aparece quando a personagem está perto do companheiro.",
+    "ritmo": "alívio e contemplação; a escala muda",
+    "prints": [],
+    "licao_echoes": "Uma silhueta distante na névoa pode mostrar a escala do arquipélago, e um lago com pedras cria uma travessia ligada ao mundo de água."
+  },
+  {
+    "inicio": "00:56:00",
+    "fim": "00:57:40",
+    "area": "Trilha de pedras-monólito e combate com inimigos vermelhos",
+    "tipo": "combate",
+    "resumo": "Caminho entre pedras gravadas leva a uma clareira com inimigos vermelhos. A luta usa um escudo azul e um golpe de energia. Ao final, um mapa mostra a região e o checklist de colecionáveis.",
+    "composicao": [
+      "Pedras gravadas nas laterais formam um corredor até a clareira",
+      "Inimigos vermelhos e pontos de energia azul destacam o campo de combate"
+    ],
+    "mecanica": [
+      "combate",
+      "escudo azul",
+      "mapa e checklist"
+    ],
+    "ensino": "O escudo azul aparece no meio da luta, sem texto. Ao final, o mapa mostra a região pela primeira vez.",
+    "ritmo": "tensão de combate, depois pausa com o mapa",
+    "prints": [],
+    "licao_echoes": "Um escudo azul de maré pode aparecer no meio da luta, e o mapa da região serve como pausa de leitura depois do combate."
+  },
+  {
+    "inicio": "00:58:00",
+    "fim": "00:59:40",
+    "area": "Floresta com lanternas, luz entre as árvores e companheiros guiando",
+    "tipo": "exploracao",
+    "resumo": "Luz do alto atravessa as árvores e lanternas acesas iluminam a trilha. Companheiros pequenos guiam a personagem por uma trilha de terra. Uma pedra com runa e uma pequena luta com inimigo de pedra aparecem no caminho.",
+    "composicao": [
+      "Feixes de luz no alto marcam o destino entre as árvores",
+      "Lanternas acesas formam pontos de referência na trilha",
+      "Pedra com runa ao lado do caminho é o marco que confirma a rota"
+    ],
+    "mecanica": [
+      "exploração",
+      "companheiros guiam",
+      "combate leve"
+    ],
+    "ensino": "Os companheiros andam à frente, mostrando o caminho sem texto.",
+    "ritmo": "calma e ritmo lento antes da próxima área",
+    "prints": [],
+    "licao_echoes": "Companheiros que andam à frente e lanternas de pedra podem guiar o caminho sem marcador, como o eco que segue o jogador."
+  },
+  {
+    "inicio": "01:00:00",
+    "fim": "01:00:40",
+    "area": "Clareira com criatura de chifres e companheiros em volta",
+    "tipo": "combate",
+    "resumo": "Clareira de floresta com uma criatura grande de chifres ramificados num tronco. Um clarão dourado marca os golpes. Os companheiros cercam a personagem, e uma mancha de espinhos vermelhos fica do lado esquerdo.",
+    "composicao": [
+      "Chifres ramificados da criatura formam silhueta contra o céu e marcam o alvo",
+      "Clarão dourado no centro da cena guia a leitura do golpe"
+    ],
+    "mecanica": [
+      "combate",
+      "companheiros em volta"
+    ],
+    "ensino": "Nenhum novo; reaproveita a leitura de golpe com clarão.",
+    "ritmo": "tensão de combate",
+    "prints": [],
+    "licao_echoes": "A silhueta de um chefe com galhos no alto pode ser lida de longe, e o clarão do golpe avisa o jogador antes do ataque."
+  },
+  {
+    "inicio": "01:00:40",
+    "fim": "01:01:20",
+    "area": "Santuário azul com lanternas e pedras entalhadas",
+    "tipo": "exploracao",
+    "resumo": "Caminho de floresta com lanternas acesas e uma pedra gravada. Um santuário com espírito azul brilhante cura a personagem e os companheiros se reúnem ao redor.",
+    "composicao": [
+      "Lanternas acesas no alto formam trilha de pontos de luz",
+      "Santuário azul brilhante no centro da clareira é o marco de cura",
+      "Pedras gravadas nas laterais enquadram o caminho"
+    ],
+    "mecanica": [
+      "cura em santuário",
+      "exploração"
+    ],
+    "ensino": "O brilho do santuário ensina que ali há cura, sem texto.",
+    "ritmo": "alívio e recuperação",
+    "prints": [],
+    "licao_echoes": "Um santuário de maré brilhante no meio de uma clareira com lanternas pode ser o lugar de descanso, onde o jogador recupera força e reúne os companheiros."
+  },
+  {
+    "inicio": "01:01:20",
+    "fim": "01:02:40",
+    "area": "Vista do alto e desbloqueio de melhoria",
+    "tipo": "exploracao",
+    "resumo": "Caminho de pedra entalhada com um símbolo leva a um mirante de árvore com folhas azuis. Um diálogo de desbloqueio aparece, perguntando se a melhoria deve ser liberada. Depois, uma vista de montanhas e um pilar brilhante no alto.",
+    "composicao": [
+      "Símbolo entalhado na parede guia o olhar para o alto",
+      "Árvore com folhas azuis no mirante enquadra a vista",
+      "Pilar brilhante no alto dá a direção da próxima área"
+    ],
+    "mecanica": [
+      "árvore de habilidades",
+      "desbloqueio",
+      "mirante"
+    ],
+    "ensino": "O menu de desbloqueio mostra 'Aceitar' e 'Cancelar' em caixa simples, sem explicação extra.",
+    "ritmo": "pausa de menu seguida de vista ampla",
+    "prints": [],
+    "licao_echoes": "Uma vista do alto com um pilar brilhante na direção da próxima ilha pode ser o momento de confirmar uma melhoria, em caixa de texto curta."
+  },
+  {
+    "inicio": "01:03:00",
+    "fim": "01:05:40",
+    "area": "Escalada em paredão de pedra com cavernas e saliências",
+    "tipo": "travessia",
+    "resumo": "Paredão com ruínas, cascata e hera. A personagem escala saliências e entra numa caverna com porta de pedra e uma esfera dourada iluminando o caminho. Mais acima, um prompt de salto e de descida aparece. Ao final, a ponte da trilha aparece quebrada com a legenda sugerindo que os companheiros podem ajudar.",
+    "composicao": [
+      "Hera e saliências guiam o olhar para cima",
+      "Esfera dourada dentro da caverna é o farol que indica a direção",
+      "Cascata no fundo dá a escala do paredão"
+    ],
+    "mecanica": [
+      "escalada",
+      "salto",
+      "descida",
+      "queda de água"
+    ],
+    "ensino": "Os comandos Leap e Drop aparecem no canto inferior direito ao se aproximar da saliência.",
+    "ritmo": "tensão do salto, depois alívio no mirante",
+    "prints": [],
+    "licao_echoes": "Uma escalada em paredão pode ser guiada por saliências e uma luz dentro da caverna, com os comandos de salto aparecendo só perto da borda."
+  },
+  {
+    "inicio": "01:05:40",
+    "fim": "01:06:20",
+    "area": "Ponte quebrada: o companheiro leva o tronco",
+    "tipo": "puzzle",
+    "resumo": "A legenda diz que a ponte está quebrada e que talvez o companheiro possa ajudar. Uma ponte de madeira com troncos é o desafio. O companheiro pega um tronco e leva até a falha.",
+    "composicao": [
+      "Ponte quebrada e cascata no fundo marcam o bloqueio",
+      "Tronco solto perto da borda aponta o objeto a levar"
+    ],
+    "mecanica": [
+      "companheiro pega objeto",
+      "reparar travessia"
+    ],
+    "ensino": "A legenda sugere a solução ('talvez o companheiro possa ajudar'), sem painel.",
+    "ritmo": "tensão curta, alívio na travessia",
+    "prints": [
+      "prints/01-05-45_ponte-quebrada-legenda.jpg"
+    ],
+    "licao_echoes": "Uma ponte quebrada pode pedir ajuda do eco, que leva o tronco até a falha, e a legenda sugere a solução sem explicar o comando."
+  },
+  {
+    "inicio": "01:06:20",
+    "fim": "01:07:00",
+    "area": "Caverna azul com figuras brilhantes e promessa de retorno",
+    "tipo": "historia",
+    "resumo": "Depois da ponte, a personagem entra numa caverna azul escura com figuras brilhantes ao fundo. Uma legenda diz que a outra figura voltará quando seu trabalho ali terminar.",
+    "composicao": [
+      "Escuridão azul com pontos brilhantes cria distância e mistério",
+      "Figuras brilhantes ao fundo guiam o olhar para o que falta"
+    ],
+    "mecanica": [
+      "diálogo",
+      "promessa"
+    ],
+    "ensino": "Legenda curta na parte de baixo, sem caixa.",
+    "ritmo": "silêncio e mistério",
+    "prints": [],
+    "licao_echoes": "Uma figura que promete voltar quando o trabalho estiver terminado pode ser um gancho de história para o farol, sem texto longo."
+  },
+  {
+    "inicio": "01:07:00",
+    "fim": "01:08:20",
+    "area": "Caminho de corrupção vermelha e combate em clareira úmida",
+    "tipo": "combate",
+    "resumo": "Caminho escuro com corrupção vermelha em raízes. A personagem enfrenta inimigos avermelhados que saem de fendas. Uma flor vermelha gigante ao fundo cresce no centro da clareira.",
+    "composicao": [
+      "Raízes vermelhas e flor gigante no fundo marcam o destino e o perigo",
+      "Clareira úmida com pedras reflete a luz vermelha"
+    ],
+    "mecanica": [
+      "combate",
+      "corrupção"
+    ],
+    "ensino": "Nenhum novo; reaproveita a leitura de corrupção e de inimigos.",
+    "ritmo": "tensão crescente",
+    "prints": [],
+    "licao_echoes": "Uma flor vermelha gigante no centro da clareira pode ser o destino visual que cresce a cada área, mostrando até onde a doença chegou."
+  },
+  {
+    "inicio": "01:08:20",
+    "fim": "01:09:00",
+    "area": "Combate sob cachoeira e companheiro com orbe azul",
+    "tipo": "combate",
+    "resumo": "Combate numa passagem úmida ao pé de uma cachoeira. Um companheiro com orbe azul ajuda na luta e fica do lado da personagem.",
+    "composicao": [
+      "Cachoeira e rochas molhadas formam o cenário de luta",
+      "Orbe azul do companheiro dá um ponto de luz no centro"
+    ],
+    "mecanica": [
+      "combate",
+      "companheiro ajuda"
+    ],
+    "ensino": "Nenhum novo.",
+    "ritmo": "tensão de combate",
+    "prints": [],
+    "licao_echoes": "Um companheiro com orbe de luz ao lado da personagem mostra quem ajuda no combate sem texto."
+  },
+  {
+    "inicio": "01:09:00",
+    "fim": "01:09:40",
+    "area": "Pedra azul empurrada pelo companheiro",
+    "tipo": "puzzle",
+    "resumo": "Um bloco azul, cristalino, está no caminho. Um prompt 'Soltar objeto' aparece quando o companheiro leva o bloco. A personagem o solta na direção certa.",
+    "composicao": [
+      "Bloco azul cristalino é o único objeto colorido na cena, o que o destaca",
+      "Caminho de pedra entre os lados indica o ponto de soltura"
+    ],
+    "mecanica": [
+      "companheiro pega objeto",
+      "soltar"
+    ],
+    "ensino": "O prompt 'Soltar objeto' aparece ao pé da tela no momento da ação.",
+    "ritmo": "concentração curta",
+    "prints": [],
+    "licao_echoes": "Um bloco de maré colorido, o único objeto colorido na cena, pode ser o alvo de um puzzle de transporte com o eco."
+  },
+  {
+    "inicio": "01:09:40",
+    "fim": "01:12:40",
+    "area": "Chefe da arena de água com espinhos vermelhos",
+    "tipo": "chefe",
+    "resumo": "Arena de água escura com espinhos vermelhos saindo do chão. Uma criatura grande e escura ataca. Uma barra de vida aparece no topo com o nome do chefe. A luta tem várias fases: a criatura se levanta, avança e recua. A personagem salta sobre a água e acerta por cima.",
+    "composicao": [
+      "A água refletiva dá o campo de luta e destaca a criatura",
+      "Espinhos vermelhos nas bordas da arena marcam o perigo",
+      "Barra de vida no topo informa a fase"
+    ],
+    "mecanica": [
+      "chefe",
+      "salto sobre a água",
+      "fases de ataque"
+    ],
+    "ensino": "A barra de vida no topo mostra quando o chefe muda de fase, sem texto de ajuda.",
+    "ritmo": "tensão longa; alívio entre as fases",
+    "prints": [],
+    "licao_echoes": "Uma arena de água com reflexo pode mostrar o chefe com clareza, e cada fase muda a forma dele, como o fim de um ciclo de maré."
+  },
+  {
+    "inicio": "01:13:00",
+    "fim": "01:13:40",
+    "area": "Santuário escuro com luzes azuis e pilares de madeira",
+    "tipo": "exploracao",
+    "resumo": "Depois da luta, uma escadaria escura de madeira leva a um santuário com luzes azuis nas laterais. A personagem atravessa e chega a um pátio com grama verde.",
+    "composicao": [
+      "Luzes azuis nas laterais da escada guiam para o santuário",
+      "Pátio verde ao final marca a passagem para a luz"
+    ],
+    "mecanica": [
+      "exploração",
+      "santuário"
+    ],
+    "ensino": "As luzes azuis ensinam a direção sem texto.",
+    "ritmo": "transição de escuro para claro",
+    "prints": [],
+    "licao_echoes": "Uma escada escura com luzes azuis laterais leva a um pátio verde, marcando a passagem da área corrompida para a área curada."
+  },
+  {
+    "inicio": "01:14:00",
+    "fim": "01:14:40",
+    "area": "Floresta com torre de bandeiras e criatura de capuz",
+    "tipo": "historia",
+    "resumo": "Caminho por uma floresta de troncos altos até uma torre de bandeiras no alto. Em seguida, um close-up revela uma criatura de capuz com boca cheia de dentes, que avança para a câmera.",
+    "composicao": [
+      "Troncos altos formam moldura em torno da torre",
+      "Torre de bandeiras no alto marca o destino",
+      "Close-up da criatura de capuz quebra a calma e anuncia o perigo"
+    ],
+    "mecanica": [
+      "exploração",
+      "revelação de inimigo"
+    ],
+    "ensino": "A criatura aparece em close antes de qualquer luta, sem texto.",
+    "ritmo": "calma, depois susto",
+    "prints": [],
+    "licao_echoes": "Uma criatura revelada em close, depois de um trecho calmo, pode anunciar o próximo perigo sem texto."
+  },
+  {
+    "inicio": "01:15:00",
+    "fim": "01:15:40",
+    "area": "Vale com cachoeira e lembrança do equilíbrio antigo",
+    "tipo": "historia",
+    "resumo": "Vale com cachoeira e rochas. Uma legenda explica que as árvores cresciam fortes com a energia da terra, que um dia esteve em perfeito equilíbrio. Dois companheiros pequenos aparecem diante de uma pedra gravada com flores roxas. Depois, close-up da protagonista com o bastão.",
+    "composicao": [
+      "Cachoeira ao fundo dá a escala do vale",
+      "Pedra gravada e flores roxas enquadram os companheiros",
+      "Close-up da protagonista com o bastão de luz azul"
+    ],
+    "mecanica": [
+      "história por legenda",
+      "companheiros"
+    ],
+    "ensino": "A história é contada por legenda na parte de baixo, com imagem do lugar; o texto não bloqueia o controle.",
+    "ritmo": "calma e contemplação",
+    "prints": [],
+    "licao_echoes": "A história do equilíbrio antigo pode ser contada em legenda sobre um vale com cachoeira, sem parar o controle, como lembrança da maré."
+  },
+  {
+    "inicio": "01:16:00",
+    "fim": "01:16:40",
+    "area": "Mentor com arco e vista para as montanhas",
+    "tipo": "historia",
+    "resumo": "Um mentor de capa e arco aparece ao lado da protagonista. Uma legenda diz que, para um arqueiro treinado, o arco é apenas uma extensão do corpo. Depois, uma vista ampla de montanhas com neblina.",
+    "composicao": [
+      "Figura do mentor em primeiro plano, de costas, dá o ponto de vista",
+      "Montanhas com neblina ao fundo dão escala e o próximo destino"
+    ],
+    "mecanica": [
+      "diálogo",
+      "introdução ao arco"
+    ],
+    "ensino": "A fala explica o arco por uma metáfora simples (extensão do corpo), sem tela de tutorial.",
+    "ritmo": "pausa e expectativa",
+    "prints": [],
+    "licao_echoes": "Um mentor de arco pode explicar uma arma nova com uma frase simples, e uma vista ampla mostra o destino antes do treino."
+  },
+  {
+    "inicio": "01:17:00",
+    "fim": "01:17:40",
+    "area": "Primeira flecha de luz com mãos e mirante nevado",
+    "tipo": "historia",
+    "resumo": "Um close-up de mãos passa um objeto de luz. Uma torre com bandeira aparece em névoa. Depois, a protagonista puxa o arco e solta uma flecha azul com folhas flutuantes ao redor, com picos nevados ao fundo.",
+    "composicao": [
+      "Mãos e luz azul no close-up dão o gesto de passagem",
+      "Torre com bandeira na névoa anuncia um novo lugar",
+      "Flecha azul e folhas flutuantes criam o momento de ensino"
+    ],
+    "mecanica": [
+      "arco",
+      "flecha de luz"
+    ],
+    "ensino": "A primeira flecha aparece num momento de calma, sem inimigo, e a cena já mostra o gesto de mirar.",
+    "ritmo": "transição e recompensa visual",
+    "prints": [
+      "prints/01-17-40_primeira-flecha-azul-picos.jpg"
+    ],
+    "licao_echoes": "O primeiro uso de uma arma nova pode acontecer num momento calmo, com um tiro bonito que mostra o gesto antes do combate."
+  },
+  {
+    "inicio": "01:18:00",
+    "fim": "01:18:40",
+    "area": "Caminho de pedras até o mentor e pedido de foco",
+    "tipo": "exploracao",
+    "resumo": "Com o arco na mão, a protagonista sobe um caminho de pedras e chega ao mentor, que está sobre uma rocha com os companheiros. Uma legenda pede foco, e a câmera mostra os dois de perfil.",
+    "composicao": [
+      "Caminho de pedras guia o olhar até o mentor",
+      "Rocha com o mentor no alto forma um ponto de destino"
+    ],
+    "mecanica": [
+      "exploração",
+      "mirar com foco"
+    ],
+    "ensino": "A legenda 'foco é crítico' ensina a mirar antes do tiro, sem marcador.",
+    "ritmo": "concentração antes do treino",
+    "prints": [],
+    "licao_echoes": "Uma rocha no alto com o mentor marca o local do treino, e a legenda ensina o foco sem interface."
+  },
+  {
+    "inicio": "01:19:00",
+    "fim": "01:20:40",
+    "area": "Estande de tiro com alvos suspensos e cronômetro",
+    "tipo": "puzzle",
+    "resumo": "Árvore com lanternas e bandeiras serve de estande. Um cronômetro de 30 segundos aparece no topo. A protagonista atira em alvos: um sino pendurado numa corda e uma torre com alvo dourado. Ao fim, o cronômetro chega a 10 segundos.",
+    "composicao": [
+      "Lanternas e bandeiras no alto marcam a área do treino",
+      "Alvos pendurados em alturas diferentes organizam a rota de tiro",
+      "Cronômetro no topo da tela mostra a pressão do tempo"
+    ],
+    "mecanica": [
+      "arco",
+      "mirar alvo",
+      "tempo limitado"
+    ],
+    "ensino": "O cronômetro aparece na primeira vez que o alvo está ao alcance, sem texto de ajuda; o alvo dourado é o mais difícil.",
+    "ritmo": "tensão de tempo; alívio ao acertar",
+    "prints": [
+      "prints/01-19-20_cronometro-de-30-segundos.jpg"
+    ],
+    "licao_echoes": "Um desafio de tiro com alvos suspensos e cronômetro pode ensinar a mira do eco sem texto, com a lanterna marcando onde estão os alvos."
+  },
+  {
+    "inicio": "01:21:00",
+    "fim": "01:21:40",
+    "area": "Vila de bandeiras vermelhas e a primeira corrupção vista pelo arco",
+    "tipo": "exploracao",
+    "resumo": "Entrada da vila com bandeiras vermelhas e uma pedra com lanterna. O mentor fala que as manifestações da corrupção no caminho precisam ser limpas pelo arco. Depois, um caminho com cápsulas vermelhas.",
+    "composicao": [
+      "Bandeiras vermelhas no alto marcam a entrada da vila",
+      "Caminho com cápsulas vermelhas no fim da vista define o alvo"
+    ],
+    "mecanica": [
+      "exploração",
+      "arco contra corrupção"
+    ],
+    "ensino": "A legenda explica por que o arco serve para a corrupção, e a cena mostra o alvo logo depois.",
+    "ritmo": "transição para o uso do arco",
+    "prints": [],
+    "licao_echoes": "A primeira corrupção que o arco pode limpar aparece logo depois de uma fala de mentor, para o jogador já saber onde mirar."
+  },
+  {
+    "inicio": "01:22:00",
+    "fim": "01:22:40",
+    "area": "Tiro com arco nas cápsulas vermelhas da passagem",
+    "tipo": "combate",
+    "resumo": "Sobre uma passagem de madeira, a protagonista atira em cápsulas vermelhas que ficam nas laterais. Um anel dourado marca cada tiro. Depois, ela mira numa flor azul e vermelha, com o prompt 'Puxar flecha' na tela.",
+    "composicao": [
+      "Passagem de madeira mostra a distância entre o jogador e os alvos",
+      "Anel dourado no tiro indica o acerto"
+    ],
+    "mecanica": [
+      "arco",
+      "mirar",
+      "puxar flecha"
+    ],
+    "ensino": "O prompt 'Puxar flecha' aparece no canto inferior direito quando a mira está ativa.",
+    "ritmo": "tensão de tiro; alívio com o acerto",
+    "prints": [],
+    "licao_echoes": "Um tiro com anel dourado que confirma o acerto, em uma passagem de madeira, pode ser a forma de ensinar a mira do eco sem texto."
+  },
+  {
+    "inicio": "01:23:00",
+    "fim": "01:23:40",
+    "area": "Árvore de habilidades: aljava e nível do companheiro",
+    "tipo": "hub",
+    "resumo": "Tela de habilidades com dois lados: a protagonista e o companheiro. Uma melhoria 'Aljava aumentada' mostra o requisito de nível do companheiro (nível 3). O nível do companheiro aparece como barra.",
+    "composicao": [
+      "Duas colunas, uma para cada personagem, organizam a leitura",
+      "Imagem da melhoria selecionada ao lado mostra o efeito"
+    ],
+    "mecanica": [
+      "árvore de habilidades",
+      "nível do companheiro",
+      "requisito"
+    ],
+    "ensino": "Cada melhoria mostra o requisito em texto curto, e a barra de nível do companheiro mostra o progresso.",
+    "ritmo": "pausa de menu",
+    "prints": [],
+    "licao_echoes": "Uma árvore de melhorias com requisito curto e barra de progresso do companheiro mostra o que vem depois sem texto longo."
+  },
+  {
+    "inicio": "01:24:00",
+    "fim": "01:24:40",
+    "area": "Santuário de meditação que aumenta a vida máxima",
+    "tipo": "exploracao",
+    "resumo": "Na grama, um santuário azul em espiral é descoberto. Um aviso explica que descansar ali aumenta permanentemente a vida máxima. Ao lado de uma árvore, outro santuário de cristal azul aparece com o prompt de teletransporte.",
+    "composicao": [
+      "Espiral azul no chão marca o santuário de descanso",
+      "Cristal azul ao lado da árvore é o marco de teletransporte"
+    ],
+    "mecanica": [
+      "descanso com ganho de vida",
+      "teletransporte"
+    ],
+    "ensino": "O aviso de santuário descrito em caixa curta e o prompt 'Teletransporte' no canto.",
+    "ritmo": "pausa e recompensa",
+    "prints": [],
+    "licao_echoes": "Um santuário de descanso que aumenta a vida máxima pode ser o incentivo a parar e sentir a calma da ilha, com aviso curto."
+  },
+  {
+    "inicio": "01:25:00",
+    "fim": "01:25:40",
+    "area": "Trilha sob tronco com névoa e corrupção que brilha",
+    "tipo": "combate",
+    "resumo": "Sob um tronco caído, a protagonista mira um objeto suspenso. Uma névoa de corrupção com brilho alaranjado e pontos vermelhos cobre o chão. A trilha segue por uma clareira úmida.",
+    "composicao": [
+      "Tronco caído forma moldura sobre a mira",
+      "Névoa e pontos alaranjados cobrem o caminho e indicam perigo"
+    ],
+    "mecanica": [
+      "arco",
+      "combate",
+      "corrupção em névoa"
+    ],
+    "ensino": "Nenhum novo.",
+    "ritmo": "tensão crescente",
+    "prints": [],
+    "licao_echoes": "Uma névoa de corrupção que brilha pode indicar o perigo de longe, e um tronco caído pode enquadrar a mira."
+  },
+  {
+    "inicio": "01:26:00",
+    "fim": "01:27:40",
+    "area": "Chefe da floresta de tronco e armadura",
+    "tipo": "chefe",
+    "resumo": "Arena de névoa com um chefe de tronco e armadura, que aparece com um clarão laranja. Uma barra de vida no topo informa a fase. A protagonista troca golpes de espada com um inimigo armado que avança com lâmina brilhante. A luta tem fases e recuos.",
+    "composicao": [
+      "Clarão laranja no início marca a entrada do chefe",
+      "Névoa e troncos secos delimitam a arena",
+      "Barra de vida no topo informa a fase"
+    ],
+    "mecanica": [
+      "chefe",
+      "troca de golpes",
+      "fases"
+    ],
+    "ensino": "A barra de vida no topo mostra quando a luta muda de fase.",
+    "ritmo": "tensão alta, depois recuo",
+    "prints": [],
+    "licao_echoes": "O segundo chefe pode ser uma figura de tronco e armadura em névoa, com fases claras pela barra de vida no topo."
+  },
+  {
+    "inicio": "01:28:00",
+    "fim": "01:28:40",
+    "area": "Névoa vermelha e casa aquecida pela lanterna",
+    "tipo": "historia",
+    "resumo": "Após a luta, uma névoa vermelha cobre a floresta. Depois de uma tela escura, a protagonista e o mentor aparecem diante de uma casa de madeira com uma lanterna acesa e bandeiras vermelhas.",
+    "composicao": [
+      "Névoa vermelha dá o clima de perigo que passou",
+      "Lanterna acesa na casa é o ponto de calor que guia a volta"
+    ],
+    "mecanica": [
+      "diálogo",
+      "repouso"
+    ],
+    "ensino": "A transição de luz vermelha para casa aquecida ensina o alívio sem texto.",
+    "ritmo": "alívio depois do chefe",
+    "prints": [],
+    "licao_echoes": "Depois de um chefe, a volta para uma casa com lanterna acesa dá o alívio do farol, em que a luz é a chegada."
+  },
+  {
+    "inicio": "01:29:00",
+    "fim": "01:29:40",
+    "area": "Floresta esquecida com relíquias escondidas e subida de nível do companheiro",
+    "tipo": "historia",
+    "resumo": "Uma floresta escura, depois um close-up da protagonista. Uma legenda diz que mais relíquias estão escondidas na corrupção da floresta esquecida. Um aviso mostra que o companheiro subiu de nível e agora pode executar mais ações.",
+    "composicao": [
+      "Floresta escura no início cria a promessa de algo escondido",
+      "Close-up da protagonista com o arco reforça a missão"
+    ],
+    "mecanica": [
+      "diálogo",
+      "nível do companheiro",
+      "relíquias escondidas"
+    ],
+    "ensino": "O aviso de nível do companheiro aparece com o número grande e uma frase curta.",
+    "ritmo": "recompensa e promessa",
+    "prints": [],
+    "licao_echoes": "Uma legenda que promete relíquias escondidas na corrupção pode puxar a exploração, e o aviso de nível mostra a evolução do companheiro."
+  },
+  {
+    "inicio": "01:30:00",
+    "fim": "01:30:40",
+    "area": "Cabana escura com enfeite de madeira e companheiro",
+    "tipo": "hub",
+    "resumo": "Dentro de uma cabana escura, a protagonista se abaixa diante de um companheiro e de um enfeite pendurado. Mais adiante, um salão com cogumelos vermelhos no chão. Depois, uma ponte de tábuas sobre um riacho.",
+    "composicao": [
+      "Luz fraca no interior da cabana destaca o enfeite e o companheiro",
+      "Cogumelos vermelhos no chão escuro são o único ponto de cor da cena",
+      "Ponte de tábuas sobre o riacho leva o olhar para a próxima área"
+    ],
+    "mecanica": [
+      "companheiro",
+      "cosmético",
+      "travessia"
+    ],
+    "ensino": "Nenhum; a cena mostra a interação com o companheiro sem texto.",
+    "ritmo": "pausa e intimidade",
+    "prints": [],
+    "licao_echoes": "Uma cabana escura com um enfeite e um companheiro pode ser um lugar de intimidade, onde o jogador personaliza o eco sem texto."
+  },
+  {
+    "inicio": "01:31:00",
+    "fim": "01:31:40",
+    "area": "Caminho de tábuas e corrida pelo gramado até a vila",
+    "tipo": "exploracao",
+    "resumo": "Caminho de tábuas com bandeiras vermelhas e uma casa à distância. A protagonista corre por um gramado com folhas grandes e chega a uma passagem de terra.",
+    "composicao": [
+      "Caminho de tábuas leva o olhar até as bandeiras vermelhas da vila",
+      "Gramado com folhas grandes à direita forma moldura"
+    ],
+    "mecanica": [
+      "exploração",
+      "corrida"
+    ],
+    "ensino": "Nenhum; o caminho é claro e sem obstáculo.",
+    "ritmo": "ritmo de passeio",
+    "prints": [],
+    "licao_echoes": "Um caminho de tábuas com bandeiras no fim leva a vila sem marcador, e o ritmo de corrida dá a sensação de chegada."
+  },
+  {
+    "inicio": "01:32:00",
+    "fim": "01:32:40",
+    "area": "Tiro ao alvo com suporte de dois discos",
+    "tipo": "puzzle",
+    "resumo": "Num suporte de madeira com dois discos de alvo, a protagonista puxa o arco e atira. Ao lado, uma pequena clareira com pedras e objetos pequenos espalhados, que são colecionáveis.",
+    "composicao": [
+      "Suporte de madeira com dois discos é o alvo principal",
+      "Árvore alta ao fundo emoldura o tiro",
+      "Clareira com pedras e objetos pequenos marca a área de coleta"
+    ],
+    "mecanica": [
+      "arco",
+      "mirar alvo",
+      "coleta"
+    ],
+    "ensino": "Sem texto; o suporte com dois discos mostra o alvo pela forma.",
+    "ritmo": "concentração curta",
+    "prints": [],
+    "licao_echoes": "Um suporte com dois alvos, que pede acertar os dois, pode ser o puzzle de mira do eco, com o alvo claro pela forma."
+  },
+  {
+    "inicio": "01:33:00",
+    "fim": "01:33:40",
+    "area": "Chapéu de companheiro desbloqueado e santuário de água",
+    "tipo": "exploracao",
+    "resumo": "Um aviso mostra o novo chapéu de companheiro disponível (nome 'Squash'). A protagonista segue por uma trilha, e depois chega a um santuário de pedra em água rasa, onde o comando de mirar aparece no canto.",
+    "composicao": [
+      "Trilha de terra guia para a água à frente",
+      "Santuário de pedra com brilho branco na água é o marco do destino"
+    ],
+    "mecanica": [
+      "cosmético de companheiro",
+      "mirar",
+      "santuário"
+    ],
+    "ensino": "O aviso de cosmético aparece no canto superior esquerdo, sem atrapalhar a passagem.",
+    "ritmo": "pausa leve e recompensa",
+    "prints": [],
+    "licao_echoes": "Um santuário de pedra numa água rasa, com brilho na base, pode ser o marco de descanso e de recompensa cosmética."
+  },
+  {
+    "inicio": "01:34:00",
+    "fim": "01:34:40",
+    "area": "Caverna com corrupção vermelha e santuário com estátua",
+    "tipo": "combate",
+    "resumo": "Caverna de paredões escuros com corrupção vermelha e flores roxas. A protagonista entra e luta com inimigos que saem de fendas. Ao sair, um santuário de pedra com uma estátua de companheiro, em luz azul, aparece no caminho.",
+    "composicao": [
+      "Paredões escuros formam o corredor da caverna",
+      "Corrupção vermelha no fundo da caverna é o destino do combate",
+      "Estátua azul do santuário na saída marca o alívio"
+    ],
+    "mecanica": [
+      "combate",
+      "corrupção",
+      "santuário"
+    ],
+    "ensino": "Os comandos Slam, Spin e Release aparecem no canto inferior direito durante a luta.",
+    "ritmo": "tensão na caverna, alívio na saída",
+    "prints": [],
+    "licao_echoes": "Uma caverna escura com corrupção no fundo e uma estátua de maré na saída mostra a passagem do perigo para o descanso."
+  },
+  {
+    "inicio": "01:35:00",
+    "fim": "01:35:40",
+    "area": "Floresta verde com companheiro laranja e tronco amarrado com corda",
+    "tipo": "exploracao",
+    "resumo": "Um gramado verde com flores brancas e um companheiro laranja aparece à frente da protagonista. Mais adiante, um galho pesado se estende sobre a trilha e um tronco é amarrado com corda.",
+    "composicao": [
+      "Gramado verde com flores brancas dá a sensação de calma",
+      "Galho pesado sobre a trilha forma um arco de passagem",
+      "Tronco amarrado com corda sinaliza que algo está preso"
+    ],
+    "mecanica": [
+      "exploração",
+      "companheiro",
+      "objeto preso"
+    ],
+    "ensino": "Nenhum; o tronco amarrado sugere um objeto a ser solto.",
+    "ritmo": "calma",
+    "prints": [],
+    "licao_echoes": "Um tronco amarrado com corda pode sinalizar um objeto preso que o eco pode soltar, com a pista visual antes do comando."
+  },
+  {
+    "inicio": "01:36:00",
+    "fim": "01:36:40",
+    "area": "Companheiro com pote e chapéu Pena na vila",
+    "tipo": "hub",
+    "resumo": "Um companheiro azul ao lado de potes e barris, com a indicação 'Use Rot' no canto. Um aviso mostra um novo chapéu disponível (nome 'Feather'). Depois, uma casa de madeira aparece no alto de uma trilha verde.",
+    "composicao": [
+      "Companheiro azul brilhante junto aos potes marca o ponto de interação",
+      "Casa de madeira no alto da trilha verde é o destino"
+    ],
+    "mecanica": [
+      "companheiro",
+      "cosmético",
+      "interação"
+    ],
+    "ensino": "O prompt 'Usar' aparece quando a personagem está perto do companheiro.",
+    "ritmo": "pausa leve",
+    "prints": [],
+    "licao_echoes": "Um companheiro com potes e um prompt de uso perto de si pode ser o ponto de interação que dá personalização sem texto."
+  },
+  {
+    "inicio": "01:37:00",
+    "fim": "01:37:40",
+    "area": "Mapa com marcadores de colecionáveis e companheiro carregando objeto",
+    "tipo": "coleta",
+    "resumo": "Gramado com rocha coberta de musgo e neblina. Um companheiro carrega um objeto por cima de uma cerca. Depois, o mapa abre com marcadores brancos espalhados pelo pergaminho e contadores de itens no topo.",
+    "composicao": [
+      "Rocha com musgo e neblina ao fundo dá o clima da área",
+      "Marcadores brancos no mapa mostram onde estão os colecionáveis"
+    ],
+    "mecanica": [
+      "coleta",
+      "mapa",
+      "companheiro carrega objeto"
+    ],
+    "ensino": "Os marcadores brancos no mapa ensinam a procurar colecionáveis sem texto.",
+    "ritmo": "exploração de coleta",
+    "prints": [],
+    "licao_echoes": "Um mapa com marcadores brancos de colecionáveis pode guiar a busca dos itens da maré sem depender de texto."
+  },
+  {
+    "inicio": "01:38:00",
+    "fim": "01:38:40",
+    "area": "Caminho de pedra até a torre com lanterna e alvo de arco",
+    "tipo": "exploracao",
+    "resumo": "Caminho de pedra cercado de samambaias leva até uma torre com lanterna. Mais adiante, um alvo roxo pendurado numa árvore e o prompt 'Puxar flecha' aparecem no canto. Ao fim, a protagonista atira.",
+    "composicao": [
+      "Caminho de pedra guia para a torre com lanterna",
+      "Samambaias nas laterais formam moldura verde",
+      "Alvo roxo pendurado na árvore marca o próximo alvo de tiro"
+    ],
+    "mecanica": [
+      "exploração",
+      "arco",
+      "alvo pendurado"
+    ],
+    "ensino": "O prompt 'Puxar flecha' aparece quando o alvo está ao alcance.",
+    "ritmo": "transição para a próxima prova",
+    "prints": [],
+    "licao_echoes": "Um alvo pendurado numa árvore, com o prompt de mira aparecendo só ao alcance, pode ser o próximo desafio de tiro do eco."
+  }
+]

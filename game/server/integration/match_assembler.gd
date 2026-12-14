@@ -43,4 +43,5 @@ static func install_chapter(session: NetSession, progression: ProgressionService
 	var cervo := CervoSystem.new(session, missions, temple, proof)
 	session.register_system(cervo)
 	session.player_left.connect(cervo.on_player_left)
-	return {"training": training, "missions": missions, "temple": temple, "cervo": cervo}
+	var story := StoryCues.new(session, missions)
+	return {"training": training, "missions": missions, "temple": temple, "cervo": cervo, "story": story}

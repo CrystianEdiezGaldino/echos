@@ -21,6 +21,8 @@ const DEFAULT_VALUES := {
 	"volume_voice": 1.0,
 	"volume_sfx": 1.0,
 	"subtitles": true,
+	# --- Integração do Ato I ---
+	"relogio_calmo": false,         # Acessibilidade: true = sem relógio do eclipse e sem fim (GameConst.SETTING_CALM_CLOCK)
 	"bindings": {},                 # ação -> Array de {"t": "key"|"mouse", "c": código}
 }
 

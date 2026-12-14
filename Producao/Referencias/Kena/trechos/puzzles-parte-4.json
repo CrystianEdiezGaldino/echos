@@ -1,0 +1,50 @@
+[
+  {
+    "tempo": "05:17:40",
+    "area": "vila dos espíritos com portais de passagem",
+    "problema": "Chegar aos reinos dos espíritos a partir da vila, sem um mapa que mostre o caminho.",
+    "solucao": "Procurar os portais espalhados pela vila e atravessá-los com o impulso (dash). Cada portal leva a uma etapa do caminho.",
+    "pista_visual": "Uma linha curta de texto na parte de baixo diz para procurar e atravessar os portais. As lanternas de pedra acesas em sequência mostram onde estão os portais.",
+    "mecanicas": ["dash", "portal", "leitura de dica curta"],
+    "duracao_seg": 60,
+    "dificuldade": "1",
+    "prints": [],
+    "analogo_echoes": "Portais de luz do farol que o jogador atravessa com um impulso para ir de ilha em ilha, indicados por uma dica curta e por lanternas acesas no caminho."
+  },
+  {
+    "tempo": "05:31:20",
+    "area": "floresta escura com focos vermelhos de corrupção",
+    "problema": "Limpar uma sequência de focos vermelhos de corrupção espalhados pela floresta escura.",
+    "solucao": "Ir até cada foco e usar o poder de Rot sobre ele. O comando Usar Rot aparece quando o jogador está perto, e um anel brilhante marca o ponto exato de uso.",
+    "pista_visual": "Focos vermelhos brilhantes no chão e o anel de luz em volta do ponto de uso. Em 360p não dá para ver com certeza o que muda depois do uso.",
+    "mecanicas": ["usar poder em foco de corrupção", "soltar objeto", "caminhada"],
+    "duracao_seg": 100,
+    "dificuldade": "1",
+    "prints": ["prints/05-31-40_anel-de-uso-rot.jpg"],
+    "analogo_echoes": "Focos de corrupção que o eco precisa tocar em sequência; cada toque acende um anel no chão, e o jogador vê de longe quais ainda faltam."
+  },
+  {
+    "tempo": "05:40:20",
+    "area": "passarela de madeira com baú amaldiçoado",
+    "problema": "Derrotar todos os inimigos de um desafio opcional antes de o tempo acabar.",
+    "solucao": "Atacar com o arco de Rot e com o martelo para terminar rápido, sem deixar inimigos fora de alcance. Ao terminar, o baú abre.",
+    "pista_visual": "Cronômetro e contador de inimigos no topo da tela. A regra aparece em uma linha pequena ao lado do ícone do baú.",
+    "mecanicas": ["desafio cronometrado", "arco", "martelo", "contador de inimigos"],
+    "duracao_seg": 80,
+    "dificuldade": "2",
+    "prints": ["prints/05-40-40_desafio-com-cronometro.jpg"],
+    "analogo_echoes": "Um desafio opcional de tempo, com a regra escrita junto do ícone, em que o eco tem que segurar uma placa enquanto o jogador termina a tarefa."
+  },
+  {
+    "tempo": "05:55:00",
+    "area": "corredor de névoa rosa",
+    "problema": "Achar o caminho certo numa floresta carregada de névoa colorida, onde as laterais se confundem.",
+    "solucao": "Seguir a trilha de pétalas brilhantes no chão, que leva direto ao fundo do corredor.",
+    "pista_visual": "Uma linha contínua de pétalas brilhantes no chão, que contrasta com a névoa rosa e com o tronco escuro ao fundo.",
+    "mecanicas": ["seguir a trilha", "caminhada"],
+    "duracao_seg": 40,
+    "dificuldade": "1",
+    "prints": ["prints/05-55-20_trilha-de-petalas-na-nevoa.jpg"],
+    "analogo_echoes": "Uma trilha de luz no chão de uma ilha coberta de névoa colorida, que mostra o caminho certo sem marcador de missão."
+  }
+]

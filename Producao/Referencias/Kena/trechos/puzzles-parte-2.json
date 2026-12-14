@@ -1,0 +1,38 @@
+[
+  {
+    "tempo": "01:49:20",
+    "area": "Praça de pedra com estátua de coruja e placas circulares",
+    "problema": "Objetos de Rot precisam ser levados até placas circulares de pedra para destravar o caminho. A solução exata não aparece por completo em 360p; os quadros mostram os prompts 'Move Object', 'Release Object' e 'Use Rot'.",
+    "solucao": "Carregar o objeto com o comando 'Move Object', levar até a placa com brilho azul e soltar com 'Release Object'. Detalhes de ordem e quantidade de placas não são visíveis no vídeo.",
+    "pista_visual": "Placas circulares de pedra com brilho azul no chão e uma estátua de coruja com chama azul no centro da praça.",
+    "mecanicas": ["mover objeto (Move Object)", "soltar objeto (Release Object)", "Rot como auxílio (Use Rot)"],
+    "duracao_seg": 100,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Um bloco de pedra que o jogador carrega até uma placa de maré, com o brilho da placa como pista; o eco repete a carga na tentativa seguinte e segura o bloco enquanto o jogador passa."
+  },
+  {
+    "tempo": "03:02:40",
+    "area": "Jardim de placas de runa com objeto azul",
+    "problema": "Um objeto azul brilhante precisa ser empurrado até uma placa de runa no gramado. O jogador tem de posicionar o objeto antes de seguir adiante.",
+    "solucao": "Usar 'Move Object' para deslocar o objeto azul até a placa de runa e soltá-lo com 'Release Object'. O comando 'Draw Arrow' aparece junto, o que sugere que o arco também serve a outra função no mesmo cenário.",
+    "pista_visual": "A placa de runa clara no gramado e a pedra grande ao lado, que limita o caminho do empurrão.",
+    "mecanicas": ["mover objeto (Move Object)", "soltar objeto (Release Object)", "arco (Draw Arrow)"],
+    "duracao_seg": 100,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Uma pedra de farol azul que o jogador empurra até uma placa de sino; a gravação da tentativa anterior segura a pedra enquanto o jogador toma o caminho de volta."
+  },
+  {
+    "tempo": "03:11:20",
+    "area": "Pilha de pedras com totem de anéis de runa",
+    "problema": "Um totem com anéis azuis de runa precisa ser ativado para liberar a passagem. A forma exata de ativação não fica clara em 360p, mas o comando 'Draw Arrow' aparece antes de o totem ser visto por inteiro.",
+    "solucao": "Mirar com o arco nos anéis do totem e disparar. Leitura incerta: pode haver mais de um anel a ativar, o que o vídeo não confirma.",
+    "pista_visual": "Anéis azuis brilhantes no totem, no alto de uma pilha de pedras, em silhueta contra a escuridão.",
+    "mecanicas": ["arco (Draw Arrow)", "ativação por mira", "runas como alvo"],
+    "duracao_seg": 80,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Um totem de anéis de sino que se ativa com flecha; a flecha que o jogador lançou numa tentativa anterior, gravada pelo eco, acerta o anel na tentativa seguinte."
+  }
+]

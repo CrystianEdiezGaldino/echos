@@ -3,7 +3,7 @@
 
 **Em uma frase.** Depois de ver o porto se apagar com o sino mudo, acorde na mesma manhã e use os últimos segundos da sua tentativa fracassada para devolver a voz aos três sinos de Orla.
 
-**Formato.** Jogo de história solo, com começo, meio e fim, de 3 a 4 horas. O multiplayer é uma DLC vendida à parte (capítulo 09). A história está no [capítulo 13](13-Historia.md), o roteiro no [14](14-Roteiro.md) e os diálogos no [15](15-Dialogos-Narracao.md).
+**Formato.** Jogo de história solo, com começo, meio e fim, de 2 a 3 horas. O multiplayer é uma DLC vendida à parte (capítulo 09). A história está no [capítulo 13](13-Historia.md), o roteiro no [14](14-Roteiro.md) e os diálogos no [15](15-Dialogos-Narracao.md).
 
 ## Visão
 
@@ -21,11 +21,11 @@ Cada capítulo tem um resultado próprio. No Ato I, é preciso ativar três alta
 
 | Parte | Duração alvo | Pergunta do ato |
 |---|---:|---|
-| Prólogo e Ato I • Maré | cerca de 70 min | O sino do porto vai tocar desta vez? |
-| Ato II • Cinza | cerca de 75 min | Quem é Sálvia e o que ela quer guardar? |
-| Ato III • Vento e epílogo | cerca de 55 min | Sálvia vai deixar a manhã acabar? |
-| Secundárias e exploração | 20 a 45 min | |
-| **Total** | **3 a 4 h** | |
+| Prólogo e Ato I • Maré | 53 min | O sino do porto vai tocar desta vez? |
+| Ato II • Cinza | 57 min | Quem é Sálvia e o que ela quer guardar? |
+| Ato III • Vento e epílogo | 40 min | Sálvia vai deixar a manhã acabar? |
+| Secundárias e exploração | até 30 min | |
+| **Total** | **2 a 3 h** | |
 
 Os números por capítulo estão na tabela-resumo do capítulo 14. Uma sessão típica cobre um ato. Cada capítulo termina num ponto de salvamento com cartão de capítulo.
 
@@ -35,7 +35,7 @@ Um eco é a gravação curta de uma ação. Ao voltar no tempo, o jogador cooper
 
 - Em segundos, ler o golpe, esquivar e responder com uma técnica.
 - Em minutos, resolver uma sala com você e o seu eco em dois lugares.
-- Em um capítulo, de 7 a 18 minutos, mudar algo no mundo: um sino, um guardião, uma pessoa.
+- Em um capítulo, de 5 a 14 minutos, mudar algo no mundo: um sino, um guardião, uma pessoa.
 - Na campanha, ouvir Sálvia ou não, salvar Nilo ou não, escolher entre o arquivo e os moldes.
 - Depois dos créditos, a seleção de capítulo permite refazer escolhas. O diário guarda os finais e quadros já vistos.
 
@@ -54,14 +54,14 @@ Um eco é a gravação curta de uma ação. Ao voltar no tempo, o jogador cooper
 
 | Modo | Onde está | Resumo |
 |---|---|---|
-| Campanha | Jogo base | Solo, 3 a 4 h, três atos, dois finais |
+| Campanha | Jogo base | Solo, 2 a 3 h, três atos, dois finais |
 | Seleção de capítulo | Jogo base, depois dos créditos | Refazer capítulos e escolhas. O diário é cumulativo |
 | Relógio calmo | Jogo base, em Acessibilidade | Esconde o relógio do eclipse e nunca deixa o tempo acabar |
 | Expedições em grupo, porto público, passe e loja | **DLC** (capítulo 09 e 10) | De 1 a 4 pessoas revisitando as ilhas da campanha |
 
 ## Decisões de produto
 
-**Base solicitada pelo criador** • Jogo de história solo de 3 a 4 h com começo, meio e fim. Multiplayer como DLC vendida à parte. Godot e fantasia original com personagens estilizados e acabamento de aquarela sobre papel (capítulo 07). Clima de paz.
+**Base solicitada pelo criador** • Jogo de história solo de 2 a 3 h com começo, meio e fim. Multiplayer como DLC vendida à parte. Godot e fantasia original com personagens estilizados e acabamento de aquarela sobre papel (capítulo 07). Clima de paz.
 
 **Proposta desta edição** • Ação 3D vista de cima, com câmera que desce para a altura de um RPG em terceira pessoa em pontos marcados do cenário (capítulo 04). Campanha linear por ilhas, com o farol como casa. Os personagens de teste aprovados Aria, Bram e Íris são as três opções de protagonista (capítulo 13).
 

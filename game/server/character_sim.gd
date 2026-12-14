@@ -48,6 +48,12 @@ func _current_velocity(dir: Vector2, _aim: Vector3) -> Vector3:
 
 
 func _face(dir: Vector2, aim: Vector3, velocity: Vector3) -> void:
+	# A guarda acompanha a mira ao recuar ou andar de lado.
+	if guarding and dodge_time_left <= 0.0:
+		var alvo := Vector2(aim.x - position.x, aim.z - position.z)
+		if alvo.length_squared() > 0.01:
+			yaw = atan2(alvo.x, alvo.y)
+		return
 	if dodge_time_left > 0.0 or dir.length() > 0.01:
 		var v := Vector2(velocity.x, velocity.z)
 		if v.length() > 0.01:
@@ -67,7 +73,7 @@ func _regen(dt: float) -> void:
 
 func _update_guard(intent: String, dt: float) -> void:
 	guarding = false
-	if intent != "guard" or stamina <= 0.0:
+	if intent != "guard" or stamina <= 0.0 or dodge_time_left > 0.0:
 		return
 	guarding = true
 	stamina = maxf(stamina - GameConst.GUARD_COST_PER_SEC * dt, 0.0)
@@ -82,14 +88,14 @@ func _try_start_dodge(dir: Vector2) -> void:
 	dodge_time_left = GameConst.DODGE_TIME
 	iframes_left = GameConst.DODGE_IFRAMES
 	if dir.length() > 0.01:
-		dodge_dir = dir
+		dodge_dir = dir.normalized()
 	else:
 		dodge_dir = Vector2(sin(yaw), cos(yaw))
 
 
 func _tick_dodge(dt: float) -> void:
 	if dodge_time_left > 0.0:
-		dodge_time_left = maxf(dodge_time_left - dt, 0.0)
+		dodge_time_left = 0.0 if dodge_time_left <= dt + 0.00001 else dodge_time_left - dt
 	if iframes_left > 0.0:
 		iframes_left = maxf(iframes_left - dt, 0.0)
 

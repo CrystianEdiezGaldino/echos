@@ -91,6 +91,8 @@ func _build_quad() -> void:
 	_quad.extra_cull_margin = CULL_MARGIN
 	_quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_quad.ignore_occlusion_culling = true
+	# Em OpenGL, a copia de tela pode devolver uma textura do terreno.
+	_quad.visible = RenderingServer.get_current_rendering_method() != "gl_compatibility"
 	add_child(_quad)
 
 

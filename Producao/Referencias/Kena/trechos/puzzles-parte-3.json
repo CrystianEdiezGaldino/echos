@@ -1,0 +1,86 @@
+[
+  {
+    "tempo": "03:23:00",
+    "area": "Canal de pedra com água azul e cristal, no vale de musgo",
+    "problema": "Um canal de pedra leva uma água azul por um caminho com cristal ao lado. Não fica claro em 360p se a água precisa ser desviada ou apenas acompanhada.",
+    "solucao": "Não confirmado. Hipótese: o jogador acompanha o fluxo azul até um ponto onde a água se abre e revela o próximo caminho.",
+    "pista_visual": "A água azul corre na direção do destino e o cristal ao lado marca o ponto de interesse.",
+    "mecanicas": ["seguir fluxo de água (hipótese)", "caminhada"],
+    "duracao_seg": 60,
+    "dificuldade": "1-2",
+    "prints": [],
+    "analogo_echoes": "No Templo da Maré, a água azul sobe pelo canal até o altar e o jogador só precisa seguir a corrente para abrir o caminho; o sino da Maré marca quando a corrente está pronta."
+  },
+  {
+    "tempo": "03:26:00",
+    "area": "Círculo de pedra com cúpula de energia e galho com cristal azul",
+    "problema": "Um alvo luminoso fica alto, preso num galho de árvore, e a flecha comum não basta para ele. Em 360p não se vê com clareza o que o alvo libera.",
+    "solucao": "Não confirmado. Hipótese: a flecha especial de Rot acerta o alvo e libera o caminho ou a cúpula.",
+    "pista_visual": "O prompt 'Rot Arrow' aparece quando o jogador mira o alvo, e o cristal azul no galho destaca o ponto de tiro.",
+    "mecanicas": ["flecha especial de Rot", "mira com arco"],
+    "duracao_seg": 40,
+    "dificuldade": "2",
+    "prints": ["prints/03-26-40_circulo-de-pedra.jpg"],
+    "analogo_echoes": "Na ilha do sino do Vento, uma flecha de eco acerta um galho de cipó e solta uma corda que serve de ponte, enquanto o eco segura a corda para o jogador atravessar."
+  },
+  {
+    "tempo": "04:05:00",
+    "area": "Campo de plantações com desafio cronometrado (Cursed Chest)",
+    "problema": "Um baú amaldiçoado exige derrotar dez inimigos antes que o tempo acabe. O contador de tempo e o número de inimigos ficam no topo.",
+    "solucao": "Derrotar todos os inimigos dentro do tempo, usando combate rápido e o escudo de energia.",
+    "pista_visual": "O texto 'Defeat all enemies before time runs out' fica no canto superior, junto do contador de inimigos.",
+    "mecanicas": ["combate", "contador de tempo", "contador de inimigos", "escudo de energia"],
+    "duracao_seg": 45,
+    "dificuldade": "3",
+    "prints": ["prints/04-05-40_desafio-cronometrado.jpg"],
+    "analogo_echoes": "No Farol, um baú com o sino do vento pede derrotar as criaturas antes que o sino termine de tocar; o contador de tempo fica ao lado da barra de vida, e o eco repete a tentativa anterior do jogador como aliado."
+  },
+  {
+    "tempo": "04:13:20",
+    "area": "Caverna avermelhada com pedra flutuante no céu",
+    "problema": "Uma pedra escura flutua no céu com brilho azul. Não fica claro em 360p como ela vira um degrau.",
+    "solucao": "Não confirmado. Hipótese: o jogador usa uma ação para trazer a pedra até a plataforma de pedra logo abaixo.",
+    "pista_visual": "A plataforma de pedra em degraus fica logo abaixo da pedra flutuante, o que sugere a altura do próximo passo.",
+    "mecanicas": ["pedra flutuante (função pouco clara)", "travessia em plataformas de pedra"],
+    "duracao_seg": 50,
+    "dificuldade": "2-3",
+    "prints": [],
+    "analogo_echoes": "Uma pedra de farol flutua com brilho azul e o sino do vento a puxa até um degrau de pedra; o eco segura a pedra no lugar enquanto o jogador sobe."
+  },
+  {
+    "tempo": "04:27:40",
+    "area": "Trilha de pedra com muro de musgo e desafio cronometrado (Cursed Chest)",
+    "problema": "Um baú amaldiçoado exige derrotar quinze inimigos antes do tempo acabar. O contador de inimigos desce a cada derrota.",
+    "solucao": "Derrotar todos os inimigos dentro do tempo, com combate contínuo e uso do escudo de energia para segurar o ataque.",
+    "pista_visual": "O contador de tempo (00:48, 00:30, 00:16) e o número de inimigos (1, 9, 12) ficam no topo; o texto 'Defeat 15 enemies' aparece no canto.",
+    "mecanicas": ["combate", "contador de tempo", "contador de inimigos", "escudo de energia"],
+    "duracao_seg": 60,
+    "dificuldade": "3-4",
+    "prints": [],
+    "analogo_echoes": "Uma arena do Farol com quinze criaturas e um contador de tempo: o sino da Maré soa a cada derrota e o eco mostra a ação que o jogador fez na tentativa anterior."
+  },
+  {
+    "tempo": "04:31:00",
+    "area": "Caverna de energia com alvo circular na parede",
+    "problema": "Um alvo circular de runa fica na parede da caverna, e a flecha de Rot precisa atingi-lo. Não fica claro em 360p o que muda depois do acerto.",
+    "solucao": "Não confirmado. Hipótese: acertar o alvo abre a passagem para a praça circular ou libera a meditação.",
+    "pista_visual": "O prompt 'Rot Arrow' aparece junto da mira, e o alvo circular brilha em azul quando é mirado.",
+    "mecanicas": ["flecha especial de Rot", "alvo de runa"],
+    "duracao_seg": 30,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Na caverna do Farol, um alvo de runa na parede abre a passagem para o círculo de meditação quando acertado pela flecha de eco."
+  },
+  {
+    "tempo": "04:51:00",
+    "area": "Trilha de pedra com blocos de cristal azul",
+    "problema": "Um bloco escuro com brilho azul bloqueia o caminho. Não fica claro em 360p se ele precisa ser empurrado até uma marca no chão ou só afastado.",
+    "solucao": "Não confirmado. Hipótese: empurrar o bloco até a posição marcada para formar um degrau ou ponte.",
+    "pista_visual": "O brilho azul destaca o bloco que pode se mover, e o caminho livre aparece atrás dele.",
+    "mecanicas": ["empurrar bloco", "flecha de Rot em anel de cristal (hipótese)"],
+    "duracao_seg": 50,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "No Farol, um bloco de pedra com brilho de maré é empurrado até a marca do sino, e o eco segura o bloco no lugar enquanto o jogador passa."
+  }
+]

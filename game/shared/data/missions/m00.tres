@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://server/missions/mission_def.gd" id="1_m00a"]
+
+[resource]
+script = ExtResource("1_m00a")
+id = "M00"
+title = "A tentativa"
+summary = "Tocar o sino do prólogo, sem som."
+prerequisites = Array[String]([])
+repeatable = false
+steps = Array[String](["tocar_sino_mudo"])
+bindings = Array[Dictionary]([{
+"event": "bell_muted",
+"scope": "actor",
+"step": "tocar_sino_mudo"
+}])
+on_complete = {}

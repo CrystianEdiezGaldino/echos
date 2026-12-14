@@ -1,0 +1,179 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_caminho"]
+albedo_color = Color(0.80, 0.74, 0.60, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_1"]
+size = Vector3(6.687, 0.120, 2.400)
+
+[sub_resource type="BoxMesh" id="mesh_2"]
+size = Vector3(6.687, 0.120, 2.400)
+
+[sub_resource type="BoxMesh" id="mesh_3"]
+size = Vector3(6.687, 0.120, 2.400)
+
+[sub_resource type="BoxMesh" id="mesh_4"]
+size = Vector3(6.139, 0.120, 2.400)
+
+[sub_resource type="BoxMesh" id="mesh_5"]
+size = Vector3(6.139, 0.120, 2.400)
+
+[sub_resource type="BoxMesh" id="mesh_6"]
+size = Vector3(6.139, 0.120, 2.400)
+
+[sub_resource type="StandardMaterial3D" id="mat_puzzle"]
+albedo_color = Color(0.35, 0.55, 0.95, 0.45)
+roughness = 0.9
+transparency = 1
+
+[sub_resource type="BoxMesh" id="mesh_7"]
+size = Vector3(8.000, 0.040, 8.000)
+
+[sub_resource type="StandardMaterial3D" id="mat_reserva"]
+albedo_color = Color(0.45, 0.75, 0.50, 0.35)
+roughness = 0.9
+transparency = 1
+
+[sub_resource type="BoxMesh" id="mesh_8"]
+size = Vector3(10.000, 0.040, 8.000)
+
+[sub_resource type="StandardMaterial3D" id="mat_marco"]
+albedo_color = Color(0.58, 0.58, 0.62, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_9"]
+size = Vector3(1.200, 1.600, 1.000)
+
+[sub_resource type="BoxShape3D" id="shape_10"]
+size = Vector3(1.200, 1.600, 1.000)
+
+[sub_resource type="BoxMesh" id="mesh_11"]
+size = Vector3(1.200, 1.600, 1.000)
+
+[sub_resource type="BoxShape3D" id="shape_12"]
+size = Vector3(1.200, 1.600, 1.000)
+
+[node name="Blocagem" type="Node3D"]
+
+[node name="Caminhos" type="Node3D" parent="."]
+
+[node name="caminho_entrada_1" type="Node3D" parent="Caminhos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, -20.667, 0.000, 0.000)
+
+[node name="Malha" type="MeshInstance3D" parent="Caminhos/caminho_entrada_1"]
+mesh = SubResource("mesh_1")
+material_override = SubResource("mat_caminho")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.060, 0.000)
+
+[node name="caminho_entrada_2" type="Node3D" parent="Caminhos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, -14.000, 0.000, 0.000)
+
+[node name="Malha" type="MeshInstance3D" parent="Caminhos/caminho_entrada_2"]
+mesh = SubResource("mesh_2")
+material_override = SubResource("mat_caminho")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.060, 0.000)
+
+[node name="caminho_entrada_3" type="Node3D" parent="Caminhos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, -7.333, 0.000, 0.000)
+
+[node name="Malha" type="MeshInstance3D" parent="Caminhos/caminho_entrada_3"]
+mesh = SubResource("mesh_3")
+material_override = SubResource("mat_caminho")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.060, 0.000)
+
+[node name="caminho_barco_1" type="Node3D" parent="Caminhos" groups=["assentar"]]
+transform = Transform3D(0.8716, 0, 0.4903, 0, 1, 0, -0.4903, 0, 0.8716, 6.667, 0.000, 1.500)
+
+[node name="Malha" type="MeshInstance3D" parent="Caminhos/caminho_barco_1"]
+mesh = SubResource("mesh_4")
+material_override = SubResource("mat_caminho")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.060, 0.000)
+
+[node name="caminho_barco_2" type="Node3D" parent="Caminhos" groups=["assentar"]]
+transform = Transform3D(0.8716, 0, 0.4903, 0, 1, 0, -0.4903, 0, 0.8716, 12.000, 0.000, 4.500)
+
+[node name="Malha" type="MeshInstance3D" parent="Caminhos/caminho_barco_2"]
+mesh = SubResource("mesh_5")
+material_override = SubResource("mat_caminho")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.060, 0.000)
+
+[node name="caminho_barco_3" type="Node3D" parent="Caminhos" groups=["assentar"]]
+transform = Transform3D(0.8716, 0, 0.4903, 0, 1, 0, -0.4903, 0, 0.8716, 17.333, 0.000, 7.500)
+
+[node name="Malha" type="MeshInstance3D" parent="Caminhos/caminho_barco_3"]
+mesh = SubResource("mesh_6")
+material_override = SubResource("mat_caminho")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.060, 0.000)
+
+[node name="Zonas" type="Node3D" parent="."]
+
+[node name="zona_puzzle_1" type="Node3D" parent="Zonas" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.000, -4.000)
+
+[node name="Malha" type="MeshInstance3D" parent="Zonas/zona_puzzle_1"]
+mesh = SubResource("mesh_7")
+material_override = SubResource("mat_puzzle")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.030, 0.000)
+
+[node name="zona_reserva_2" type="Node3D" parent="Zonas" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, -12.000, 0.000, -12.000)
+
+[node name="Malha" type="MeshInstance3D" parent="Zonas/zona_reserva_2"]
+mesh = SubResource("mesh_8")
+material_override = SubResource("mat_reserva")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.030, 0.000)
+
+[node name="Pontos" type="Node3D" parent="."]
+
+[node name="entrada_ponte" type="Marker3D" parent="Pontos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, -22.000, 0.000, 0.000)
+
+[node name="puzzle_1" type="Marker3D" parent="Pontos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.000, -4.000)
+
+[node name="bancada_tain" type="Marker3D" parent="Pontos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, -6.000, 0.000, -6.000)
+
+[node name="diario_anil" type="Marker3D" parent="Pontos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 6.000, 0.000, -6.000)
+
+[node name="mapa_farol" type="Marker3D" parent="Pontos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.000, 6.000)
+
+[node name="reserva_puzzle_2" type="Marker3D" parent="Pontos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, -12.000, 0.000, -12.000)
+
+[node name="saida_barco" type="Marker3D" parent="Pontos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 20.000, 0.000, 9.000)
+
+[node name="Marcos" type="Node3D" parent="."]
+
+[node name="marco_entrada_norte" type="Node3D" parent="Marcos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, -22.500, 0.000, 2.100)
+
+[node name="Corpo" type="StaticBody3D" parent="Marcos/marco_entrada_norte"]
+
+[node name="Forma" type="CollisionShape3D" parent="Marcos/marco_entrada_norte/Corpo"]
+shape = SubResource("shape_10")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.800, 0.000)
+
+[node name="Malha" type="MeshInstance3D" parent="Marcos/marco_entrada_norte"]
+mesh = SubResource("mesh_9")
+material_override = SubResource("mat_marco")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.800, 0.000)
+
+[node name="marco_entrada_sul" type="Node3D" parent="Marcos" groups=["assentar"]]
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, -22.500, 0.000, -2.100)
+
+[node name="Corpo" type="StaticBody3D" parent="Marcos/marco_entrada_sul"]
+
+[node name="Forma" type="CollisionShape3D" parent="Marcos/marco_entrada_sul/Corpo"]
+shape = SubResource("shape_12")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.800, 0.000)
+
+[node name="Malha" type="MeshInstance3D" parent="Marcos/marco_entrada_sul"]
+mesh = SubResource("mesh_11")
+material_override = SubResource("mat_marco")
+transform = Transform3D(1.0000, 0, -0.0000, 0, 1, 0, 0.0000, 0, 1.0000, 0.000, 0.800, 0.000)
+

@@ -8,6 +8,7 @@ extends RefCounted
 ##   {"wait": seconds}        fica parado
 ##   {"talk": true}           conversa com a Iara (o diálogo avança sozinho em LINE_SECONDS)
 ##   {"log": "texto"}         escreve no log da trilha (sem efeito no jogo)
+##   {"do": Callable}         chama uma ação de demonstração (ex.: a concha ouvida) e segue, sem gastar tempo
 ## Só produz entradas: o servidor decide tudo. Cada passo é impresso ao começar, com a posição do
 ## personagem, para conferir a demonstração em headless (trilha por passo).
 
@@ -61,17 +62,31 @@ func next_input(pos: Vector3) -> Dictionary:
 	if step.has("log"):
 		_next()
 		return _idle()
-	return _once(_immediate_input(step))
+	if step.has("do"):
+		(step["do"] as Callable).call()
+		_next()
+		return _idle()
+	return _once(_immediate_input(step, pos))
 
 
-func _immediate_input(step: Dictionary) -> Dictionary:
+func _immediate_input(step: Dictionary, pos: Vector3) -> Dictionary:
 	if step.has("press"):
 		return {"dir": Vector2.ZERO, "intent": str(step["press"])}
 	if step.has("dodge"):
 		return {"dir": step["dodge"], "intent": "dodge"}
-	if step.has("attack"):
-		return {"dir": Vector2.ZERO, "intent": "attack", "aim": step["attack"]}
+	if step.has("attack") or step.has("attack_at"):
+		return _attack_input(step, pos)
 	return _idle()
+
+
+## Golpe básico. O servidor usa a orientação do personagem (vem do movimento), então o quadro do golpe
+## também envia a direção até a mira: um passo de 1 quadro vira o personagem para o alvo.
+## {"attack_at": Callable} lê a mira na hora (posição atual do chefe); {"attack": Vector3} usa um ponto fixo.
+func _attack_input(step: Dictionary, pos: Vector3) -> Dictionary:
+	var aim: Vector3 = step["attack"] if step.has("attack") else (step["attack_at"] as Callable).call()
+	var flat := Vector2(aim.x - pos.x, aim.z - pos.z)
+	var dir := flat.normalized() if flat.length() > 0.001 else Vector2.ZERO
+	return {"dir": dir, "intent": "attack", "aim": aim}
 
 
 func _walk_step(pos: Vector3, target: Vector3) -> Dictionary:

@@ -15,6 +15,7 @@ const ARI_SCENE := "res://art/models/ari/Ari.glb"
 const LOCAL_HOST := "127.0.0.1"
 const DEFAULT_NAME := "Jogador"
 const CAPTURE_AFTER_SECONDS := 3.0
+const CLOCK_LAYER := 6   # CanvasLayer do relógio do eclipse (acima do HUD)
 
 var _server: NetServer
 var _client: NetClient
@@ -120,6 +121,11 @@ static func parse_options(args: PackedStringArray) -> Dictionary:
 	return opts
 
 
+## Relógio calmo da Acessibilidade (Configurações): define antes de a partida abrir.
+static func calm_clock_from_settings() -> bool:
+	return bool(Settings.get_value(GameConst.SETTING_CALM_CLOCK))
+
+
 func _start_server(port: int, bind_address: String) -> void:
 	_server = NetServer.new()
 	add_child(_server)
@@ -128,6 +134,9 @@ func _start_server(port: int, bind_address: String) -> void:
 		push_error("Servidor não iniciou na porta %d" % port)
 		return
 	var proof := MatchAssembler.install_proof_room(_server.session)
+	TempleSystem.calm_clock = calm_clock_from_settings()
+	StoryCues.prologue_on_join = scene_file_path == "res://main.tscn"
+	CervoSystem.island_gate = StoryCues.prologue_on_join
 	_chapter = MatchAssembler.install_chapter(_server.session, null, proof)
 	print("Servidor ouvindo em %s:%d (versão %s)" % [bind_address, _server.bound_port, GameConst.PROTOCOL_VERSION])
 
@@ -157,6 +166,10 @@ func _build_world() -> void:
 	_rig = CameraRig.new()
 	add_child(_rig)
 	_camera = _rig.camera
+	if scene_file_path == "res://main.tscn":
+		var porto := preload("res://world/ilhas/porto_vivo.gd").new()
+		room.add_child(porto)
+		porto.montar(room, _rig, sun)
 	_local = LocalPlayer.new()
 	_local.camera_rig = _rig
 	_local.demo_walk = _demo_walk
@@ -242,8 +255,28 @@ func _build_chapter_presentation() -> void:
 	temple.vfx = _vfx
 	_temple = temple
 	add_child(temple)
-	add_child(CervoPresenter.new())
+	var arena := CervoPresenter.new()
+	add_child(arena)
+	if scene_file_path == "res://main.tscn":
+		var salas := {GameConst.PROOF_ROOM_ID: _presenter.get_parent(), GameConst.TRAINING_ROOM_ID: training,
+			GameConst.TEMPLE_ROOM_ID: temple, GameConst.CERVO_ROOM_ID: arena}
+		var mostrar := func(id: String) -> void:
+			if salas.has(id):
+				for sala_id in salas:
+					salas[sala_id].visible = id == sala_id
+		EventBus.room_changed.connect(mostrar)
+		mostrar.call(GameConst.PROOF_ROOM_ID)
+		for piso in [training.get_child(0), temple.get_child(0), arena.get_child(0)]:
+			piso.material_override = RenderMaterials.load_material(RenderMaterials.TEMPLE_FLOOR)
+		arena.use_model(load(CervoModelView.MODEL_PATH) as PackedScene)
 	add_child(RewardSummaryBridge.new())
+	# --- Integração do Ato I: relógio do eclipse, ordem dos capítulos e céu (estados do eclipse) ---
+	add_child(Ato1StoryDirector.new())
+	var clock_layer := CanvasLayer.new()
+	clock_layer.layer = CLOCK_LAYER
+	add_child(clock_layer)
+	clock_layer.add_child(ExpeditionClock.new())
+	add_child(CeuCiclo.new())
 	var affinity := AffinityPresenter.new()
 	affinity.hud = _hud
 	add_child(affinity)

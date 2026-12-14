@@ -12,7 +12,7 @@ repeatable = true
 steps = Array[String](["nilo"])
 bindings = Array[Dictionary]([{
 "event": "nilo_freed",
-"forbids_run": ["bell_rung", "expired"],
+"forbids_run": ["bell_rung", "returned"],
 "scope": "all",
 "step": "nilo"
 }])

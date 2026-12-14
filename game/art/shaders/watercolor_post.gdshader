@@ -7,7 +7,9 @@ render_mode unshaded, depth_test_disabled, cull_disabled, fog_disabled;
 
 uniform sampler2D screen_tex : hint_screen_texture, repeat_disable, filter_linear;
 uniform sampler2D depth_tex : hint_depth_texture, repeat_disable, filter_nearest;
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
 uniform sampler2D normal_tex : hint_normal_roughness_texture, repeat_disable, filter_nearest;
+#endif
 
 uniform float paper_grain : hint_range(0.0, 1.0) = 1.0;      // 0 desliga grão, papel e vinheta (Settings.paper_grain)
 uniform float sepia_outline : hint_range(0.0, 1.0) = 1.0;    // 0 desliga o contorno sépia (Settings.sepia_outline)
@@ -32,13 +34,17 @@ uniform vec4 black_floor : source_color = vec4(0.094, 0.082, 0.149, 1.0);   // �
 
 float linear_depth(vec2 uv, mat4 inv_proj) {
 	float d = texture(depth_tex, uv).x;
-	vec4 v = inv_proj * vec4(uv * 2.0 - 1.0, d, 1.0);
+	vec4 v = inv_proj * vec4(uv * 2.0 - 1.0, mix(CLIP_SPACE_FAR, 1.0, d), 1.0);
 	v.xyz /= v.w;
 	return d <= 0.0 ? 1000.0 : -v.z;
 }
 
 vec3 view_normal(vec2 uv) {
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
 	return normalize(texture(normal_tex, uv).xyz * 2.0 - 1.0);
+#else
+ return vec3(0.,0.,1.);
+#endif
 }
 
 // Borda por profundidade relativa + normal, amostrada com raio 'r' (em UV).
@@ -101,7 +107,7 @@ void fragment() {
 	// 3. quantização em patamares, com o grão do papel quebrando os degraus
 	vec3 g = pow(max(col, vec3(0.0)), vec3(1.0 / 2.2));
 	float dither = wc_hash(frag) - 0.5;
-	vec3 q = floor(g * quant_levels + 0.5 + dither * 0.6) / quant_levels;
+	vec3 q = floor(g * quant_levels + 0.5 + dither * 0.30) / quant_levels;
 	g = mix(g, q, quant_amount * (1.0 - contrast_boost * 0.5));
 
 	// 4. contorno sépia fino, interrompido por ruído, de espessura variável
@@ -123,7 +129,7 @@ void fragment() {
 		float fine = wc_hash(frag * 0.9 + vec2(13.0, 29.0)) - 0.5;
 		float fibre = wc_fbm(frag * 0.35) - 0.47;
 		float amount = grain_strength * (1.0 - contrast_boost * 0.5) * paper_grain;
-		g *= 1.0 + (fine * 0.8 + fibre * 0.7) * amount * (1.45 - lum);
+		g *= 1.0 + (fine * 0.18 + fibre * 0.38) * amount * (1.45 - lum);
 		vec2 c = (uv - 0.5) * vec2(VIEWPORT_SIZE.x / VIEWPORT_SIZE.y, 1.0);
 		float v = smoothstep(0.55, 1.25, length(c));
 		g = mix(g, g * pow(paper, vec3(2.0)) * vec3(0.96, 0.9, 0.95), v * vignette_strength * paper_grain);

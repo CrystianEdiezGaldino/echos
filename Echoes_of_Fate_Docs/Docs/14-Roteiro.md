@@ -1,6 +1,6 @@
 # Roteiro da campanha • capítulo a capítulo
 
-Versão 0.1 · 14/12/2026 · Proposta. A história e os finais estão no [capítulo 13](13-Historia.md). Falas e narração estão no [capítulo 15](15-Dialogos-Narracao.md). Durações são hipóteses para medir no primeiro teste com jogadores novos.
+Versão 0.2 · 14/12/2026 · Proposta. A história e os finais estão no [capítulo 13](13-Historia.md). Falas e narração estão no [capítulo 15](15-Dialogos-Narracao.md). Durações são hipóteses para medir no primeiro teste com jogadores novos.
 
 ## Caminho no mapa
 
@@ -18,6 +18,8 @@ O farol é a casa da campanha a partir do capítulo 5: Iara desenha, Tain manté
 
 **Derrota na campanha.** Cair devolve o Retornante ao começo da sala com inimigos restaurados. Anil diz uma frase curta. Não existe tela de fim de jogo na campanha (*mudança no jogo*, ver o fim deste capítulo).
 
+**Ritmo.** Cada capítulo alterna ciclos curtos: de 3 a 5 min de exploração, de 1 a 2 min de ação e uma cena curta. A história é contada de preferência com o controle livre, pela voz na bússola ou por legenda durante a caminhada. Nenhuma cena sem controle passa de 60 s, fora o prólogo e o epílogo. Cada ilha termina com o próximo marco à vista e, depois do sino, volta ao mesmo quadro já curado (capítulo 07, "Guiar o olhar e mostrar a cura"). Regras tiradas do [estudo do Kena](../../Producao/Referencias/Kena/para-echoes.md) como inspiração.
+
 ## Prólogo • A tentativa
 
 | Campo | Conteúdo |
@@ -29,7 +31,7 @@ O farol é a casa da campanha a partir do capítulo 5: Iara desenha, Tain manté
 | Mecânica nova | Andar e segurar E por 2 s |
 | Batida emocional | Fazer tudo certo e não adiantar. O jogador sai sabendo o fim |
 | Música | `eclipse` (camada explore), cortada no silêncio do sino |
-| Duração | 4 min |
+| Duração | 3 min |
 
 Sequência:
 1. Tela preta. Som de mar. Narração de Anil sobre fundo de papel (fala no capítulo 15).
@@ -51,7 +53,7 @@ Sequência:
 | Mecânica nova | Ataque, esquiva, primeira técnica (Q) e eco (V) na placa de treino |
 | Batida emocional | Iara perdeu a casa e tenta não parecer assustada. A voz da bússola pergunta "Viu quem ficou lá?" e o jogador pensa na silhueta do prólogo |
 | Música | `entrada` na chegada, `porto` no cais |
-| Duração | 14 min |
+| Duração | 11 min |
 
 Sequência:
 1. O Retornante acorda deitado nas tábuas do cais, de manhã. Câmera Cena desce para o rosto e sobe para mostrar o porto inteiro. Anil está num telhado, de costas.
@@ -71,7 +73,7 @@ Sequência:
 | Mecânica nova | Girar canais com E. Altares em qualquer ordem. Terceira técnica (nível 3) |
 | Batida emocional | As faces de pedra sussurram com a voz do próprio jogador: "Já passei por aqui." Primeira pista da tentativa anterior |
 | Música | `templo` |
-| Duração | 16 min |
+| Duração | 12 min |
 
 Sequência:
 1. Entrada em Cena: as duas faces de pedra e as cachoeiras da referência. Anil sentado num altar apagado.
@@ -106,13 +108,13 @@ Sequência: o assobio se repete a cada 20 s, mais alto quando o jogador se aprox
 | Mecânica nova | Eco como caminho longo. Placa lateral contra o anel do chefe |
 | Batida emocional | O "monstro" estava segurando a onda. Quando a máscara cai, ouve-se o mar recuando. Na máscara há o anel de bronze da Ordem |
 | Música | `eclipse` na ponte, `chefe` na arena |
-| Duração | 18 min |
+| Duração | 14 min |
 
 Sequência:
-1. Quadro fixo na ponte quebrada (composição da referência do eclipse). As tábuas se recompõem só enquanto alguém pisa a placa. O jogador grava o eco na placa e cruza.
+1. Quadro fixo na ponte quebrada (composição da referência do eclipse). As tábuas se recompõem só enquanto alguém pisa a placa. A voz de Nilo pela bússola diz só o problema, nunca a solução (fala no capítulo 15). O jogador grava o eco na placa e cruza.
 2. Na arena, apresentação em Cena: o Cervo de cabeça baixa, a máscara de sal rachada e a água presa nas galhadas. A câmera volta à vista de cima no primeiro aviso.
-3. Luta em três fases. Na fase do anel, o eco na placa lateral interrompe o golpe.
-4. A zero PV, o Cervo abaixa a cabeça, as galhadas voltam ao azul e a máscara cai. Cena: o jogador pega a máscara (item de história) e vê o anel da Ordem gravado nela. O caminho para o sino fica dourado.
+3. Luta em três fases. Na fase do anel, uma água rasa sobe pela arena e só a placa lateral fica seca, o que mostra para onde ir. A água é só visual e não causa dano. O eco na placa lateral interrompe o golpe.
+4. A zero PV, o Cervo abaixa a cabeça e o objetivo vira "Soltar a máscara". O jogador segura E, as galhadas voltam ao azul e a máscara cai. Cena: o jogador pega a máscara (item de história) e vê o anel da Ordem gravado nela. O caminho para o sino fica dourado.
 
 ### Capítulo 4 • O primeiro toque
 
@@ -125,7 +127,7 @@ Sequência:
 | Mecânica nova | Primeira conversa com escolhas que mudam o final (escuta de Sálvia 1) |
 | Batida emocional | A mesma escada, agora com outro resultado. O alívio do toque é cortado pela mão de Sálvia no bronze |
 | Música | `farol` em camada explore. Silêncio no toque e motivo do sino inteiro |
-| Duração | 7 min |
+| Duração | 5 min |
 
 Sequência:
 1. Quadro fixo idêntico ao prólogo, com o céu menos escuro. Tain está sentado no último degrau, com a mão espalmada no sino. "Eu afino. Não toco."
@@ -145,7 +147,7 @@ Sequência:
 | Mecânica nova | Bancada com Tain (nível 5), diário com Anil, viagem pelo mapa do farol |
 | Batida emocional | Com S01: Nilo atraca e entrega a Iara o mapa com a letra do jogador. Sem S01: Iara pendura a bússola na janela "para o assobio achar o caminho" |
 | Música | `farol` |
-| Duração | 10 min |
+| Duração | 8 min |
 
 Sequência:
 1. Anil fala pela primeira vez cara a cara, sentado no diário aberto. Apresenta-se sem cerimônia e diz que o diário é dele.
@@ -166,9 +168,9 @@ Sequência:
 | Mecânica nova | Conchas que falam: pegar uma concha toca uma lembrança curta em legenda e registra no diário. Combinar Brasa em alvo molhado (vapor) |
 | Batida emocional | Uma concha ri com voz de criança e chama "Sálvia!". Anil para e levanta as orelhas. O jogador ainda não sabe quem é |
 | Música | `costa` |
-| Duração | 16 min |
+| Duração | 12 min |
 
-Sequência: chegada de barco (Nilo ou, sem resgate, o barco a remo de Tain). Três áreas de praia, cada uma com uma concha do sino, guardada por uma família diferente. Doze conchas opcionais espalhadas, com vozes de gente de Orla: um pescador, uma avó contando um nome, uma criança aprendendo a assobiar. Na última área, os Ecos Perdidos repetem o avanço do jogador: a lição é mudar de direção. Com as três conchas, a areia vibra no rumo das Falésias.
+Sequência: chegada de barco (Nilo ou, sem resgate, o barco a remo de Tain). Três áreas de praia, cada uma com uma concha do sino, guardada por uma família diferente. Doze conchas opcionais espalhadas, com vozes de gente de Orla: um pescador, uma avó contando um nome, uma criança aprendendo a assobiar. Na última área, os Ecos Perdidos repetem o avanço do jogador: a lição é mudar de direção. Uma das doze conchas opcionais fica atrás de uma placa simples de eco, numa piscina de maré: menos de 1 min, para lembrar o V antes da placa dupla do capítulo 7. Com as três conchas, a areia vibra no rumo das Falésias.
 
 ### Capítulo 7 • Falésias do Sal
 
@@ -181,7 +183,7 @@ Sequência: chegada de barco (Nilo ou, sem resgate, o barco a remo de Tain). Tr�
 | Mecânica nova | Placa dupla: duas placas ao mesmo tempo, uma com você e outra com o eco. Quadros fixos nas escadarias |
 | Batida emocional | Tain reconhece a marca dele num Sineiro Vazio acalmado e confessa que fundiu sinos para a Ordem |
 | Música | `falesias` |
-| Duração | 15 min (S02 +6) |
+| Duração | 11 min (S02 +6) |
 
 Sequência:
 1. Escadarias em quadro fixo, a vitrine da câmera do capítulo 04.
@@ -200,7 +202,7 @@ Sequência:
 | Mecânica nova | Segunda escola liberada pela história: o Retornante toca um molde de afinidade e ganha a segunda escola (*mudança no jogo*, ver capítulo 06). Válvulas de vapor |
 | Batida emocional | A primeira escolha grande: as vozes das pessoas ou a voz verdadeira do sino. Cada lado conta metade da história de Sálvia |
 | Música | `falesias` na camada combat, e silêncio nas salas do arquivo |
-| Duração | 18 min (S04 +6) |
+| Duração | 14 min (S04 +6) |
 
 Sequência:
 1. Entrada pelo forno apagado. Membros da Ordem (gente comum, de túnica) saem correndo ao ver o Retornante. Um deixa cair uma lista com os nomes das pessoas do Arquivo.
@@ -220,12 +222,12 @@ Sequência:
 | Mecânica nova | Válvulas seguradas pelo eco enquanto o jogador segura a outra |
 | Batida emocional | Sálvia não impede o toque. Anil vai até ela, e ela o reconhece. É o primeiro momento em que Sálvia hesita |
 | Música | `chefe-garca` e depois `farol` em camada explore |
-| Duração | 16 min (S03 +5) |
+| Duração | 13 min (S03 +5) |
 
 Sequência:
 1. Apresentação em Cena: a Garça tossindo cinza sobre o sino, o peito aceso e as asas fechadas como leques.
 2. Luta. Abaixo da metade, a fumaça cobre a arena e só as duas válvulas a dissipam.
-3. A zero PV, a Garça levanta voo e as cinzas se abrem, revelando ao longe as Ilhas Suspensas e a Torre. S03: o baú opcional fica no ninho.
+3. A zero PV, o objetivo vira "Limpar a cinza do peito" e o jogador segura E. A Garça levanta voo e as cinzas se abrem, revelando ao longe as Ilhas Suspensas e a Torre. S03: o baú opcional fica no ninho.
 4. O Retornante toca o Sino de Cinza (2 s). Primeiro toque, céu estado 3. O segundo toque começa e Sálvia está ali, mas não estende a mão. Anil desce do ombro do Retornante (ou da pedra onde estava) e vai até ela. Conversa com escolhas (marca `ouviu_salvia_2`). O exemplo completo desta cena em formato de dado está no capítulo 15.
 5. Sálvia sobe para a Torre pelo caminho de cinzas.
 
@@ -240,7 +242,7 @@ Sequência:
 | Mecânica nova | Despertar (T) liberado pela história (*mudança no jogo*, ver capítulo 06) |
 | Batida emocional | Nilo confessa o trato a Iara, se estiver livre. O Retornante diz o que a maré levou dele. O despertar é aceitar isso |
 | Música | `farol` em versão noturna (camada explore baixa) |
-| Duração | 9 min |
+| Duração | 7 min |
 
 Sequência:
 1. Iara desenha o caminho das Ilhas Suspensas e deixa espaços em branco de propósito. Se Nilo está livre, ele senta ao lado dela, gira o gorro nas mãos e conta o trato. Escolha do Retornante para ajudar a conversa, sem marca de final.
@@ -260,7 +262,7 @@ Sequência:
 | Mecânica nova | Plataformas de eco: pedras que só existem enquanto o eco pisa nelas. Correntes de vento que levam o jogador entre ilhas |
 | Batida emocional | Páginas de mapa com a letra do jogador guiam o caminho. Na última página está escrito: "Desta vez, não suba sozinho." |
 | Música | Nova faixa `vento` (a produzir) |
-| Duração | 18 min |
+| Duração | 14 min |
 
 Sequência:
 1. A Garça deixa o Retornante na primeira ilha (cena curta, sem controle).
@@ -279,7 +281,7 @@ Sequência:
 | Mecânica nova | Só caminhada e conversa, em modo Passeio e Cena |
 | Batida emocional | A manhã é bonita. O jogador entende Sálvia. Alba nunca deixa ver o rosto. Última conversa e convite |
 | Música | Nova faixa `manha-de-alba` (a produzir), uma caixinha de música com o motivo do sino |
-| Duração | 12 min |
+| Duração | 9 min |
 
 Sequência:
 1. Porta da Torre. Corte para luz de manhã cheia. Pássaros, pão no forno, uma pipa no céu. A sombra do Retornante também passa a andar atrasada.
@@ -298,7 +300,7 @@ Sequência:
 | Mecânica nova | Nenhuma. É o teste de tudo: eco, placa dupla, prioridade de alvo e despertar |
 | Batida emocional | O Guardião fala com as vozes de Nilo, Sálvia, Iara e do próprio jogador. A tentativa fracassada fica de pé, azul, e entrega a corda |
 | Música | Nova faixa `guardiao` (a produzir), depois o motivo do sino em três vozes |
-| Duração | 15 min |
+| Duração | 11 min |
 
 Sequência:
 1. A manhã se apaga ao subir a escada. O escuro junta as escolhas descartadas numa forma alta, com a silhueta do Retornante no peito.
@@ -317,9 +319,9 @@ Sequência:
 | Encontros | Nenhum |
 | Batida emocional | Cada escolha aparece no mundo. Despedidas curtas. O diário se fecha |
 | Música | `vitoria` e depois `resumo` nos créditos |
-| Duração | 8 min |
+| Duração | 6 min |
 
-Sequência: passeio em modo Passeio pelo cais. Os quadros do epílogo estão espalhados como pequenas cenas que tocam quando o jogador se aproxima (tabela no capítulo 13). No farol, Anil fecha o diário e diz a última narração. Créditos sobre as páginas do diário, com os resgatados desenhados nas margens.
+Sequência: passeio em modo Passeio pelo cais. Os quadros do epílogo estão espalhados como pequenas cenas que tocam quando o jogador se aproxima (tabela no capítulo 13). Cada concha que fala achada no capítulo 6 aparece com o dono dela no porto (o pescador, a avó, a criança), que diz uma frase de volta. No farol, o diário mostra os pares de quadros de antes e depois de cada ilha. No farol, Anil fecha o diário e diz a última narração. Créditos sobre as páginas do diário, com os resgatados desenhados nas margens.
 
 ## Guardião do Eclipse • proposta de chefe
 
@@ -377,24 +379,24 @@ A opção **Relógio calmo**, em Acessibilidade, esconde o relógio e nunca deix
 
 | Parte | Capítulo | Caminho principal (min) | Opcionais (min) |
 |---|---|---:|---:|
-| Prólogo | A tentativa | 4 | |
-| Ato I | 1 · O cais que mudou de lugar | 14 | |
-| Ato I | 2 · Templo das Marés | 16 | S01 · 8 |
-| Ato I | 3 · A ponte e o Cervo | 18 | |
-| Ato I | 4 · O primeiro toque | 7 | |
-| Ato I | 5 · A luz do farol | 10 | |
-| Ato II | 6 · Costa das Conchas | 16 | |
-| Ato II | 7 · Falésias do Sal | 15 | S02 · 6 |
-| Ato II | 8 · A Forja Baixa | 18 | S04 · 6, só sem S01 |
-| Ato II | 9 · A Garça e o segundo sino | 16 | S03 · 5 |
-| Ato II | 10 · O que a maré levou | 9 | |
-| Ato III | 11 · As Ilhas Suspensas | 18 | |
-| Ato III | 12 · A manhã de Alba | 12 | |
-| Ato III | 13 · O terceiro toque | 15 | |
-| Epílogo | Amanhecer | 8 | |
-| **Total** | | **196 (3 h 16)** | **+19 (S01, S02 e S03)** |
+| Prólogo | A tentativa | 3 | |
+| Ato I | 1 · O cais que mudou de lugar | 11 | |
+| Ato I | 2 · Templo das Marés | 12 | S01 · 8 |
+| Ato I | 3 · A ponte e o Cervo | 14 | |
+| Ato I | 4 · O primeiro toque | 5 | |
+| Ato I | 5 · A luz do farol | 8 | |
+| Ato II | 6 · Costa das Conchas | 12 | |
+| Ato II | 7 · Falésias do Sal | 11 | S02 · 6 |
+| Ato II | 8 · A Forja Baixa | 14 | S04 · 6, só sem S01 |
+| Ato II | 9 · A Garça e o segundo sino | 13 | S03 · 5 |
+| Ato II | 10 · O que a maré levou | 7 | |
+| Ato III | 11 · As Ilhas Suspensas | 14 | |
+| Ato III | 12 · A manhã de Alba | 9 | |
+| Ato III | 13 · O terceiro toque | 11 | |
+| Epílogo | Amanhecer | 6 | |
+| **Total** | | **150 (2 h 30)** | **+19 (S01, S02 e S03)** |
 
-Com as secundárias, a campanha fica em 215 min (3 h 35). Sobram até 25 min de folga para exploração (conchas opcionais, diário, bancada e quedas) antes do teto de 240 min. Por ato: Ato I com prólogo, 69 min; Ato II, 74 min; Ato III com epílogo, 53 min.
+Meta de 2 a 3 horas. O prólogo e a Maré ocupam 53 min, Cinza 57 min e Vento com epílogo 40 min. S01, S02 e S03 levam a 169 min. Sem S01, S04 permite chegar a 167 min. Reservar o restante para descoberta e novas tentativas. Medir o tempo real em sessões sem orientação.
 
 ## Mudanças no jogo
 
@@ -419,3 +421,9 @@ O que a história pede do código e dos dados. Cada item vai para a frente dona 
 | 15 | No fluxo de telas, esconder "Encontrar grupo" e "Grupo pronto" quando a DLC não estiver instalada | Multiplayer vira DLC | Interface |
 | 16 | Falas de Tain na bancada ("três fragmentos de bronze por afinação", "o eco guarda um segundo a mais") não batem com a economia do capítulo 06. Alinhar o texto ou a regra | Coerência | Missões e NPCs, Progressão |
 | 17 | Marca do personagem escolhido (`personagem_aria`, `personagem_bram`, `personagem_iris`) no contexto de diálogo, gravada na tela de seleção | As condições de fala hoje não sabem quem é o protagonista. O fio pessoal dos capítulos 10 e epílogo precisa disso | Missões e NPCs, Interface |
+| 18 | Quadro de antes e de depois por ilha (mesmo enquadramento em dois estados de céu) e o toque do sino que lava a aquarela (cor volta no chão, depois na água, depois no céu). Testar primeiro em `tests/cenas/cena_teste.tscn` | Mostrar a cura como recompensa, sem barra (capítulo 07) | Mundo, Render |
+| 19 | Ícone do V no mundo sobre placas, válvulas e plataformas de eco quando o jogador chega perto. Não mexe na barra de técnicas | Dica só quando serve | Interface |
+| 20 | Placa simples de eco guardando uma concha opcional no capítulo 6 | Sem ela, o eco fica cerca de 25 min sem uso entre os capítulos 3 e 7 | Expedições, Ecos |
+| 21 | Água rasa visual na fase do anel do Cervo, deixando só a placa lateral seca. Objetivo de gesto final com E ao acalmar o Cervo e a Garça | A fase muda o espaço, e acalmar é um gesto | IA, Render, Interface |
+| 22 | Conchas que falam devolvidas aos donos no epílogo | Motivo para andar pelo porto no amanhecer | Missões e NPCs |
+| 23 | Opcional, depois dos créditos: "Refazer com o eco" no farol, em que salas já resolvidas ganham meta de menos passos, nunca de tempo | Pico para quem quer, sem pressa | Interface, Persistência |

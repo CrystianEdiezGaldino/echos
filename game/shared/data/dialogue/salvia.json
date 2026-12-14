@@ -4,13 +4,37 @@
   "portrait": "res://client/dialogue/portraits/salvia.png",
   "topics": [
     {
-      "id": "esboco_segundo_toque",
+      "id": "primeiro_toque",
       "priority": 10,
-      "enabled": false,
-      "note": "Futuro: Sálvia interrompe o segundo toque. Separada do encerramento do primeiro sino.",
+      "manual": true,
       "conditions": [{"mission": "M05", "is": "completed"}],
       "lines": [
-        {"speaker": "Sálvia", "text": "Esse toque não é o seu. Ainda não."}
+        {"speaker": "Sálvia", "gesture": "Sálvia já está ali. A sombra dela chega pelo chão um passo depois. Ela pousa a mão no sino. O som morre.", "text": "Esse toque não é o seu. Ainda não.", "choices": [
+          {"text": "Quem você perdeu?", "next": "salvia_quem_perdeu", "flag": "ouviu_salvia_1"},
+          {"text": "O porto quase sumiu.", "next": "salvia_porto_sumiu"},
+          {"text": "O que tem no segundo toque?", "next": "salvia_segundo_toque"}
+        ]}
+      ]
+    },
+    {
+      "id": "salvia_quem_perdeu",
+      "manual": true,
+      "lines": [
+        {"speaker": "Sálvia", "gesture": "Sálvia olha para a própria sombra.", "text": "Você ouve demais para quem acabou de chegar."}
+      ]
+    },
+    {
+      "id": "salvia_porto_sumiu",
+      "manual": true,
+      "lines": [
+        {"speaker": "Sálvia", "text": "Quase. Amanhã ele vai lembrar de uma manhã melhor."}
+      ]
+    },
+    {
+      "id": "salvia_segundo_toque",
+      "manual": true,
+      "lines": [
+        {"speaker": "Sálvia", "text": "Uma despedida. Ninguém deveria ser obrigado a ouvir."}
       ]
     }
   ]

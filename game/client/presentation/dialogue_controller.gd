@@ -16,7 +16,9 @@ var context: Dictionary = {}
 func _ready() -> void:
 	EventBus.interact_target_changed.connect(_on_target_changed)
 	EventBus.mission_context_changed.connect(_on_context_changed)
+	EventBus.dialogue_topic_requested.connect(_on_topic_requested)
 	runner.finished.connect(_on_finished)
+	runner.choice_made.connect(_on_choice_made)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -44,7 +46,34 @@ func advance() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if runner.active and local != null:
-		runner.check_range(local.prediction.sim.position, GameConst.IARA_POS)
+		if runner.npc_id == NPC_ID:
+			runner.check_range(local.prediction.sim.position, GameConst.IARA_POS)
+		_freeze()
+
+
+## Escolha com marca de história (campo "flag" da fala): o cliente só pede ao servidor, que grava.
+## A marca precisa estar na lista fechada MissionIds.STORY_FLAGS; fora dela, nada é enviado.
+func _on_choice_made(_npc: String, _index: int, choice: Dictionary) -> void:
+	var flag := str(choice.get("flag", ""))
+	if flag == "" or local == null:
+		return
+	if not MissionIds.STORY_FLAGS.has(flag):
+		push_warning("DialogueController: marca fora da lista '%s'" % flag)
+		return
+	local.queue_external_intent(MissionIds.STORY_CHOICE_PREFIX + flag)
+
+
+## Conversa com um tópico pedido pelo servidor (ex.: Sálvia depois do primeiro toque). Sem NPC na cena,
+## não cancela por distância. Não começa se já há conversa ativa.
+func _on_topic_requested(npc_id: String, topic_id: String) -> void:
+	_start_topic.call_deferred(npc_id, topic_id)
+
+
+## Abre o tópico no fim do quadro: o contexto que confirma a missão chega no mesmo lote de rede.
+func _start_topic(npc_id: String, topic_id: String) -> void:
+	if runner.active:
+		return
+	if runner.start(npc_id, context, topic_id):
 		_freeze()
 
 

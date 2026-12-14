@@ -49,7 +49,7 @@ O Retornante fala apenas pelas escolhas: frases curtas, nunca agressivas. NPCs s
 
 Arco: começa com uma derrota que ninguém mais lembra e termina tocando junto com a própria tentativa fracassada. Aprende que a primeira versão não foi desperdício.
 
-**Decisão para o criador:** o protagonista é escolhido entre Aria, Bram e Íris, porque os três já estão aprovados, têm afinidade e entram no fluxo de telas.
+**Decisão aprovada pelo criador (14/12/2026):** o protagonista é escolhido entre Aria, Bram e Íris, porque os três já estão aprovados, têm afinidade e entram no fluxo de telas.
 - Alternativa: um protagonista fixo (Ari), com voz própria e falas escritas, em troca de perder a escolha de afinidade inicial.
 - Alternativa: criador de avatar livre (capítulo 03), com Aria, Bram e Íris como predefinições.
 
@@ -63,7 +63,7 @@ Regente da Ordem do Horizonte. Manto marfim, gola de bronze, sombra atrasada. Nu
 
 **A força de oposição maior é o eclipse:** a vontade de não deixar nada ir. Sálvia é o rosto humano dela. O Guardião do Eclipse é a forma dela.
 
-**Decisão para o criador:** antagonista gentil e enlutada, que pode ser trazida de volta.
+**Decisão aprovada pelo criador (14/12/2026):** antagonista gentil e enlutada, que pode ser trazida de volta.
 - Alternativa: a Ordem como instituição fria, com Sálvia como vítima dela, e um chefe humano sem redenção.
 - Alternativa: sem antagonista humano. Só o eclipse, com Sálvia como aliada desde o início.
 
@@ -89,7 +89,7 @@ Avental vinho, luvas grandes, três diapasões. Estava na Torre com Alba há vin
 
 O gato mago índigo da pintura de referência. Casaco roxo remendado, cara de poucos amigos. Era o gato de Alba. Mora no farol, cuida do diário e narra a história. Aparece sentado em algum ponto de cada capítulo, como se já estivesse lá antes de você. Sálvia o reconhece no capítulo 9, e essa é a virada dela: Anil lembrou de Alba por vinte anos e continuou vivendo.
 
-**Decisão para o criador:** narrador é Anil, o gato, o que dá função de campanha ao modelo que já existe.
+**Decisão aprovada pelo criador (14/12/2026):** narrador é Anil, o gato, o que dá função de campanha ao modelo que já existe.
 - Alternativa: Iara narra pelo diário, sem personagem novo.
 - Alternativa: sem narrador. Só cartões de capítulo com uma frase.
 
@@ -105,7 +105,7 @@ A forma do eclipse dentro da Torre, feita das escolhas descartadas: o toque que 
 
 Cada cena muda alguma coisa. A coluna "Muda" diz o quê. Os IDs de missão estão no capítulo 14.
 
-### Ato I • Maré: o sino que não tocou (cerca de 70 min)
+### Ato I • Maré: o sino que não tocou (53 min)
 
 Gancho: o jogador vê o fim antes do começo. A pergunta do ato é se o sino do porto vai tocar desta vez.
 
@@ -124,7 +124,7 @@ Gancho: o jogador vê o fim antes do começo. A pergunta do ato é se o sino do 
 
 Fim do Ato I: o porto está salvo, mas o eclipse só parou. A luz do farol aponta para as Falésias, onde o segundo sino está calado.
 
-### Ato II • Cinza: o nome sob a lava (cerca de 75 min)
+### Ato II • Cinza: o nome sob a lava (57 min)
 
 A pergunta do ato é quem é Sálvia e o que ela quer guardar.
 
@@ -142,7 +142,7 @@ A pergunta do ato é quem é Sálvia e o que ela quer guardar.
 
 Fim do Ato II: dois terços do sol voltaram. Sálvia subiu para a Torre. O caminho do vento está aberto.
 
-### Ato III • Vento: a última manhã (cerca de 55 min)
+### Ato III • Vento: a última manhã (40 min)
 
 A pergunta do ato é se Sálvia vai deixar a manhã acabar.
 
@@ -177,7 +177,7 @@ Os dois finais são amanhecer. O eclipse sempre passa. O que muda é Sálvia.
 | Pena da Garça | S03 | A Garça pousa no telhado do farol |
 | Fio pessoal | Personagem escolhido | Aria assobia a melodia da avó. Bram acende o farol. Íris se vê no reflexo da água e sorri |
 
-**Decisão para o criador:** dois finais, os dois com amanhecer, mais o epílogo por marcas.
+**Decisão aprovada pelo criador (14/12/2026):** dois finais, os dois com amanhecer, mais o epílogo por marcas.
 - Alternativa: um final único, com as escolhas mudando só o epílogo.
 - Alternativa: um terceiro final, em que o Retornante fica na manhã com Sálvia e o porto amanhece sem ele.
 

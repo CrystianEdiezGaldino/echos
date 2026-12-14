@@ -141,7 +141,7 @@ func test_unknown_event_and_unknown_actor_rejected() -> void:
 
 func test_catalog_loads_tres_matching_builder() -> void:
 	var cat := MissionCatalog.load_all()
-	check_eq(cat.ids(), ["M01", "M02", "M03", "M04", "M05", "S01"], "ids")
+	check_eq(cat.ids(), ["M00", "M01", "M02", "M03", "M04", "M05", "M06", "S01"], "ids")
 	for built in MissionCatalog.build_defs():
 		var path := "%s/%s.tres" % [MissionCatalog.DATA_DIR, built.id.to_lower()]
 		check(ResourceLoader.exists(path), "existe " + path)

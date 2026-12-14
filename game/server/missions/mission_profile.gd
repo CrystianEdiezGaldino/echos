@@ -7,6 +7,7 @@ var completed: Dictionary = {}       # mission_id -> int (quantas conclusões)
 var once_granted: Dictionary = {}    # "kind:id" -> true (recompensas únicas já entregues)
 var access: Dictionary = {}          # acessos permanentes (ex.: ponte_acesso) -> true
 var diary: Dictionary = _new_diary()
+var story_flags: Dictionary = {}     # marcas de escolha (MissionIds.STORY_FLAGS) -> true; só cresce
 
 
 static func _new_diary() -> Dictionary:
@@ -50,6 +51,14 @@ func record_final(final_id: String) -> void:
 	finals[final_id] = int(finals.get(final_id, 0)) + 1
 
 
+## Grava a marca de uma escolha. Devolve true se ela é nova na conta.
+func add_story_flag(flag: String) -> bool:
+	if story_flags.has(flag):
+		return false
+	story_flags[flag] = true
+	return true
+
+
 func has_flag(flag: String) -> bool:
 	match flag:
 		"nilo_rescued":
@@ -59,12 +68,13 @@ func has_flag(flag: String) -> bool:
 		"compass_given":
 			return once_granted.has("%s:%s" % [MissionIds.KIND_ITEM, MissionIds.ITEM_BUSSOLA])
 		_:
-			return false
+			return story_flags.has(flag)
 
 
 func to_dict() -> Dictionary:
 	return {"completed": completed.duplicate(), "once_granted": once_granted.duplicate(),
-		"access": access.duplicate(), "diary": diary.duplicate(true)}
+		"access": access.duplicate(), "diary": diary.duplicate(true),
+		"story_flags": story_flags.duplicate()}
 
 
 static func from_dict(data: Dictionary) -> MissionProfile:
@@ -72,6 +82,7 @@ static func from_dict(data: Dictionary) -> MissionProfile:
 	p.completed = (data.get("completed", {}) as Dictionary).duplicate()
 	p.once_granted = (data.get("once_granted", {}) as Dictionary).duplicate()
 	p.access = (data.get("access", {}) as Dictionary).duplicate()
+	p.story_flags = (data.get("story_flags", {}) as Dictionary).duplicate()
 	var d := _new_diary()
 	d.merge((data.get("diary", {}) as Dictionary).duplicate(true), true)
 	p.diary = d

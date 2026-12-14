@@ -111,8 +111,8 @@ func test_meta_defaults_for_real_npc() -> void:
 	var meta: Dictionary = _metas[0]
 	check_eq(meta["speaker_id"], "iara", "id vem de npc_id")
 	check_eq(meta["speaker_kind"], "npc", "padrão npc")
-	check((meta["choices"] as Array).is_empty(), "sem escolhas nos dados reais")
-	check(not r.awaiting_choice, "sem pendência")
+	check_eq((meta["choices"] as Array)[0]["text"], "Eu já vi este dia.", "a Iara oferece a escolha que grava a marca")
+	check(r.awaiting_choice, "a escolha fica pendente até o jogador responder")
 	r.cancel()
 
 

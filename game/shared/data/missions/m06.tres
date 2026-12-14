@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://server/missions/mission_def.gd" id="1_m06a"]
+
+[resource]
+script = ExtResource("1_m06a")
+id = "M06"
+title = "A luz do farol"
+summary = "Acender a lente do farol e falar com Anil."
+prerequisites = Array[String](["M05"])
+repeatable = false
+steps = Array[String](["acender_farol", "falar_anil"])
+bindings = Array[Dictionary]([{
+"event": "light_lit",
+"scope": "actor",
+"step": "acender_farol"
+}, {
+"event": "talk_npc",
+"require": {
+"npc": ["anil"]
+},
+"scope": "actor",
+"step": "falar_anil"
+}])
+on_complete = {
+"unlocks": ["bancada_aberta", "diario_aberto", "viagem_aberta"]
+}

@@ -14,7 +14,17 @@ var camera: Camera3D                  # câmera ativa (fallback quando não há 
 var camera_rig: CameraRig             # câmera definitiva (client/camera); tem prioridade
 var demo_walk := false                # --demo-walk: anda sozinho para gravações
 var demo: RefCounted                # roteiro de demonstração (DemoEchoScript ou DemoTrainingScript): só entradas
-var frozen := false                   # conversa em andamento: sem andar (intenções continuam)
+var frozen := false:
+	set(value):
+		if value and not frozen:
+			_intents.clear()
+			_dodge_buffer = 0
+			_guard_toggle = false
+		frozen = value
+var _guard_toggle := false
+var _external: Array[String] = []
+const BUFFER_TICKS := 4
+var _dodge_buffer := 0
 var _demo_ticks := 0
 var prediction := PlayerPrediction.new()
 var _net: NetClient
@@ -39,12 +49,20 @@ func setup(net: NetClient, world_parent: Node3D, active_camera: Camera3D) -> voi
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.is_pressed() and not event.is_echo():
+	if frozen or event.is_echo():
+		return
+	if event.is_action_pressed("guard") and Settings.get_value("hold_to_toggle"):
+		_guard_toggle = not _guard_toggle
+		return
+	if event.is_pressed():
 		for action in INTENT_ACTIONS:
 			if event.is_action_pressed(action):
-				_intents.append(action)
+				if action == "dodge":
+					_dodge_buffer = BUFFER_TICKS
+				elif _intents.size() < 3 and not _intents.has(action):
+					_intents.append(action)
 				return
-	if event.is_action_pressed("attack"):
+	if event.is_action_pressed("attack") and _intents.size() < 3 and not _intents.has("attack"):
 		_intents.append("attack")
 
 
@@ -108,7 +126,24 @@ func read_aim() -> Vector3:
 
 
 func _next_intent() -> String:
-	if Input.is_action_pressed("guard"):
+	if not _external.is_empty():
+		return _external.pop_front()
+	if frozen:
+		_dodge_buffer = 0
+		return ""
+	if _dodge_buffer > 0:
+		_dodge_buffer -= 1
+		if prediction.sim.dodge_time_left <= 0.0:
+			_dodge_buffer = 0
+			return "dodge"
+	var toggle := bool(Settings.get_value("hold_to_toggle"))
+	if not toggle:
+		_guard_toggle = false
+	if _guard_toggle or (not toggle and Input.is_action_pressed("guard")):
+		if _intents.has("interact"):
+			_intents.clear()
+			return "interact"
+		_intents.clear()
 		return "guard"
 	if _intents.is_empty():
 		return ""
@@ -173,13 +208,18 @@ func _emit_target(ack: Dictionary) -> void:
 
 ## Intenção que não vem da tecla (fim de conversa, pedido de interação): entra na fila de comandos.
 func queue_external_intent(intent: String) -> void:
-	_intents.append(intent)
+	_external.append(intent)
 
 
 ## Troca de sala: a previsão precisa dos mesmos limites do servidor, senão o personagem fica
 ## preso na parede da sala anterior depois que o servidor já o levou para a nova.
 func _on_room_changed(room_id: String) -> void:
+	_intents.clear()
+	_guard_toggle = false
+	_dodge_buffer = 0
 	prediction.sim.bounds = room_bounds(room_id)
+	if camera_rig != null and view != null:
+		camera_rig.set_target(view)
 
 
 ## Limites (xz) de cada sala, como o servidor define em session.gd, training_system.gd, temple_system.gd e cervo_system.gd.

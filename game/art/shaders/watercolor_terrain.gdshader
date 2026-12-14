@@ -19,7 +19,13 @@ uniform float saturation : hint_range(0.0, 1.5) = 0.85;
 uniform float blotch_amount : hint_range(0.0, 0.5) = 0.10; // variação larga de tom, como aguada
 uniform float contrast_flatten : hint_range(0.0, 1.0) = 0.25; // reduz contraste no piso jogável
 
+uniform bool cais = false;
 varying vec2 world_xz;
+
+float traco(float d, float largura) {
+	float aa = max(fwidth(d),0.003);
+	return 1.0 - smoothstep(largura-aa, largura+aa,abs(d));
+}
 
 void vertex() {
 	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
@@ -37,6 +43,21 @@ void fragment() {
 	col = mix(col, vec3(0.5) * wc_srgb(vec3(0.957, 0.925, 0.863)) * 2.0, contrast_flatten * 0.15);
 	float blotch = wc_fbm(world_xz * 0.35 + vec2(41.0, 7.0));
 	col *= 1.0 + (blotch - 0.47) * blotch_amount * 2.0;
+	if (cais) {
+		vec2 p = world_xz;
+		float r = length(p);
+		float margem = min(12.0-abs(p.x),8.0-abs(p.y));
+		float aro = max(traco(r-2.38,0.18),traco(margem-0.52,0.22));
+		float fio = max(traco(r-2.38,0.023),traco(margem-0.52,0.028));
+		float raio = atan(p.y,p.x+0.0001);
+		float rosa = traco(sin(raio*4.0)*r,0.027)*(1.0-smoothstep(1.65,2.15,r));
+		float banda = 1.0-smoothstep(0.18,0.23,abs(r-2.38));
+		float dentes = banda*traco(sin(raio*24.0),0.12);
+		col = mix(col,vec3(0.33,0.31,0.27),0.22);
+		col *= mix(0.67,1.0,smoothstep(0.0,1.8,margem));
+		col = mix(col,col*vec3(0.26,0.47,0.58),aro*0.94);
+		col = mix(col,vec3(0.79,0.51,0.19),max(max(fio,dentes),rosa*0.58)*0.78);
+	}
 	ALBEDO = col;
 	ROUGHNESS = mix(nr.a, roughness_target, 0.75);
 	NORMAL_MAP = nr.rgb;

@@ -165,3 +165,18 @@ const CERVO_PLATE_POS := Vector3(-5.0, 0.0, 24.0)            # placa lateral da 
 const CERVO_POSITION_SNAP := 0.1                             # s entre envios da posição do Cervo
 const BELL_LATE_TEXT := "O tempo acabou antes do toque. O sino fica mudo."
 const BELL_NOT_STARTED_TEXT := "O sino só responde depois de iniciar a expedição."
+
+# --- Missões e NPCs (Ato I da campanha, 14-Roteiro) ---
+const CAMPAIGN_CLOCK_SECONDS := 10.0 * 60.0     # relógio do eclipse: começa ao sair do templo
+const SETTING_CALM_CLOCK := "relogio_calmo"     # chave de Acessibilidade: true = sem relógio e sem fim
+const CALM_CLOCK_DEFAULT := false
+
+# --- Ilhas (blocagem e portões) ---
+const ISLAND_PORTO := "porto"            # cais: M02 · Treino do cais (ato I, capítulo 1)
+const ISLAND_TEMPLO := "templo"          # M03 · Templo das Marés (capítulo 2)
+const ISLAND_ARENA := "arena"            # M04 · A ponte e o Cervo (capítulo 3)
+const ISLAND_SINO := "sino"              # M05 · O primeiro sino (capítulo 4)
+const ISLAND_FAROL := "farol"            # M06 · A luz do farol (capítulo 5)
+const ISLAND_IDS: Array = [ISLAND_PORTO, ISLAND_TEMPLO, ISLAND_ARENA, ISLAND_SINO, ISLAND_FAROL]
+# --- Integração do Ato I: missão que conclui cada ilha (servidor abre a barreira; cliente emite island_completed) ---
+const ISLAND_BY_MISSION := {"M02": ISLAND_PORTO, "M03": ISLAND_TEMPLO, "M04": ISLAND_ARENA, "M05": ISLAND_SINO, "M06": ISLAND_FAROL}

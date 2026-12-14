@@ -19,12 +19,44 @@
       "priority": 30,
       "conditions": [{"mission": "M01", "is": "available"}],
       "lines": [
-        {"speaker": "Iara", "text": "Desenhei essa ponte ontem. Hoje o rio passa onde ficava a minha casa."},
-        {"speaker": "Iara", "text": "Você é um Retornante, não é? Ouviu as duas versões do toque. Então leve isto."},
-        {"speaker": "Iara", "gesture": "Iara estende uma bússola de bronze com a agulha em espiral.", "text": "A bússola não aponta o norte. Aponta o que ainda vale a pena lembrar."},
-        {"speaker": "Iara", "gesture": "Ela aponta a grade de treino no fim do cais.", "text": "Treine ali: desvie, acerte o alvo e grave a placa. Depois falamos do templo."}
+        {"speaker": "Iara", "gesture": "Iara, sentada no mapa azul, apaga uma ponte com o polegar e a redesenha um palmo para a esquerda.", "text": "Desenhei essa ponte ontem. Hoje o rio passa onde ficava a minha casa.", "choices": [
+          {"text": "Eu já vi este dia.", "next": "recepcao_ja_vi", "flag": "contou_iara"},
+          {"text": "Que casa?", "next": "recepcao_que_casa"},
+          {"text": "Você está bem?", "next": "recepcao_esta_bem"}
+        ]}
       ],
       "intents": [{"type": "talk_npc", "npc": "iara"}]
+    },
+    {
+      "id": "recepcao_ja_vi",
+      "manual": true,
+      "lines": [
+        {"speaker": "Iara", "gesture": "Ela para o lápis no ar.", "text": "Então me conta como termina."},
+        {"speaker": "Iara", "gesture": "Ela balança a cabeça antes da resposta.", "text": "Não. Melhor não."},
+        {"speaker": "Iara", "gesture": "Iara estende uma bússola de bronze com a agulha em espiral.", "text": "Você ouviu as duas versões do toque, não ouviu? Então leve isto. Era do meu pai."},
+        {"speaker": "Iara", "text": "A bússola não aponta o norte. Aponta o que ainda vale a pena lembrar."},
+        {"speaker": "Iara", "gesture": "Ela aponta a grade de treino no fim do cais.", "text": "Treine ali: desvie, acerte o alvo e grave a placa. Depois falamos do templo."}
+      ]
+    },
+    {
+      "id": "recepcao_que_casa",
+      "manual": true,
+      "lines": [
+        {"speaker": "Iara", "text": "A minha e do meu pai. Ele sumiu na mesma noite.", "gesture": "Ela volta a desenhar, rápido demais."},
+        {"speaker": "Iara", "gesture": "Iara estende uma bússola de bronze com a agulha em espiral.", "text": "Você ouviu as duas versões do toque, não ouviu? Então leve isto. Era do meu pai."},
+        {"speaker": "Iara", "text": "A bússola não aponta o norte. Aponta o que ainda vale a pena lembrar."},
+        {"speaker": "Iara", "gesture": "Ela aponta a grade de treino no fim do cais.", "text": "Treine ali: desvie, acerte o alvo e grave a placa. Depois falamos do templo."}
+      ]
+    },
+    {
+      "id": "recepcao_esta_bem",
+      "manual": true,
+      "lines": [
+        {"speaker": "Iara", "gesture": "Sorri torto.", "text": "Estou a dois passos de estar."},
+        {"speaker": "Iara", "gesture": "Iara estende uma bússola de bronze com a agulha em espiral.", "text": "Você ouviu as duas versões do toque, não ouviu? Então leve isto. Era do meu pai."},
+        {"speaker": "Iara", "text": "A bússola não aponta o norte. Aponta o que ainda vale a pena lembrar."},
+        {"speaker": "Iara", "gesture": "Ela aponta a grade de treino no fim do cais.", "text": "Treine ali: desvie, acerte o alvo e grave a placa. Depois falamos do templo."}
+      ]
     },
     {
       "id": "aponta_treino",

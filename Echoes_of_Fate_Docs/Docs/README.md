@@ -4,7 +4,7 @@
 
 Versão 0.3 · 14/12/2026 · Proposta de pré-produção
 
-**Formato** — jogo de história solo, com começo, meio e fim, de 3 a 4 horas. O multiplayer é a DLC Ecos Compartilhados, vendida à parte. Para a história, leia os capítulos 13, 14 e 15.
+**Formato** — jogo de história solo, com começo, meio e fim, de 2 a 3 horas. O multiplayer é a DLC Ecos Compartilhados, vendida à parte. Para a história, leia os capítulos 13, 14 e 15.
 
 Comece pelo GDD. Para desenvolver a primeira cena, leia Combate, Arquitetura e Plano de produção. Para criar os primeiros modelos, use Personagens e Direção de arte. As imagens de referência ficam na raiz do projeto e estão vinculadas no capítulo 07.
 
@@ -31,10 +31,16 @@ Comece pelo GDD. Para desenvolver a primeira cena, leia Combate, Arquitetura e P
 - [13 · História • Três Toques ao Amanhecer](13-Historia.md)
 - [14 · Roteiro da campanha • capítulo a capítulo](14-Roteiro.md)
 - [15 · Diálogos e narração](15-Dialogos-Narracao.md)
+- [16 · Ilhas, puzzles e encontros](16-Ilhas-Puzzles-Encontros.md)
+- [17 · Chefes e arenas • blocagem da luta](17-Chefes-e-Arenas.md)
+
+## Adições desta frente (14/12/2026)
+
+Capítulo 16, novo: puzzles, minijogos e encontros de inimigos das ilhas do Ato I e do Ato II, com os itens de "ilha completa" e os sinais que a frente das ilhas dispara. As adições do capítulo 14 seguem valendo.
 
 ## O que mudou na versão 0.3
 
-O jogo passou a ser uma campanha de história solo de 3 a 4 horas, e o multiplayer virou DLC. O registro da mudança está no fim do capítulo 12. As mudanças que a história pede do código estão no fim do capítulo 14.
+O jogo passou a ser uma campanha de história solo de 2 a 3 horas, e o multiplayer virou DLC. O registro da mudança está no fim do capítulo 12. As mudanças que a história pede do código estão no fim do capítulo 14.
 
 | Capítulo | Mudança |
 |---|---|

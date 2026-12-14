@@ -5,21 +5,41 @@ extends RefCounted
 ##     ObjectiveState, que só aceita altares depois de "Iniciar expedição";
 ##   - cada altar aceito vai ao MissionSystem como altar_lit(altar_id): M03 conta os distintos;
 ##   - o sino fica trancado até M04 (bell_unlocked). Tocar trancado só avisa; liberado, pede M05.
-## O cliente só apresenta: altar_state_changed e bell_state_changed saem do servidor.
+##   - relógio do eclipse (campanha): começa ao sair do templo, dez minutos. Zerado, o Retornante
+##     volta ao começo da ponte com o que já fez e o relógio recomeça. Relógio calmo (static
+##     calm_clock, chave Acessibilidade) não começa e não acaba.
+## O cliente só apresenta: altar_state_changed, bell_state_changed e os eventos de tempo saem do servidor.
+
+## Duração do relógio da campanha, só antes de ele começar (cenário de teste e relatórios).
+func set_campaign_clock(seconds: float) -> void:
+	if _clock_started:
+		return
+	_objectives.clock.duration = seconds
+
+
+## Relógio calmo: Acessibilidade (chave GameConst.SETTING_CALM_CLOCK) define antes de abrir a partida.
+static var calm_clock: bool = GameConst.CALM_CLOCK_DEFAULT
+
+## Céu e diálogo da história (pedidos ao cliente; cada um sai uma vez por partida).
+const SKY_ECLIPSE_START := 1          # ao sair do templo: o eclipse começa
+const SKY_FIRST_TOLL := 2             # o primeiro toque do sino: o céu clareia um terço
+const SKY_SECONDS_FAST := 3.0
 
 var _session: NetSession
+var _sky_sent: Dictionary = {}            # estado do céu -> true (já pedido nesta partida)
 var _missions: MissionSystem
 var _objectives: ObjectiveState
 var _pending_altars: Array[Dictionary] = []
 var _bell_sent: Array = [false, false]     # [enabled (Cervo libertado), rung]
 var _bell_warned: Dictionary = {}          # player_id -> true (aviso de sino trancado já dado nesta batida)
+var _clock_started := false                # o relógio já começou (ao sair do templo)
 
 
 func _init(session: NetSession, missions: MissionSystem) -> void:
 	_session = session
 	_missions = missions
 	_objectives = ObjectiveState.new({"altar_ids": GameConst.TEMPLE_ALTAR_IDS, "channel_ids": [],
-		"bell_id": GameConst.TEMPLE_BELL_ID})
+		"bell_id": GameConst.TEMPLE_BELL_ID, "expedition_time": GameConst.CAMPAIGN_CLOCK_SECONDS})
 	var no_obstacles: Array[Rect2] = []
 	session.define_room(GameConst.TEMPLE_ROOM_ID, GameConst.TEMPLE_BOUNDS, no_obstacles)
 	_register_doors()
@@ -50,6 +70,11 @@ func altar_lit(altar_id: String) -> bool:
 
 func bell_enabled() -> bool:
 	return _missions.run_flag("bell_unlocked")
+
+
+## Relógio do eclipse correndo (começou ao sair do templo e ainda não zerou).
+func clock_running() -> bool:
+	return _objectives.clock.running
 
 
 func on_player_joined(player_id: String) -> void:
@@ -84,10 +109,23 @@ func _enter_temple(player_id: String, _target_id: String) -> void:
 
 func _leave_temple(player_id: String, _target_id: String) -> void:
 	_session.move_player_to_room(player_id, GameConst.PROOF_ROOM_ID, GameConst.TEMPLE_PROOF_RETURN)
+	_send_sky(SKY_ECLIPSE_START, SKY_SECONDS_FAST)
+	_start_clock()
 
 
+## A expedição começa ao "Iniciar"; o relógio só começa ao sair do templo. Por isso o relógio
+## é parado logo depois de a expedição abrir (zero segundos gastos).
 func _on_expedition_started() -> void:
 	_objectives.start_expedition()
+	_objectives.clock.stop()
+
+
+## Primeira saída do templo: o eclipse começa a contar. Calmo nunca começa.
+func _start_clock() -> void:
+	if calm_clock or _clock_started or _objectives.phase != ObjectiveState.Phase.RUNNING:
+		return
+	_clock_started = true
+	_dispatch(_objectives.clock.start())
 
 
 func _on_altar_pressed(player_id: String, target_id: String) -> void:
@@ -112,6 +150,7 @@ func _on_bell_held(player_id: String, _target_id: String) -> void:
 	_objectives.phase = ObjectiveState.Phase.COMPLETED
 	_objectives.clock.stop()
 	_missions.push_event({"type": MissionIds.EV_BELL_RUNG, "actor": player_id})
+	_send_sky(SKY_FIRST_TOLL, SKY_SECONDS_FAST)
 
 
 ## Quem segura E no sino antes de ele ser liberado recebe o aviso logo no início, não só ao fim de 2 s.
@@ -142,9 +181,30 @@ func _dispatch(events: Array[Dictionary]) -> void:
 				_session.broadcast_event("altar_state_changed", {"altar_id": altar_id, "lit": bool(e["lit"])})
 				_missions.push_event({"type": MissionIds.EV_ALTAR_LIT, "altar_id": altar_id,
 					"person_id": str(e.get("person_id", ""))})
+			"expedition_timer_changed":
+				if _clock_started:
+					_session.broadcast_event("expedition_timer_changed", {"seconds_left": float(e["seconds_left"])})
+			"expedition_timer_warning":
+				_session.broadcast_event("expedition_timer_warning", {"seconds_left": float(e["seconds_left"])})
 			"expedition_expired":
-				_missions.push_event({"type": MissionIds.EV_TIME_EXPIRED})
-				_session.broadcast_event("expedition_expired", {})
+				_on_clock_expired()
+
+
+## Zerou o relógio: o Retornante volta ao começo da ponte (CervoSystem reage ao run_expired) e o
+## eclipse recomeça com dez minutos. Nada se apaga: altares, sino e marcas ficam.
+func _on_clock_expired() -> void:
+	_missions.push_event({"type": MissionIds.EV_TIME_EXPIRED})
+	_session.broadcast_event("expedition_expired", {})
+	_rearm_clock()
+
+
+func _rearm_clock() -> void:
+	var sino_liberado := _objectives.bell.enabled
+	_objectives.bell.from_dict({"enabled": sino_liberado, "rung": false, "lost": false})
+	_objectives.clock.from_dict({"duration": GameConst.CAMPAIGN_CLOCK_SECONDS, "elapsed": 0.0,
+		"running": false, "expired": false, "warnings_sent": []})
+	_objectives.phase = ObjectiveState.Phase.RUNNING
+	_dispatch(_objectives.clock.start())
 
 
 func _sync_bell() -> void:
@@ -160,11 +220,21 @@ func _send_state(player_id: String) -> void:
 		_session.send_event(player_id, "altar_state_changed",
 			{"altar_id": str(altar_id), "lit": altar_lit(str(altar_id))})
 	_session.send_event(player_id, "bell_state_changed", _bell_data())
+	if _clock_started:
+		_session.send_event(player_id, "expedition_timer_changed", {"seconds_left": _objectives.clock.time_left()})
 
 
 func _bell_data() -> Dictionary:
 	return {"bell_id": GameConst.TEMPLE_BELL_ID, "enabled": bell_enabled(),
 		"rung": _missions.run_flag("bell_rung")}
+
+
+## Pede ao cliente a troca de céu, uma vez por estado e por partida.
+func _send_sky(state: int, seconds: float) -> void:
+	if _sky_sent.has(state):
+		return
+	_sky_sent[state] = true
+	_session.broadcast_event("sky_state_requested", {"state": state, "seconds": seconds})
 
 
 func _notice(player_id: String, text: String) -> void:

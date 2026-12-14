@@ -1,6 +1,6 @@
 # Comercialização • jogo base e DLC
 
-Versão 0.2 · 14/12/2026. O jogo base é uma campanha solo de 3 a 4 horas. O multiplayer é a DLC **Ecos Compartilhados** (capítulo 09), vendida à parte. Este capítulo trocou o modelo "jogo gratuito" pelo modelo abaixo. O catálogo de cosméticos e o passe foram mantidos, agora dentro da DLC.
+Versão 0.2 · 14/12/2026. O jogo base é uma campanha solo de 2 a 3 horas. O multiplayer é a DLC **Ecos Compartilhados** (capítulo 09), vendida à parte. Este capítulo trocou o modelo "jogo gratuito" pelo modelo abaixo. O catálogo de cosméticos e o passe foram mantidos, agora dentro da DLC.
 
 ## Modelo de venda
 
@@ -12,7 +12,7 @@ Versão 0.2 · 14/12/2026. O jogo base é uma campanha solo de 3 a 4 horas. O mu
 
 PC como primeira plataforma proposta. A página pública mostra o prólogo, o eco atravessando a ponte, o Cervo e o primeiro toque, com Sálvia calando o segundo. A demonstração termina nesse corte. A página da DLC mostra uma dupla resolvendo a ponte. Validar nome comercial, direitos dos assets, pagamento e regras da plataforma antes de vender.
 
-**Decisão para o criador:** jogo base pago, com demonstração gratuita do Ato I, e DLC paga.
+**Decisão aprovada pelo criador (14/12/2026):** jogo base pago, com demonstração gratuita do Ato I, e DLC paga.
 - Alternativa: jogo base gratuito só com o Ato I e a campanha inteira como compra única.
 - Alternativa: jogo base pago já com a DLC incluída numa edição completa, além da venda separada.
 
@@ -25,7 +25,7 @@ Regra para qualquer produto pago, no jogo base ou na DLC:
 - Cosmético aparece no avatar nas cenas, mas as cenas não mudam por causa dele. Nenhum cosmético usa o rosto, o traje ou o nome de Iara, Nilo, Tain, Sálvia, Alba ou Anil.
 - Nada é vendido dentro da campanha. A loja só abre no porto público da DLC.
 
-**Decisão para o criador:** loja de cosméticos só dentro da DLC.
+**Decisão aprovada pelo criador (14/12/2026):** loja de cosméticos só dentro da DLC.
 - Alternativa: sem loja nenhuma, com os cosméticos ganhos só jogando.
 - Alternativa: loja também no jogo base, acessível só pelo menu principal depois dos créditos.
 

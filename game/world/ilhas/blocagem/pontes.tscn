@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[node name="Pontes" type="Node3D"]
+
+[node name="Pontos" type="Node3D" parent="."]
+
+[node name="placa_ponte_2" type="Marker3D" parent="Pontos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.5, 1.9, 0)
+
+[node name="encontro_ponte_2_gaivota" type="Marker3D" parent="Pontos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100.5, 1.9, 0)
+
+[node name="encontro_ponte_2_enguia_1" type="Marker3D" parent="Pontos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 1.9, -1.2)
+
+[node name="encontro_ponte_2_enguia_2" type="Marker3D" parent="Pontos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 1.9, 1.2)

@@ -1,0 +1,14 @@
+{
+  "ilha": "ponte",
+  "encontros": [
+    {"id": "enguias_dos_vaos", "gatilho": "inicio", "semente": 2026,
+     "inimigos": [
+       {"ficha": "enguia", "pos": [-3, 0, 2]},
+       {"ficha": "enguia", "pos": [3, 0, 2]}
+     ]},
+    {"id": "gaivota_da_placa", "gatilho": "inicio", "semente": 2027,
+     "inimigos": [
+       {"ficha": "gaivota_de_vidro", "pos": [0, 0, 6]}
+     ]}
+  ]
+}

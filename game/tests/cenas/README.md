@@ -6,7 +6,7 @@ Cena padrão para mostrar, testar e gravar mecânicas. Não é a cena de produç
 
     godot --path game res://tests/cenas/cena_teste.tscn -- --cenario=<nome> [--personagem=aria|bram|iris]
 
-Cenários: `treino`, `templo`, `dialogo`, `ponte`, `sino`. Sem `--cenario`, roda `treino`.
+Cenários: `treino`, `templo`, `dialogo`, `ponte`, `sino`, `narrador`, `chefe_cervo`, `chefe_garca`, `chefe_guardiao`. Sem `--cenario`, roda `treino`.
 
 Gravar (só a cena de teste, pela ferramenta da casa):
 
@@ -17,6 +17,8 @@ Gravar (só a cena de teste, pela ferramenta da casa):
 - Servidor solo e cliente do jogo (herda `main.gd`): mesmo HUD, diálogo, efeitos e missões.
 - Chão neutro com grade leve no lugar do piso de produção. A sala de prova fica (a placa e o portão vêm dela).
 - `--personagem` escolhe a afinidade do solo (Aria = Vendaval, Bram = Maré, Íris = Brasa).
+- O Cervo da Maré aparece com o modelo animado `art/models/cervo/MOB_CervoMare.glb` (só aqui; a produção ainda usa o corpo provisório). O `CervoModelView` escolhe o clipe pelos eventos do servidor: aviso de investida, chifrada e anel, corrida, tranco, atordoado e libertação.
+- No cenário `bestiario`, Água-viva, Vigia Oco, Musgo Vivo e Siri de Sal (este no fim da fila) aparecem com os modelos animados de `art/models/` (só aqui). O `MobModelView` toca parado/andar e, pelos eventos da IA, ataque (esticado até o fim do aviso), cura (Musgo), dano e morte. Os outros adversários seguem em cápsula.
 - A cada segundo, o servidor imprime uma linha `[estado]` (ponte atravessada, arena, M04, M05), e o roteiro imprime `[roteiro] t=... pos=...`. Os dois servem para a verificação headless.
 
 ## Como acrescentar um cenário
@@ -48,3 +50,33 @@ O roteiro só produz entradas. Quem decide é o servidor.
 - `dialogo`: chega perto da Iara e conversa.
 - `ponte`: M01 a M03 feitos pelo servidor. Entra na ponte, vai além de z 16, volta à porta de saída, aperta V na sala de prova; o eco cruza a ponte. Depois entra na arena e troca golpes com o Cervo.
 - `sino`: M01 a M04 feitos, expedição começada, solo no templo. Segura E no sino por 2 s: M05 completa.
+- `chefe_cervo`: arena do Cervo da Maré (`world/arenas/cervo_da_mare.tscn`) no lugar da apresentação provisória. Roteiro da ponte e luta com o Cervo no servidor do capítulo 3.
+- `chefe_garca`: arena da Garça de Cinza (`world/arenas/garca_de_cinza.tscn`). Demonstração: válvulas, fumaça que bloqueia o dano, leque e pouso. Dano de demonstração, sem golpe no jogador.
+- `chefe_guardiao`: arena do Guardião do Eclipse (`world/arenas/guardiao_eclipse.tscn`). Demonstração: espelho depois de um avanço, anel com duas placas, sineiros na fase 3. Dano de demonstração.
+- `narrador`: prólogo (tela preta, som de mar, narração de Anil com E, aguada das bordas até o papel, cartão do Capítulo 1), depois a abertura do capítulo 1 e o cartão do capítulo 2. Dispara tudo pelo EventBus (`prologue_requested`, `narration_requested`, `chapter_card_requested`). O driver aperta E sozinho quando a legenda termina de escrever.
+
+## Elenco
+
+Use `--cenario=elenco` para revisar Iara, Nilo, Tain e Sálvia em repouso. O cenário verifica escala, esqueleto e movimento da cabeça. O rig provisório de Nilo exige revisão antes de receber novas animações.
+
+## Quebra-cabeças e encontros (frente Puzzles)
+
+Cada cenário abaixo demonstra um componente de `server/integration/` (puzzle_*, encounter_*) com a apresentação de `world/components/` (puzzle_view, encounter_view). Os eventos do servidor passam pela apresentação; a regra fica no componente.
+
+| Cenário | Ilha · puzzle ou encontro |
+|---|---|
+| `puzzle_grade_dupla` | Cais · C2 (placa dupla, eco na A) |
+| `puzzle_corda_sino` | Sino · S1 (placa dupla, corda e sino) |
+| `puzzle_tabuas_ponte` | Ponte · B1 (plataforma de eco, regra any) |
+| `puzzle_concha_que_fala` | Costa · K1 (três conchas do sino e uma opcional) |
+| `puzzle_sequencia_faces` | Templo · T2 (ordem de pedras, erro reinicia) |
+| `puzzle_portoes_falesias` | Falésias · L1 (três placas duplas) |
+| `puzzle_vento_arco` | Falésias · L2 (corrente de vento, corpo de teste) |
+| `puzzle_viga_forja` | Forja · G2 (plataforma de eco, regra echo) |
+| `encontro_cais`, `encontro_templo`, `encontro_ponte`, `encontro_costa`, `encontro_falesias`, `encontro_forja` | Encontros da ilha, montados de `shared/data/encounters/<ilha>.json` |
+
+Bases: `puzzle_cenario.gd` (PuzzleCenario) e `encontro_cenario.gd` (EncontroCenario). Os cenários de encontro têm uma `timeline()` com `evento:<nome>` (dispara o gatilho) e `acalmar:<encontro>` (leva o encontro a zero PV, o papel do Combate na demonstração).
+
+Passo novo no roteiro: `{"do": Callable}` chama uma ação no meio da caminhada (por exemplo, apertar E numa concha) e segue sem gastar tempo.
+
+Na cena de teste, a grade e a placa reais da sala de prova ficam em x = +6 e x = -6: os layouts dos cenários ficam em |x| ≤ 4 para não serem bloqueados.

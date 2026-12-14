@@ -42,7 +42,17 @@ func _build_world() -> void:
 	super._build_world()
 	_hide_room_art(_presenter.get_parent())
 	add_child(_neutral_floor())
+	_use_cervo_model()
 	scenario.build(self)
+
+
+## Só na cena de teste: o Cervo provisório vira o modelo animado (MOB_CervoMare.glb).
+func _use_cervo_model() -> void:
+	for child in get_children():
+		if child is CervoPresenter:
+			(child as CervoPresenter).use_model(load(CervoModelView.MODEL_PATH) as PackedScene)
+			return
+	push_error("cena de teste: CervoPresenter não encontrado")
 
 
 ## Esconde a malha da sala (piso, paredes, enfeites). Não mexe em filhos do presenter: são o que o jogo usa.
@@ -127,4 +137,10 @@ func _print_state() -> void:
 	if not pids.is_empty():
 		m04 = str(missions.state_of(str(pids[0]), MissionIds.M04))
 		m05 = str(missions.state_of(str(pids[0]), MissionIds.M05))
-	print("[estado] ponte_atravessada=%s arena=%s M04=%s M05=%s" % [cervo.crossed(), cervo.engaged(), m04, m05])
+	var boss := cervo.boss()
+	var boss_txt := "-" if boss == null else "%d/%d fase=%d" % [boss.hp, boss.hp_max, boss.phase]
+	if not pids.is_empty() and boss != null:
+		var pc = cervo.world.get_combatant(str(pids[0]))
+		if pc != null:
+			boss_txt += " boss=%s jog=%s face=%s" % [str(boss.position), str(pc.position), str(pc.facing)]
+	print("[estado] ponte_atravessada=%s arena=%s M04=%s M05=%s chefe=%s" % [cervo.crossed(), cervo.engaged(), m04, m05, boss_txt])

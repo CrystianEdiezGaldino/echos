@@ -1,0 +1,367 @@
+[
+  {
+    "tempo": "00:13:20",
+    "area": "Ponte de pedra logo após o combate de ensino",
+    "problema": "Um objeto pesado bloqueia a passagem. A personagem sozinha não consegue movê-lo.",
+    "solucao": "Mandar o companheiro pegar o objeto (aperta o botão de interação), mirar com o analógico para o ponto de destino e apertar de novo para soltar.",
+    "pista_visual": "O objeto fica no meio do caminho, em luz e sombra. O ponto de soltura é uma área plana com contraste de chão. Um painel curto com ícones aparece ao lado do objeto e mostra os dois comandos.",
+    "mecanicas": [
+      "companheiro pega objeto",
+      "mirar a direção",
+      "soltar no ponto"
+    ],
+    "duracao_seg": 140,
+    "dificuldade": "1",
+    "prints": [
+      "prints/00-14-02_painel-objeto-companheiro.jpg"
+    ],
+    "analogo_echoes": "Na ponte do farol, o eco pega uma placa de pedra e a leva até o ponto que o jogador mirar. O jogador só precisa aprender o gesto de mirar e soltar, ensinado num painel ao lado da placa.",
+    "parte": "puzzles-parte-1"
+  },
+  {
+    "tempo": "00:42:00",
+    "area": "Caminho entre rochas com massa vermelha de espinhos",
+    "problema": "Uma massa vermelha de espinhos bloqueia a passagem e a personagem não consegue atravessá-la nem destruí-la com ataques comuns.",
+    "solucao": "Usar a nuvem de lágrimas do companheiro: ela é lançada sobre a massa e a dissolve, abrindo a passagem.",
+    "pista_visual": "A massa vermelha tem contraste forte com o verde e fica em posição de bloqueio. A fonte de pedra com brilho ao fundo mostra para onde seguir depois.",
+    "mecanicas": [
+      "nuvem de lágrimas",
+      "limpar barreira de corrupção"
+    ],
+    "duracao_seg": 60,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Uma barreira de corrupção na ponte do farol só cai quando o jogador leva a onda de maré até ela, com a mesma pista de cor contrastante, ensinada antes num gramado vazio.",
+    "parte": "puzzles-parte-1"
+  },
+  {
+    "tempo": "00:43:00",
+    "area": "Clareira em anel de pedra",
+    "problema": "Um objeto no centro de um anel de pedras precisa chegar à borda para liberar a passagem.",
+    "solucao": "Mandar o companheiro pegar o objeto e levá-lo até a borda do anel, depois soltar no ponto certo.",
+    "pista_visual": "O anel de pedras é um alvo visual claro. Flores roxas nas bordas marcam a área de ação.",
+    "mecanicas": [
+      "companheiro pega objeto",
+      "soltar no anel"
+    ],
+    "duracao_seg": 60,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Um eco que leva uma placa até um anel de maré, sem painel na segunda vez, mostra que o jogador já aprendeu o comando de soltar.",
+    "parte": "puzzles-parte-1"
+  },
+  {
+    "tempo": "01:05:40",
+    "area": "Ponte quebrada sobre cascata",
+    "problema": "A ponte de troncos quebrou e deixou uma falha intransponível para a personagem.",
+    "solucao": "Mandar o companheiro levar um tronco até a falha, usando o mesmo comando de pegar e soltar já ensinado.",
+    "pista_visual": "Tronco solto perto da borda e a cascata ao fundo mostram o problema. A legenda sugere que o companheiro pode ajudar.",
+    "mecanicas": [
+      "companheiro pega objeto",
+      "reparar travessia"
+    ],
+    "duracao_seg": 40,
+    "dificuldade": "2",
+    "prints": [
+      "prints/01-05-45_ponte-quebrada-legenda.jpg"
+    ],
+    "analogo_echoes": "Uma ponte de maré quebrada, em que o eco leva um tronco até a falha, usando o gesto de pegar e soltar já conhecido.",
+    "parte": "puzzles-parte-1"
+  },
+  {
+    "tempo": "01:09:00",
+    "area": "Passagem com bloco azul cristalino",
+    "problema": "Um bloco azul cristalino bloqueia a passagem e a personagem não o move sozinha.",
+    "solucao": "Levar o bloco com o companheiro até o ponto de soltura, que fica num caminho de pedra entre os lados.",
+    "pista_visual": "O bloco azul é o único objeto colorido da cena, o que o destaca. O caminho de pedra entre os lados indica o ponto.",
+    "mecanicas": [
+      "companheiro pega objeto",
+      "soltar no ponto"
+    ],
+    "duracao_seg": 40,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Um bloco de maré colorido, único objeto com cor na cena, indica o que o eco deve levar até a placa de pedra.",
+    "parte": "puzzles-parte-1"
+  },
+  {
+    "tempo": "01:19:00",
+    "area": "Estande de tiro sob árvore com lanternas",
+    "problema": "Acertar alvos suspensos em alturas diferentes dentro de um limite de tempo (30 segundos).",
+    "solucao": "Mirar com o arco e acertar o sino pendurado e a torre com alvo dourado antes do cronômetro zerar.",
+    "pista_visual": "Lanternas e bandeiras marcam a área do treino. Os alvos estão em alturas diferentes, o que organiza a rota de tiro. O cronômetro no topo mostra o tempo.",
+    "mecanicas": [
+      "arco",
+      "mirar alvo suspenso",
+      "tempo limitado"
+    ],
+    "duracao_seg": 90,
+    "dificuldade": "2",
+    "prints": [
+      "prints/01-19-20_cronometro-de-30-segundos.jpg"
+    ],
+    "analogo_echoes": "Um estande de mira do eco com alvos suspensos e cronômetro curto, depois que o jogador já aprendeu o gesto de lançar a placa.",
+    "parte": "puzzles-parte-1"
+  },
+  {
+    "tempo": "01:32:00",
+    "area": "Suporte de madeira com dois discos de alvo",
+    "problema": "Acertar os dois discos de um suporte de madeira com o arco.",
+    "solucao": "Puxar a flecha e acertar os dois discos, um de cada vez, na ordem que o suporte permite.",
+    "pista_visual": "Dois discos iguais no mesmo suporte deixam claro que são dois alvos. A forma do alvo lê de longe.",
+    "mecanicas": [
+      "arco",
+      "mirar alvo duplo"
+    ],
+    "duracao_seg": 45,
+    "dificuldade": "1",
+    "prints": [],
+    "analogo_echoes": "Um suporte de alvos pareados do eco, em que o jogador acerta os dois para abrir a passagem, com o alvo claro pela forma.",
+    "parte": "puzzles-parte-1"
+  },
+  {
+    "tempo": "01:49:20",
+    "area": "Praça de pedra com estátua de coruja e placas circulares",
+    "problema": "Objetos de Rot precisam ser levados até placas circulares de pedra para destravar o caminho. A solução exata não aparece por completo em 360p; os quadros mostram os prompts 'Move Object', 'Release Object' e 'Use Rot'.",
+    "solucao": "Carregar o objeto com o comando 'Move Object', levar até a placa com brilho azul e soltar com 'Release Object'. Detalhes de ordem e quantidade de placas não são visíveis no vídeo.",
+    "pista_visual": "Placas circulares de pedra com brilho azul no chão e uma estátua de coruja com chama azul no centro da praça.",
+    "mecanicas": [
+      "mover objeto (Move Object)",
+      "soltar objeto (Release Object)",
+      "Rot como auxílio (Use Rot)"
+    ],
+    "duracao_seg": 100,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Um bloco de pedra que o jogador carrega até uma placa de maré, com o brilho da placa como pista; o eco repete a carga na tentativa seguinte e segura o bloco enquanto o jogador passa.",
+    "parte": "puzzles-parte-2"
+  },
+  {
+    "tempo": "03:02:40",
+    "area": "Jardim de placas de runa com objeto azul",
+    "problema": "Um objeto azul brilhante precisa ser empurrado até uma placa de runa no gramado. O jogador tem de posicionar o objeto antes de seguir adiante.",
+    "solucao": "Usar 'Move Object' para deslocar o objeto azul até a placa de runa e soltá-lo com 'Release Object'. O comando 'Draw Arrow' aparece junto, o que sugere que o arco também serve a outra função no mesmo cenário.",
+    "pista_visual": "A placa de runa clara no gramado e a pedra grande ao lado, que limita o caminho do empurrão.",
+    "mecanicas": [
+      "mover objeto (Move Object)",
+      "soltar objeto (Release Object)",
+      "arco (Draw Arrow)"
+    ],
+    "duracao_seg": 100,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Uma pedra de farol azul que o jogador empurra até uma placa de sino; a gravação da tentativa anterior segura a pedra enquanto o jogador toma o caminho de volta.",
+    "parte": "puzzles-parte-2"
+  },
+  {
+    "tempo": "03:11:20",
+    "area": "Pilha de pedras com totem de anéis de runa",
+    "problema": "Um totem com anéis azuis de runa precisa ser ativado para liberar a passagem. A forma exata de ativação não fica clara em 360p, mas o comando 'Draw Arrow' aparece antes de o totem ser visto por inteiro.",
+    "solucao": "Mirar com o arco nos anéis do totem e disparar. Leitura incerta: pode haver mais de um anel a ativar, o que o vídeo não confirma.",
+    "pista_visual": "Anéis azuis brilhantes no totem, no alto de uma pilha de pedras, em silhueta contra a escuridão.",
+    "mecanicas": [
+      "arco (Draw Arrow)",
+      "ativação por mira",
+      "runas como alvo"
+    ],
+    "duracao_seg": 80,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Um totem de anéis de sino que se ativa com flecha; a flecha que o jogador lançou numa tentativa anterior, gravada pelo eco, acerta o anel na tentativa seguinte.",
+    "parte": "puzzles-parte-2"
+  },
+  {
+    "tempo": "03:23:00",
+    "area": "Canal de pedra com água azul e cristal, no vale de musgo",
+    "problema": "Um canal de pedra leva uma água azul por um caminho com cristal ao lado. Não fica claro em 360p se a água precisa ser desviada ou apenas acompanhada.",
+    "solucao": "Não confirmado. Hipótese: o jogador acompanha o fluxo azul até um ponto onde a água se abre e revela o próximo caminho.",
+    "pista_visual": "A água azul corre na direção do destino e o cristal ao lado marca o ponto de interesse.",
+    "mecanicas": [
+      "seguir fluxo de água (hipótese)",
+      "caminhada"
+    ],
+    "duracao_seg": 60,
+    "dificuldade": "1-2",
+    "prints": [],
+    "analogo_echoes": "No Templo da Maré, a água azul sobe pelo canal até o altar e o jogador só precisa seguir a corrente para abrir o caminho; o sino da Maré marca quando a corrente está pronta.",
+    "parte": "puzzles-parte-3"
+  },
+  {
+    "tempo": "03:26:00",
+    "area": "Círculo de pedra com cúpula de energia e galho com cristal azul",
+    "problema": "Um alvo luminoso fica alto, preso num galho de árvore, e a flecha comum não basta para ele. Em 360p não se vê com clareza o que o alvo libera.",
+    "solucao": "Não confirmado. Hipótese: a flecha especial de Rot acerta o alvo e libera o caminho ou a cúpula.",
+    "pista_visual": "O prompt 'Rot Arrow' aparece quando o jogador mira o alvo, e o cristal azul no galho destaca o ponto de tiro.",
+    "mecanicas": [
+      "flecha especial de Rot",
+      "mira com arco"
+    ],
+    "duracao_seg": 40,
+    "dificuldade": "2",
+    "prints": [
+      "prints/03-26-40_circulo-de-pedra.jpg"
+    ],
+    "analogo_echoes": "Na ilha do sino do Vento, uma flecha de eco acerta um galho de cipó e solta uma corda que serve de ponte, enquanto o eco segura a corda para o jogador atravessar.",
+    "parte": "puzzles-parte-3"
+  },
+  {
+    "tempo": "04:05:00",
+    "area": "Campo de plantações com desafio cronometrado (Cursed Chest)",
+    "problema": "Um baú amaldiçoado exige derrotar dez inimigos antes que o tempo acabe. O contador de tempo e o número de inimigos ficam no topo.",
+    "solucao": "Derrotar todos os inimigos dentro do tempo, usando combate rápido e o escudo de energia.",
+    "pista_visual": "O texto 'Defeat all enemies before time runs out' fica no canto superior, junto do contador de inimigos.",
+    "mecanicas": [
+      "combate",
+      "contador de tempo",
+      "contador de inimigos",
+      "escudo de energia"
+    ],
+    "duracao_seg": 45,
+    "dificuldade": "3",
+    "prints": [
+      "prints/04-05-40_desafio-cronometrado.jpg"
+    ],
+    "analogo_echoes": "No Farol, um baú com o sino do vento pede derrotar as criaturas antes que o sino termine de tocar; o contador de tempo fica ao lado da barra de vida, e o eco repete a tentativa anterior do jogador como aliado.",
+    "parte": "puzzles-parte-3"
+  },
+  {
+    "tempo": "04:13:20",
+    "area": "Caverna avermelhada com pedra flutuante no céu",
+    "problema": "Uma pedra escura flutua no céu com brilho azul. Não fica claro em 360p como ela vira um degrau.",
+    "solucao": "Não confirmado. Hipótese: o jogador usa uma ação para trazer a pedra até a plataforma de pedra logo abaixo.",
+    "pista_visual": "A plataforma de pedra em degraus fica logo abaixo da pedra flutuante, o que sugere a altura do próximo passo.",
+    "mecanicas": [
+      "pedra flutuante (função pouco clara)",
+      "travessia em plataformas de pedra"
+    ],
+    "duracao_seg": 50,
+    "dificuldade": "2-3",
+    "prints": [],
+    "analogo_echoes": "Uma pedra de farol flutua com brilho azul e o sino do vento a puxa até um degrau de pedra; o eco segura a pedra no lugar enquanto o jogador sobe.",
+    "parte": "puzzles-parte-3"
+  },
+  {
+    "tempo": "04:27:40",
+    "area": "Trilha de pedra com muro de musgo e desafio cronometrado (Cursed Chest)",
+    "problema": "Um baú amaldiçoado exige derrotar quinze inimigos antes do tempo acabar. O contador de inimigos desce a cada derrota.",
+    "solucao": "Derrotar todos os inimigos dentro do tempo, com combate contínuo e uso do escudo de energia para segurar o ataque.",
+    "pista_visual": "O contador de tempo (00:48, 00:30, 00:16) e o número de inimigos (1, 9, 12) ficam no topo; o texto 'Defeat 15 enemies' aparece no canto.",
+    "mecanicas": [
+      "combate",
+      "contador de tempo",
+      "contador de inimigos",
+      "escudo de energia"
+    ],
+    "duracao_seg": 60,
+    "dificuldade": "3-4",
+    "prints": [],
+    "analogo_echoes": "Uma arena do Farol com quinze criaturas e um contador de tempo: o sino da Maré soa a cada derrota e o eco mostra a ação que o jogador fez na tentativa anterior.",
+    "parte": "puzzles-parte-3"
+  },
+  {
+    "tempo": "04:31:00",
+    "area": "Caverna de energia com alvo circular na parede",
+    "problema": "Um alvo circular de runa fica na parede da caverna, e a flecha de Rot precisa atingi-lo. Não fica claro em 360p o que muda depois do acerto.",
+    "solucao": "Não confirmado. Hipótese: acertar o alvo abre a passagem para a praça circular ou libera a meditação.",
+    "pista_visual": "O prompt 'Rot Arrow' aparece junto da mira, e o alvo circular brilha em azul quando é mirado.",
+    "mecanicas": [
+      "flecha especial de Rot",
+      "alvo de runa"
+    ],
+    "duracao_seg": 30,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Na caverna do Farol, um alvo de runa na parede abre a passagem para o círculo de meditação quando acertado pela flecha de eco.",
+    "parte": "puzzles-parte-3"
+  },
+  {
+    "tempo": "04:51:00",
+    "area": "Trilha de pedra com blocos de cristal azul",
+    "problema": "Um bloco escuro com brilho azul bloqueia o caminho. Não fica claro em 360p se ele precisa ser empurrado até uma marca no chão ou só afastado.",
+    "solucao": "Não confirmado. Hipótese: empurrar o bloco até a posição marcada para formar um degrau ou ponte.",
+    "pista_visual": "O brilho azul destaca o bloco que pode se mover, e o caminho livre aparece atrás dele.",
+    "mecanicas": [
+      "empurrar bloco",
+      "flecha de Rot em anel de cristal (hipótese)"
+    ],
+    "duracao_seg": 50,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "No Farol, um bloco de pedra com brilho de maré é empurrado até a marca do sino, e o eco segura o bloco no lugar enquanto o jogador passa.",
+    "parte": "puzzles-parte-3"
+  },
+  {
+    "tempo": "05:17:40",
+    "area": "vila dos espíritos com portais de passagem",
+    "problema": "Chegar aos reinos dos espíritos a partir da vila, sem um mapa que mostre o caminho.",
+    "solucao": "Procurar os portais espalhados pela vila e atravessá-los com o impulso (dash). Cada portal leva a uma etapa do caminho.",
+    "pista_visual": "Uma linha curta de texto na parte de baixo diz para procurar e atravessar os portais. As lanternas de pedra acesas em sequência mostram onde estão os portais.",
+    "mecanicas": [
+      "dash",
+      "portal",
+      "leitura de dica curta"
+    ],
+    "duracao_seg": 60,
+    "dificuldade": "1",
+    "prints": [],
+    "analogo_echoes": "Portais de luz do farol que o jogador atravessa com um impulso para ir de ilha em ilha, indicados por uma dica curta e por lanternas acesas no caminho.",
+    "parte": "puzzles-parte-4"
+  },
+  {
+    "tempo": "05:31:20",
+    "area": "floresta escura com focos vermelhos de corrupção",
+    "problema": "Limpar uma sequência de focos vermelhos de corrupção espalhados pela floresta escura.",
+    "solucao": "Ir até cada foco e usar o poder de Rot sobre ele. O comando Usar Rot aparece quando o jogador está perto, e um anel brilhante marca o ponto exato de uso.",
+    "pista_visual": "Focos vermelhos brilhantes no chão e o anel de luz em volta do ponto de uso. Em 360p não dá para ver com certeza o que muda depois do uso.",
+    "mecanicas": [
+      "usar poder em foco de corrupção",
+      "soltar objeto",
+      "caminhada"
+    ],
+    "duracao_seg": 100,
+    "dificuldade": "1",
+    "prints": [
+      "prints/05-31-40_anel-de-uso-rot.jpg"
+    ],
+    "analogo_echoes": "Focos de corrupção que o eco precisa tocar em sequência; cada toque acende um anel no chão, e o jogador vê de longe quais ainda faltam.",
+    "parte": "puzzles-parte-4"
+  },
+  {
+    "tempo": "05:40:20",
+    "area": "passarela de madeira com baú amaldiçoado",
+    "problema": "Derrotar todos os inimigos de um desafio opcional antes de o tempo acabar.",
+    "solucao": "Atacar com o arco de Rot e com o martelo para terminar rápido, sem deixar inimigos fora de alcance. Ao terminar, o baú abre.",
+    "pista_visual": "Cronômetro e contador de inimigos no topo da tela. A regra aparece em uma linha pequena ao lado do ícone do baú.",
+    "mecanicas": [
+      "desafio cronometrado",
+      "arco",
+      "martelo",
+      "contador de inimigos"
+    ],
+    "duracao_seg": 80,
+    "dificuldade": "2",
+    "prints": [
+      "prints/05-40-40_desafio-com-cronometro.jpg"
+    ],
+    "analogo_echoes": "Um desafio opcional de tempo, com a regra escrita junto do ícone, em que o eco tem que segurar uma placa enquanto o jogador termina a tarefa.",
+    "parte": "puzzles-parte-4"
+  },
+  {
+    "tempo": "05:55:00",
+    "area": "corredor de névoa rosa",
+    "problema": "Achar o caminho certo numa floresta carregada de névoa colorida, onde as laterais se confundem.",
+    "solucao": "Seguir a trilha de pétalas brilhantes no chão, que leva direto ao fundo do corredor.",
+    "pista_visual": "Uma linha contínua de pétalas brilhantes no chão, que contrasta com a névoa rosa e com o tronco escuro ao fundo.",
+    "mecanicas": [
+      "seguir a trilha",
+      "caminhada"
+    ],
+    "duracao_seg": 40,
+    "dificuldade": "1",
+    "prints": [
+      "prints/05-55-20_trilha-de-petalas-na-nevoa.jpg"
+    ],
+    "analogo_echoes": "Uma trilha de luz no chão de uma ilha coberta de névoa colorida, que mostra o caminho certo sem marcador de missão.",
+    "parte": "puzzles-parte-4"
+  }
+]

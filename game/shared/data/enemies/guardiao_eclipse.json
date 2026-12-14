@@ -1,0 +1,21 @@
+{
+  "id": "guardiao_eclipse",
+  "nome": "Guardião do Eclipse",
+  "pv": 4800,
+  "defesa": 20,
+  "velocidade": 3.2,
+  "distancia_parada": 3.0,
+  "alcance_gatilho": 14.0,
+  "espera": 2.0,
+  "espera_variacao": 0.5,
+  "escala_grupo": {"pv_por_participante_extra": 0.65},
+  "fases": {"placas_abaixo_pct": 60, "sineiros_abaixo_pct": 25},
+  "espelho": {"avanco_janela": 0.3, "avanco_distancia": 3.0},
+  "anel": {"raio_interno": 2.5, "raio_externo": 9.0, "dano": 60, "coeficiente": 1.0, "aviso": 1.5, "recuperacao": 1.0, "intervalo": 15.0},
+  "sineiros": {"intervalo": 20.0, "quantidade": 2, "afastamento": 4.0, "ficha": "sineiro_vazio", "avanco_duplo": 2},
+  "golpes": {
+    "chifre": {"forma": "cone", "raio": 5.0, "abertura_graus": 90, "dano": 45, "coeficiente": 1.0, "aviso": 1.0, "recuperacao": 1.0},
+    "espelho": {"forma": "linha", "comprimento": 8.0, "largura": 2.0, "dano": 50, "coeficiente": 1.0, "aviso": 1.5, "recuperacao": 0.8},
+    "avanco": {"forma": "linha", "comprimento": 8.0, "largura": 2.5, "dano": 40, "coeficiente": 1.0, "aviso": 1.2, "recuperacao": 1.2}
+  }
+}

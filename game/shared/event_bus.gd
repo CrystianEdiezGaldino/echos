@@ -82,3 +82,19 @@ signal cervo_liberated(boss_id: String, antlers: String, head_lowered: bool)  # 
 signal arena_retry(clock_continues: bool)  # segunda chance: sala e Cervo recomeçam, relógio segue
 signal arena_defeated(reason: String)  # derrota de vez: volta à sala de prova
 signal character_affinity_changed(character_id: String, affinity: String)  # afinidade do personagem do jogador (ao entrar)
+
+# --- Narração ---
+signal narration_requested(topic_id: String)  # toca um tópico de anil.json como legenda de narrador (sem caixa)
+signal chapter_card_requested(number: int, title: String)  # cartão "Capítulo N · Título" sobre papel (fade)
+signal prologue_requested()  # sequência do prólogo: tela preta, som de mar, narração, aguada, cartão do capítulo 1
+
+# --- Céu ---
+signal sky_state_requested(state: int, seconds: float)  # relógio do eclipse: estado 0 a 4 (CeuEstados), transição em segundos; 0 = na hora
+
+# --- Integração do Ato I (relógio, capítulos e diálogo por tópico) ---
+signal expedition_expired()  # o relógio do eclipse zerou: volta à ponte, com aguada
+signal chapter_started(number: int, title: String)  # abertura do capítulo: cartão e narração "capN_abertura"
+signal dialogue_topic_requested(npc_id: String, topic_id: String)  # conversa com um tópico de NPC (ex.: Sálvia, primeiro_toque)
+
+# --- Ilhas (blocagem e portões) ---
+signal island_completed(island_id: String)  # ilha concluída (GameConst.ISLAND_IDS): abre o portão da saída; quem emite é a frente de missões

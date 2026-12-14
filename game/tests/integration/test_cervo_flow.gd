@@ -3,7 +3,7 @@ extends TestCase
 ##   - dois personagens do outro lado da ponte iniciam a arena; a fase do Cervo chega ao cliente;
 ##   - zero PV libera o Cervo: M04 completa e o sino habilita;
 ##   - sino com 2 s de E dentro do limite completa M05; no limite exato perde;
-##   - segunda chance solo no treino: a sala recomeça e, na segunda queda, volta à sala de prova.
+##   - segunda chance solo no treino: a sala recomeça e, na segunda queda, a campanha recomeça a sala de novo.
 
 const CONNECT_SECONDS := 5.0
 const TIMEOUT_SECONDS := 8.0
@@ -121,7 +121,7 @@ func test_bell_held_exactly_at_the_limit_is_defeat() -> void:
 	rig.close()
 
 
-func test_solo_fall_in_training_uses_second_chance_then_returns_to_proof_room() -> void:
+func test_solo_fall_in_training_uses_second_chance_then_restarts_the_room() -> void:
 	var rig := _open(85)
 	var ari := rig.add_client("Ari")
 	check(await rig.wait_all_ready(CONNECT_SECONDS), "entrada na partida")
@@ -137,8 +137,9 @@ func test_solo_fall_in_training_uses_second_chance_then_returns_to_proof_room() 
 	check_eq(session.players[pid].room_id, GameConst.TRAINING_ROOM_ID, "solo segue na sala de treino")
 	training.world.apply_damage(pid, 9999.0, 1.0, Vector3.ZERO, "", {})
 	await rig.pump_for(0.3)
-	check_eq(session.players[pid].room_id, GameConst.PROOF_ROOM_ID, "sem segunda chance, volta à sala de prova")
+	check_eq(session.players[pid].room_id, GameConst.TRAINING_ROOM_ID, "campanha: sem chance de volta, a sala recomeça")
 	check_eq(training.world.second_chances_left, CombatWorld.SECOND_CHANCES, "a nova tentativa tem a chance de volta")
+	check_eq(ari.count("arena_defeat"), 0, "sem tela de derrota na campanha")
 	rig.close()
 
 

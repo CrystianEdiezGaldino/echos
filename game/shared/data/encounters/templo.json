@@ -1,0 +1,17 @@
+{
+  "ilha": "templo",
+  "encontros": [
+    {"id": "agua_do_canal", "gatilho": "inicio", "semente": 2026,
+     "inimigos": [
+       {"ficha": "agua_viva", "pos": [-6, 0, -4]}
+     ]},
+    {"id": "musgo_do_altar", "gatilho": "evento:altar_2", "semente": 2027,
+     "inimigos": [
+       {"ficha": "musgo_vivo", "pos": [-4, 0, -5]}
+     ]},
+    {"id": "desvio_do_assobio", "gatilho": "evento:assobio", "semente": 2028,
+     "inimigos": [
+       {"ficha": "vigia_oco", "pos": [6, 0, -6]}
+     ]}
+  ]
+}

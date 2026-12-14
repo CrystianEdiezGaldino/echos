@@ -1,0 +1,79 @@
+{
+  "npc_id": "anil",
+  "display_name": "Anil",
+  "speaker_kind": "narrador",
+  "portrait": "",
+  "topics": [
+    {
+      "id": "prologo",
+      "manual": true,
+      "lines": [
+        {"speaker": "Anil", "speaker_id": "anil", "text": "Todo sino de Orla tem duas vozes."},
+        {"speaker": "Anil", "speaker_id": "anil", "text": "Naquele dia, este não teve nenhuma."},
+        {"speaker": "Anil", "speaker_id": "anil", "text": "Você chegou tarde. Acontece. A maré dá outra volta."}
+      ],
+      "intents": []
+    },
+    {
+      "id": "cap1_abertura",
+      "manual": true,
+      "cartao": {"numero": 1, "titulo": "O cais que mudou de lugar"},
+      "lines": [
+        {"speaker": "Anil", "speaker_id": "anil", "text": "Acordar no mesmo dia é estranho. Acordar no mesmo cais, pior."}
+      ],
+      "intents": []
+    },
+    {
+      "id": "cap2_abertura",
+      "manual": true,
+      "cartao": {"numero": 2, "titulo": "Templo das Marés"},
+      "lines": [
+        {"speaker": "Anil", "speaker_id": "anil", "text": "O templo guarda água. A água guarda o resto."}
+      ],
+      "intents": []
+    },
+    {
+      "id": "cap3_abertura",
+      "manual": true,
+      "cartao": {"numero": 3, "titulo": "A ponte e o Cervo"},
+      "lines": [
+        {"speaker": "Anil", "speaker_id": "anil", "text": "Uma ponte inteira é só uma ponte. Uma ponte quebrada é uma pergunta."}
+      ],
+      "intents": []
+    },
+    {
+      "id": "cap3_cervo",
+      "manual": true,
+      "lines": [
+        {"speaker": "Anil", "speaker_id": "anil", "text": "Ele não estava atacando o porto. Estava segurando o mar."}
+      ],
+      "intents": []
+    },
+    {
+      "id": "cap4_abertura",
+      "manual": true,
+      "cartao": {"numero": 4, "titulo": "O primeiro toque"},
+      "lines": [
+        {"speaker": "Anil", "speaker_id": "anil", "text": "O primeiro toque é o mais fácil de dar. O segundo é que pesa."}
+      ],
+      "intents": []
+    },
+    {
+      "id": "cap5_abertura",
+      "manual": true,
+      "cartao": {"numero": 5, "titulo": "A luz do farol"},
+      "lines": [
+        {"speaker": "Anil", "speaker_id": "anil", "text": "Todo farol tem um gato. Este tem um diário também."}
+      ],
+      "intents": []
+    },
+    {
+      "id": "cap5_conversa",
+      "manual": true,
+      "lines": [
+        {"speaker": "Anil", "speaker_id": "anil", "text": "O diário é meu. Você pode escrever nele, se não borrar."}
+      ],
+      "intents": []
+    }
+  ]
+}

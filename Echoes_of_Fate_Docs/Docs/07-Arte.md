@@ -1,6 +1,6 @@
 # Direção de arte • aquarela sobre volumes simples
 
-Versão 0.3 · 13/12/2026. O acabamento do jogo é **aquarela sobre papel**: aguadas diluídas e contidas, grão de papel, pigmento acumulado nas bordas e traço fino sépia. As cenas saturadas continuam valendo como metas de composição, mas a cor, a linha e a textura seguem a ficha de aquarela.
+Versão 0.4 · 14/12/2026. O acabamento do jogo é **aquarela sobre papel**: aguadas diluídas e contidas, grão de papel, pigmento acumulado nas bordas e traço fino sépia. As cenas saturadas continuam valendo como metas de composição, mas a cor, a linha e a textura seguem a ficha de aquarela.
 
 ## Referências
 
@@ -15,6 +15,7 @@ As imagens ficam na raiz do projeto. Cada uma governa uma coisa só.
 | Templo inundado | Separar a água navegável dos altares por valor e silhueta |
 | [Eclipse](<../../Reversão do tempo no porto eclipsado-2.png>) | Distinguir a trajetória azul da restauração dourada |
 | Cervo da Maré em combate (sem cópia local) | Ler a faixa de ataque sob o chefe |
+| [Estudo do Kena](../../Producao/Referencias/Kena/para-echoes.md) | Só princípios: guiar o olhar, ensinar mecânica e mostrar a cura. Nunca arte, área ou criatura |
 
 Os originais continuam na biblioteca da conta que gerou as artes: [Cervo](https://chatgpt.com/library?file_id=libfile_0c511968ad44819195200167e65e8cf5&account_id=personal), [Templo](https://chatgpt.com/library?file_id=libfile_ea325dae47308191936765bc0bb89c98&account_id=personal), [Eclipse](https://chatgpt.com/library?file_id=libfile_a745ce8026788191ae963b552fb26b7e&account_id=personal), [Porto](https://chatgpt.com/library?file_id=libfile_c4e86e34ebd881918e50b0e27155952e&account_id=personal).
 
@@ -52,6 +53,32 @@ Seguir os três modos de câmera do capítulo 04. Na vista de cima, usar inclina
 Nas zonas de cena a câmera desce para a altura de um RPG em terceira pessoa, como na referência da vila com lago e ponte. Pintar fachadas, árvores, céu e fundo distante para essa leitura baixa só nesses pontos, e manter o resto do cenário econômico para a vista de cima.
 
 Nos quadros fixos, como na referência da escadaria, compor o enquadramento como uma ilustração: escada ou caminho em diagonal guiando o olhar, luz quente vinda de um lado, primeiro plano escuro emoldurando a base e fundo com construções em camadas. O personagem ocupa 5–9% da altura, então a silhueta e a cor do traje precisam continuar legíveis nesse tamanho. Validar em 1280 × 720 e 1920 × 1080, nas duas alturas.
+
+## Guiar o olhar e mostrar a cura
+
+Regras de 14/12/2026, tiradas do [estudo do Kena](../../Producao/Referencias/Kena/para-echoes.md) como inspiração. O jogador encontra o caminho pela luz, pela cor e pela forma, sem seta.
+
+**Uma cor para cada pergunta.** Nunca trocar os papéis abaixo.
+
+| Pergunta | Resposta na tela |
+|---|---|
+| Por onde eu vou? | Luz quente dourada da família do Tempo (#FFC85C), pequena: o próximo marco, o altar ativo, o caminho que se abre depois do chefe |
+| O que eu posso usar com o eco? | Ciano saturado do Eco (#54E5EE). A placa do eco é o único objeto dessa cor na sala. A água do mar fica turquesa diluído (#5E9C8F), nunca saturado |
+| O que me machuca? | Faixa hachurada de Perigo (#FF694D), sempre no chão e antes do golpe |
+| O que está doente? | Corrupção (#673E83) e a hachura escura do eclipse |
+| O resto | Tons médios de aquarela. Onde se pisa e o que se usa têm o contraste mais alto do quadro. A decoração fica no meio |
+
+**O destino aparece antes do caminho.** Todo trecho termina com o próximo marco à vista: sino, farol, ilha ou torre, no terço de cima do quadro, recortado contra o céu ou a névoa. O Sino da Maré aparece do cais desde o primeiro minuto.
+
+**Gargalo e abertura.** A passagem estreita diz "é por aqui" e o espaço que se abre depois diz "chegou". Na Maré, o gargalo é a ponte de 72 m. Em Cinza, escadarias e arcos de pedra. Em Vento, as correntes de vento. Assim não se repete a sequência de pontes.
+
+**A arena é desenhada pelo chão.** O limite da luta é uma linha de maré molhada na areia, um anel de lajes ou uma fileira de lanternas, nunca parede invisível.
+
+**Quadro de antes e de depois.** Cada ilha do caminho principal tem um quadro fixo pintado em dois estados de céu. O mesmo enquadramento volta depois do sino. O capítulo 4 já faz isso com o prólogo. O diário de Anil guarda os pares e o epílogo os mostra lado a lado.
+
+**O toque do sino lava a aquarela.** Ao tocar, um anel de som sai do bronze. Por onde ele passa, a cor volta como tinta molhada se espalhando no papel, na ordem chão, depois água, depois céu. A espuma volta a ser branca, os barcos se acendem e gaivotas, siris calmos e peixes reaparecem. Testar primeiro na cena de teste.
+
+**O que falta fica no horizonte.** A cura é parcial: do alto de um sino tocado, a próxima região continua sem cor ao longe. Exemplo: a coluna de cinza das Falésias vista do Sino da Maré.
 
 ## Paleta
 

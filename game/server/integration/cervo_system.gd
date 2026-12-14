@@ -7,16 +7,22 @@ extends RefCounted
 ##     (guarda, esquiva, segunda chance). O dano dos personagens chega à IA pela diferença de PV.
 ##   - Zero PV: libertado (EV_DEER_FREED), chefe desligado e sino habilitado no templo.
 ##   - Segunda chance (solo ou grupo caído): reinicia a sala e o Cervo com PV cheios, e mantém o relógio.
-##     Derrota de vez: os personagens voltam à sala de prova e a arena recomeça.
+##   - Campanha: cair sem chance de volta também reinicia a sala (sem limite e sem tela de derrota).
+##   - Relógio zerado (MissionSystem.run_expired): todos voltam ao começo da ponte; a ponte segue atravessada.
 ## O cliente só apresenta: boss_state_changed, boss_moved, danger_warning, danger_cleared e room_retry.
 
 const BOSS_ID := AiCervoDaMare.BOSS_ID
 const PROOF_ROOM := GameConst.PROOF_ROOM_ID
 const ROOM := GameConst.CERVO_ROOM_ID
 const EV_RETRY := "room_retry"
-const EV_DEFEAT := "arena_defeat"
 const EV_LIBERATED := "cervo_liberated"
+const TOPIC_MASK_FALLS := "cap3_cervo"   # queda da máscara do Cervo (anil.json)
 const EV_MOVED := "boss_moved"
+const GATE_ISLAND := GameConst.ISLAND_PORTO       # ilha que precisa estar concluída para atravessar
+const GATE_RECT := Rect2(-2.0, 11.8, 4.0, 0.4)     # faixa da ponte (x -2..2, meia largura da ponte) logo após a entrada
+
+## Liga o portão da ponte. Só o fluxo do Ato I (main.tscn) liga; testes e cenários seguem sem portão.
+static var island_gate := false
 
 var world := CombatWorld.new()
 var _session: NetSession
@@ -27,11 +33,13 @@ var _ai: AiCervoDaMare = null
 var _participants := 0
 var _crossed := false
 var _engaged := false
+var _freed := false                    # o Cervo já foi libertado: não volta mais à arena
 var _members: Dictionary = {}          # player_id -> true (está na ponte ou na arena)
 var _boss_hp_seen := 0.0
 var _warnings: Dictionary = {}         # warning_id -> true
 var _alert := false
 var _moved_timer := 0.0
+var _gate_open := false
 
 
 func _init(session: NetSession, missions: MissionSystem, temple: TempleSystem, proof: ProofRoomSystem) -> void:
@@ -39,8 +47,31 @@ func _init(session: NetSession, missions: MissionSystem, temple: TempleSystem, p
 	_missions = missions
 	_temple = temple
 	_proof = proof
-	session.define_room(ROOM, GameConst.CERVO_BOUNDS, CervoBridge.water_obstacles())
+	session.define_room(ROOM, GameConst.CERVO_BOUNDS, _bridge_obstacles())
+	missions.run_expired.connect(_on_run_expired)
+	missions.island_completed.connect(_on_island_completed)
 	_register_doors()
+
+
+## Obstáculos da sala da ponte: as águas e, enquanto o portão não abre, a folha na faixa da entrada.
+func _bridge_obstacles() -> Array[Rect2]:
+	var lista: Array[Rect2] = CervoBridge.water_obstacles()
+	if island_gate and not _gate_open:
+		lista.append(GATE_RECT)
+	return lista
+
+
+## A ilha do portão ficou concluída para algum jogador: a folha sai da sala e da previsão de quem está nela.
+func _on_island_completed(_player_id: String, island_id: String) -> void:
+	if island_id != GATE_ISLAND or _gate_open:
+		return
+	_gate_open = true
+	var obstacles := _bridge_obstacles()
+	_session.set_room_obstacles(ROOM, obstacles)
+	for pid in _session.players:
+		var player := _session.players[pid] as SessionPlayer
+		if player.room_id == ROOM:
+			player.sim.obstacles = obstacles
 
 
 ## Passo da sessão: entra/sai de membros, pontua a travessia, aplica intenções e avança a arena.
@@ -148,7 +179,7 @@ func _add_boss() -> void:
 
 ## Reinício da arena (segunda chance ou derrota): Cervo de volta com os PV de início.
 func _reset_boss() -> void:
-	if not _engaged:
+	if not _engaged or _freed:
 		return
 	_ai = _new_ai()
 	_add_boss()
@@ -225,12 +256,14 @@ func _boss_hit(e: Dictionary) -> void:
 
 
 func _on_liberated(e: Dictionary) -> void:
+	_freed = true
 	world.remove_combatant(BOSS_ID)
 	_missions.push_event({"type": MissionIds.EV_DEER_FREED})
 	_temple.free_guardian()
 	_missions.set_boss_active(false)
 	_session.broadcast_event(EV_LIBERATED, {"boss_id": BOSS_ID, "antlers": str(e["antlers"]),
 		"head_lowered": bool(e["head_lowered"])})
+	_session.broadcast_event("narration_requested", {"topic_id": TOPIC_MASK_FALLS})
 
 
 func _broadcast_boss_state() -> void:
@@ -358,11 +391,34 @@ func _on_room_retry() -> void:
 	_session.broadcast_event(EV_RETRY, {"clock_continues": true})
 
 
-## Derrota de vez: volta todos à sala de prova e reabre a arena para uma nova tentativa.
-func _on_arena_defeat(reason: String) -> void:
-	for pid in _member_ids():
-		_session.move_player_to_room(pid, PROOF_ROOM, GameConst.CERVO_PROOF_RETURN)
+## Campanha: cair sem chance de volta recomeça a sala, sem limite. Sem tela de derrota e sem voltar
+## à sala de prova; o relógio segue.
+func _on_arena_defeat(_reason: String) -> void:
+	_restart_arena()
+	_session.broadcast_event(EV_RETRY, {"clock_continues": true})
+
+
+## Relógio do eclipse zerou: todos voltam ao começo da ponte com o que já fizeram.
+## A travessia continua valendo; a arena recomeça (Cervo com PV cheios, se ainda não foi libertado).
+func _on_run_expired() -> void:
+	for pid in _sorted_keys(_session.players):
+		var player: SessionPlayer = _session.players[pid]
+		if player.room_id == ROOM:
+			_session.reposition_player(pid, GameConst.CERVO_SPAWN, 0.0)
+		else:
+			_session.move_player_to_room(pid, ROOM, GameConst.CERVO_SPAWN)
+	_restart_arena()
+
+
+## Sala da arena do zero: personagens inteiros na entrada da ponte, chances de volta restauradas e o Cervo no começo.
+func _restart_arena() -> void:
 	world.state = CombatWorld.STATE_PLAYING
 	world.second_chances_left = CombatWorld.SECOND_CHANCES
+	world.abilities.clear_effects()
+	for pid in _member_ids():
+		var c := world.get_combatant(pid)
+		if c != null:
+			c.restore_full()
+			c.cooldowns.clear()
+		_session.reposition_player(pid, GameConst.CERVO_SPAWN, 0.0)
 	_reset_boss()
-	_session.broadcast_event(EV_DEFEAT, {"reason": reason})

@@ -201,13 +201,20 @@ func _retry_room() -> void:
 	_session.broadcast_event("room_retry", {"clock_continues": true})
 
 
-## Derrota de vez: volta à sala de prova e reabre o treino para a próxima tentativa.
+## Campanha: cair sem chance de volta recomeça a sala de treino, sem limite. Personagens inteiros
+## na entrada, dummies e onda de volta ao começo. Sem tela de derrota.
 func _end_attempt() -> void:
-	for pid in _member_ids():
-		_session.move_player_to_room(pid, PROOF_ROOM_ID, GameConst.PROOF_SPAWN_BACK)
 	world.state = CombatWorld.STATE_PLAYING
 	world.second_chances_left = CombatWorld.SECOND_CHANCES
-	_session.broadcast_event("arena_defeat", {"reason": "treino"})
+	world.abilities.clear_effects()
+	world.wave.reset()
+	for pid in _member_ids():
+		var c := world.get_combatant(pid)
+		if c != null:
+			c.restore_full()
+			c.cooldowns.clear()
+		_session.reposition_player(pid, GameConst.TRAINING_SPAWN, 0.0)
+	_session.broadcast_event("room_retry", {"clock_continues": true})
 
 
 func _damage_event(e: Dictionary) -> void:

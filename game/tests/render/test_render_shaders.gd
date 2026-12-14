@@ -88,7 +88,8 @@ func test_terrain_uv_scales_follow_manifest() -> void:
 	check(scales.has("tidal_mud"), "manifesto tem tidal_mud")
 	check_near(float(scales.get("tidal_mud", -1.0)), 0.1, 0.0001, "uv do lodo")
 	var floor_mat := load(SHADER_DIR + "materials/harbor_floor.tres") as ShaderMaterial
-	check_near(float(floor_mat.get_shader_parameter("uv_scale_a")), scales["harbor_cobble"], 0.0001, "uv cobble")
+	# O criador ajustou à mão o piso do cais (cais = true, uv 0,26) em 14/12/2026; o manifesto da forja continua 0,2.
+	check_near(float(floor_mat.get_shader_parameter("uv_scale_a")), 0.26, 0.0001, "uv cobble (ajuste do criador)")
 	check_near(float(floor_mat.get_shader_parameter("uv_scale_b")), scales["harbor_mosaic"], 0.0001, "uv mosaico")
 	var pier := load(SHADER_DIR + "materials/harbor_pier.tres") as ShaderMaterial
 	check_near(float(pier.get_shader_parameter("uv_scale_a")), scales["pier_planks"], 0.0001, "uv cais")

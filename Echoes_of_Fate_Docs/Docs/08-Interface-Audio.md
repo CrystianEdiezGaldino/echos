@@ -21,6 +21,9 @@ Entrada → seleção do avatar → porto → mapa de expedição → grupo pron
 - Topo central com tempo e vida do chefe. Nos últimos 30 s, mostrar ícone de sino pulsante e legenda. Direita com mapa circular orientado como a câmera. Marcar a rota principal e o ponto de reunião.
 - Base central com Q, R, F, C e recargas numéricas. T se expande quando pronto. V mostra duas cargas e uma linha de quatro segundos. Abaixo do avatar, vigor só durante gasto.
 - E junto ao alvo destaca a ação mais próxima. Prioridade para reanimar, objetivo, NPC e coleta. Mostrar o nome do alvo antes de segurar. Se o alvo sair de alcance, interromper e explicar.
+- Dica só quando serve. Perto de uma placa, válvula ou plataforma que pede eco, um ícone pequeno do V aparece no mundo, sobre o objeto, e some ao se afastar. Ele não substitui nada na barra de técnicas, que continua como está. Fora desses pontos, a tela fica limpa.
+- Painel de ensino só na primeira vez: imagem pequena e no máximo três frases, fora do combate ou ao lado do objeto. Na repetição, nada de painel (estudo do Kena, capítulo 07).
+- Ao acalmar um chefe, a etiqueta de objetivo troca para um gesto curto, como "Soltar a máscara". O último gesto é segurar E, nunca um golpe.
 - No modo de câmera Cena, esconder minimapa e barra de técnicas e manter retrato e objetivo. Tudo volta junto com a vista de cima.
 - A loja fica no porto. O painel de derrota oferece Repetir e Voltar, sem oferta paga.
 
@@ -126,6 +129,9 @@ Pendências • conferir contraste do texto sobre o papel, testar a escala de 15
 | Eco usado | Silhueta com atraso e trilha de pontos | Arpejo invertido e “Eco ativo” |
 | Corrida do Cervo | Faixa hachurada preenchendo até a borda | Casco e “Investida” |
 | Altar ligado | Coluna de água e espiral permanente | Nota ascendente e contador |
+| Eco pisa a placa no tempo certo | A placa acende em ciano | Dois toques baixinhos do sino, para o ouvido aprender a janela |
+| Chefe acalmado | O ponto claro do corpo se apaga devagar, e o objetivo vira o gesto final | Motivo do sino em uma voz e "Acalmado" |
+| Sino tocado | Anel de som que lava a aquarela: a cor volta no chão, depois na água, depois no céu (capítulo 07) | Motivo do sino inteiro e o nome do sino |
 | Vitória | Dissolver sombra, abrir luz quente | Acorde de sino e nome do final |
 
 Manter a área de dano acima da decoração. Limitar partículas dos aliados a metade quando três efeitos coincidirem. Nunca ocultar sinais de perigo. Todo cosmético herda duração, origem e limites do efeito padrão.
@@ -157,8 +163,8 @@ Os retratos são pintados à mão pelo criador. Até chegarem, o jogo usa rascun
 y    0 ┌──────────────────────────┐
 y   77 │ topo da cabeça abaixo    │  margem de 6% (adereços podem subir até 2%)
 y  384 │- - linha dos olhos - - - │  30% da altura
-       │  busto 3/4, olha para a  │  margem lateral de 6% (61 px)
-       │  direita (lado do texto) │
+       │  busto frontal, olhar    │  margem lateral de 6% (61 px)
+       │  direto para o jogador   │
 y  760 ├──────────────────────────┤
        │  placa do nome cobre     │  sem rosto, mãos ou detalhe importante
 y  950 ├──────────────────────────┤
@@ -167,7 +173,7 @@ y 1088 ├───────────────────────�
 y 1280 └──────────────────────────┘
 ```
 
-- Busto da cintura alta para cima, corpo virado três quartos para a direita, olhar para a direita ou para o jogador. A faixa de texto passa por trás do retrato, então nada do retrato fica escondido por ela; só a placa do nome cobre a faixa entre y 760 e 950.
+- Busto da cintura alta para cima, ombros e rosto de frente, olhar direto para o jogador. A faixa de texto passa por trás do retrato, então nada do retrato fica escondido por ela; só a placa do nome cobre a faixa entre y 760 e 950.
 - Inimigos e chefes seguem o mesmo enquadramento. Criaturas sem busto humano ocupam a mesma caixa, com a cabeça perto da linha dos olhos.
 
 **Estilo** • aquarela sobre papel conforme o capítulo 07: aguada contida, grão de papel, pigmento acumulado na borda, traço fino sépia, sombra em dois patamares com índigo diluído, sem preto puro. As cinco cores de cada pessoa vêm do capítulo 03. Fundo transparente, sem papel atrás da figura.

@@ -1,0 +1,21 @@
+{
+  "ilha": "costa",
+  "encontros": [
+    {"id": "praia_dos_corais", "gatilho": "inicio", "semente": 2026,
+     "inimigos": [
+       {"ficha": "caranguejo_coral", "pos": [-5, 0, 4]},
+       {"ficha": "caranguejo_coral", "pos": [-3, 0, 6]}
+     ]},
+    {"id": "piscinas_de_mare", "gatilho": "encontro:praia_dos_corais", "semente": 2027,
+     "inimigos": [
+       {"ficha": "caramujo", "pos": [4, 0, -2]},
+       {"ficha": "caramujo", "pos": [6, 0, -4]},
+       {"ficha": "siri_de_sal", "pos": [2, 0, 3]}
+     ]},
+    {"id": "ecos_da_ultima_area", "gatilho": "evento:ultima_area", "semente": 2028,
+     "inimigos": [
+       {"ficha": "eco_perdido", "pos": [-6, 0, -6]},
+       {"ficha": "eco_perdido", "pos": [-2, 0, -8]}
+     ]}
+  ]
+}

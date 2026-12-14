@@ -40,3 +40,61 @@ No protótipo, templo e ponte são salas consecutivas da mesma partida. Na campa
 No jogo base, o mundo é só do jogador e o diário guarda os finais vistos de forma cumulativa. O texto abaixo vale para a DLC.
 
 O cais público permanece habitável. Incêndio, ruína e amanhecer pertencem à instância. O diário registra finais descobertos de forma cumulativa. Repetir sem resgatar Nilo não desfaz uma conquista anterior. O resumo mostra o resultado desta partida e o que mudou na conta.
+
+
+## Blocagem e portões das ilhas
+
+Frente Ilhas. A blocagem fica em `game/world/ilhas/blocagem/`: uma cena por ilha (`porto`, `templo`, `arena`, `sino`, `farol`), `pontes.tscn` e o portão (`portao_ilha.tscn`). Tudo é greybox para legibilidade de cima, não arte final. As zonas são translucentes e marcam o uso de cada área: caminho (areia, opaco), puzzle (azul), encontro (vermelho), chefe (vinho) e reserva (verde, espaço livre para puzzle ou encontro futuro). Os nós `Zonas` podem ser ocultados de uma vez.
+
+Os marcadores ficam em `Pontos` e são `Marker3D` com os nomes abaixo. A frente de puzzles e encontros e a de chefes usam esses nomes. Os pontos seguem o chão da ilha (grupo `assentar`), e os marcos de entrada e saída têm colisão.
+
+### Porto (cais)
+
+| Item | Conteúdo |
+|---|---|
+| Caminhos | Cais ao sul, praça com casas, saída leste para a ponte 1 |
+| Marcadores | `ponto_bussola` (Iara), `chegada_cais`, `puzzle_1` (treino do cais), `encontro_1` e `encontro_2` (Siris de Sal), `reserva_puzzle_2`, `saida_ponte` |
+| Portão | `Portao_porto`, na ponte 1 (x 36). Abre com M02 · Treino do cais |
+
+### Templo
+
+| Item | Conteúdo |
+|---|---|
+| Caminhos | Passagem leste-oeste, da ponte 1 à ponte 2 |
+| Marcadores | `entrada_ponte`, `puzzle_1` (três altares, ordem livre), `puzzle_2` (canais que giram com E), `encontro_1` (Água-viva), `encontro_2` (Musgo Vivo no segundo altar), `sino_templo`, `reserva_puzzle_3`, `saida_ponte` |
+| Portão | `Portao_templo`, na ponte 2 (x 108). Abre com M03 · Templo das Marés |
+
+### Arena
+
+| Item | Conteúdo |
+|---|---|
+| Caminhos | Entrada oeste até a arena |
+| Marcadores | `entrada_ponte`, `chefe_arena` (zona de chefe, Cervo da Maré), `puzzle_1` (placa lateral contra o anel), `reserva_puzzle_2`, `saida_ponte` |
+| Portão | `Portao_arena`, na ponte 3 (x 180). Abre com M04 · A ponte e o Cervo |
+
+### Sino
+
+| Item | Conteúdo |
+|---|---|
+| Caminhos | Passagem ao norte da torre, da ponte 3 à ponte 4. Escadaria e porta sul da torre |
+| Marcadores | `entrada_ponte`, `escadaria`, `puzzle_1` (segurar E no sino), `npc_salvia`, `reserva_puzzle_2`, `saida_ponte` |
+| Portão | `Portao_sino`, na ponte 4 (x 252). Abre com M05 · O primeiro sino |
+
+### Farol
+
+| Item | Conteúdo |
+|---|---|
+| Caminhos | Entrada oeste e caminho diagonal ao cais de barco, a sudeste |
+| Marcadores | `entrada_ponte`, `puzzle_1` (lâmpada da lente), `bancada_tain`, `diario_anil`, `mapa_farol`, `reserva_puzzle_2`, `saida_barco` |
+| Portão | Ainda não existe. A saída do farol é de barco, para a Costa das Conchas (Ato II), que não está no mundo. Quando o cais de barco for feito, o portão vai ali e abre com M06 · A luz do farol |
+
+### Pontes
+
+`pontes.tscn` marca o capítulo 3 na ponte 2: `placa_ponte_2` (placa do eco), `encontro_ponte_2_gaivota` e `encontro_ponte_2_enguia_1` e `_2` (enguias nos vãos).
+
+### Como o portão funciona
+
+- **Cena de produção:** só geometria. `portao_ilha.tscn` tem a moldura, a folha e a colisão, e não tem script. Quatro portões ficam nas pontes, no meio de cada uma.
+- **Mecânica:** `portao_ilha.gd`, ligada só na cena de teste (cenário `portao_ilha`) e nos testes de `tests/world/test_blocagem_ilhas.gd`. Ao receber `EventBus.island_completed(island_id)` com o id da própria ilha, a folha desce 2,6 m em 1,8 s e a colisão some. Ids em `GameConst.ISLAND_IDS`.
+- **Barreira no servidor:** a folha fechada é um obstáculo de sala (`PortaoIlha.barreira_folha`). Ela segura o personagem no servidor e na previsão do cliente. Hoje só o cenário de teste a aplica.
+- **Quem emite o sinal:** a frente de missões, ao concluir M02 a M06 (tabela acima). Até essa ligação, no jogo real nada abre o portão.

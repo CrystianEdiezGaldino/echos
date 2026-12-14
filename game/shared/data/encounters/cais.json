@@ -1,0 +1,10 @@
+{
+  "ilha": "cais",
+  "encontros": [
+    {"id": "siris_da_grade", "gatilho": "evento:cais_grade", "semente": 2026,
+     "inimigos": [
+       {"ficha": "siri_de_sal", "pos": [-4, 0, 3]},
+       {"ficha": "siri_de_sal", "pos": [4, 0, 3]}
+     ]}
+  ]
+}

@@ -66,9 +66,14 @@ func test_runner_plays_lines_emits_bus_and_returns_intents() -> void:
 	check(r.start("iara", _ctx(MissionProfile.new())), "inicia")
 	check(r.active, "ativo")
 	check_eq(_bus_log[0], "started:iara", "dialogue_started")
-	check(String(_bus_log[1]).begins_with("line:Iara:Desenhei essa ponte"), "primeira fala de referência")
-	while r.advance():
-		pass
+	check(String(_bus_log[1]).begins_with("line:Iara:") and String(_bus_log[1]).contains("Desenhei essa ponte"),
+		"primeira fala de referência (o gesto vem antes, em itálico)")
+	# A primeira fala de Iara oferece escolhas: "Que casa?" (índice 1) segue sem marca.
+	while r.active:
+		if r.awaiting_choice:
+			r.choose(1)
+		elif not r.advance():
+			break
 	check(not r.active, "encerrou")
 	check_eq(_bus_log[_bus_log.size() - 1], "ended:iara", "dialogue_ended")
 	check_eq(done.size(), 1, "finished uma vez")

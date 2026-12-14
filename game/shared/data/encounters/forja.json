@@ -1,0 +1,21 @@
+{
+  "ilha": "forja",
+  "encontros": [
+    {"id": "tanques_de_resfriamento", "gatilho": "inicio", "semente": 2026,
+     "inimigos": [
+       {"ficha": "agua_viva", "pos": [-5, 0, -3]},
+       {"ficha": "agua_viva", "pos": [5, 0, -3]}
+     ]},
+    {"id": "rampas_da_forja", "gatilho": "inicio", "semente": 2027,
+     "inimigos": [
+       {"ficha": "caramujo", "pos": [-4, 0, 4]},
+       {"ficha": "caramujo", "pos": [4, 0, 4]},
+       {"ficha": "vigia_oco", "pos": [0, 0, 6]}
+     ]},
+    {"id": "reforco_dos_moldes", "gatilho": "evento:escolta_moldes", "semente": 2028,
+     "inimigos": [
+       {"ficha": "sineiro_vazio", "pos": [-6, 0, -6]},
+       {"ficha": "sineiro_vazio", "pos": [6, 0, -6]}
+     ]}
+  ]
+}

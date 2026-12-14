@@ -1,0 +1,1303 @@
+[
+  {
+    "inicio": "04:54:00",
+    "fim": "04:55:00",
+    "area": "ruínas de caverna com raízes e facho de luz",
+    "tipo": "exploracao",
+    "resumo": "Desce por uma passagem escura coberta de vegetação, seguindo um facho de luz até a saída. Ao sair, um cartão de Coração da Vila aparece no menu, confirmando um marco concluído.",
+    "composicao": [
+      "Facho de luz vertical destaca o caminho entre paredes escuras",
+      "Vegetação verde em primeiro plano separa a borda da passagem do fundo"
+    ],
+    "mecanica": [
+      "exploração livre",
+      "coleta de marco de progresso"
+    ],
+    "ensino": "Sem texto: a luz no fim da passagem indica para onde seguir",
+    "ritmo": "tensão suave, depois alívio com a confirmação do marco",
+    "prints": [],
+    "licao_echoes": "Um facho de luz do farol atravessando um corredor de pedra pode mostrar a saída sem nenhum texto."
+  },
+  {
+    "inicio": "04:55:00",
+    "fim": "04:56:40",
+    "area": "vila em ruínas com plataforma suspensa e trilha do rio",
+    "tipo": "historia",
+    "resumo": "Sobe em uma plataforma-lanterna suspensa sobre o vale; depois, conversa com moradores que pedem ajuda, abre o mapa, onde uma mancha escura marca a área doente, e corre por uma trilha de rio em direção a uma torre de pedra ao fundo.",
+    "composicao": [
+      "Plataforma suspensa por cordas entra em um facho de luz e leva o olhar ao vale",
+      "Trilha de rio com margens de pedra aponta para uma torre alta no horizonte"
+    ],
+    "mecanica": [
+      "travessia vertical",
+      "diálogo",
+      "mapa com área corrompida",
+      "corrida"
+    ],
+    "ensino": "A mancha escura no mapa mostra onde a corrupção está, sem tutorial",
+    "ritmo": "conversa calma, depois movimento leve pela trilha",
+    "prints": [],
+    "licao_echoes": "O mapa pode mostrar a mancha de corrupção como uma silhueta escura, e a trilha até a torre no horizonte diz o próximo destino."
+  },
+  {
+    "inicio": "04:57:00",
+    "fim": "04:59:00",
+    "area": "cena de mãos sobre raízes, arena de brasas e ponte sob chuva",
+    "tipo": "historia",
+    "resumo": "Abre com um plano de mãos tocando uma massa de raízes escuras, seguido de uma cena em uma arena coberta de brasas douradas, onde a personagem salta. Depois, uma criatura imensa surge em tom azul-escuro, com rastros de luz. Em seguida, a personagem atravessa uma ponte de madeira sob chuva e corre por um salão escuro de tábuas até a arena do chefe.",
+    "composicao": [
+      "Plano de mãos em primeiro plano revela a massa de raízes",
+      "Brasas douradas no chão de uma arena destacam o salto da personagem",
+      "Ponte de madeira em linha reta leva o olhar até a arena ao fundo"
+    ],
+    "mecanica": [
+      "nenhuma (cena)",
+      "corrida sob chuva"
+    ],
+    "ensino": "Sem texto: a cena e a ponte conduzem ao combate",
+    "ritmo": "tensão crescente, com a chuva e a silhueta do chefe",
+    "prints": [],
+    "licao_echoes": "Uma ponte longa e reta sob chuva pode levar o jogador à arena sem nenhum marcador, só pelo caminho de luz."
+  },
+  {
+    "inicio": "04:59:00",
+    "fim": "05:02:20",
+    "area": "arena de madeira sob chuva com chefe corrompido",
+    "tipo": "chefe",
+    "resumo": "Atravessa uma ponte de madeira sob chuva até uma arena escura de tábuas. O chefe corrompido aparece envolto em fogo, com barra de vida no topo da tela. A luta tem fases: uma bolha azul em volta de Kena, linhas de fogo no chão, colunas de fogo e disparos. Kena alterna corpo a corpo e flechas.",
+    "composicao": [
+      "Linhas de fogo no chão mostram a trajetória do ataque antes do dano",
+      "Barra de vida no topo da tela identifica o inimigo sem precisar de texto",
+      "Pilares de fogo nas bordas da arena delimitam o espaço de luta"
+    ],
+    "mecanica": [
+      "esquiva e reposicionamento",
+      "ataque corpo a corpo",
+      "disparo à distância",
+      "troca de habilidade no HUD"
+    ],
+    "ensino": "A cor do chão (fogo) avisa o perigo antes de cada golpe",
+    "ritmo": "tensão alta, com picos de fase e uma pausa rápida no fim",
+    "prints": [
+      "prints/05-00-00_chefe-escudo-de-cupula.jpg",
+      "prints/05-01-20_chao-com-linhas-de-fogo.jpg"
+    ],
+    "licao_echoes": "No chefe, o chão que brilha antes de cada golpe ensina a ler o perigo; a fase em que a bolha protege o alvo pode ser quebrada com uma ação do eco."
+  },
+  {
+    "inicio": "05:02:20",
+    "fim": "05:03:00",
+    "area": "lago escuro após a luta",
+    "tipo": "historia",
+    "resumo": "Depois da luta, a câmera se afasta para uma cena calma sobre água escura, com uma luz suspensa no alto e silhuetas de espíritos. Em seguida, um close no rosto de uma personagem.",
+    "composicao": [
+      "Luz suspensa sobre água escura centraliza o quadro",
+      "Silhuetas pequenas na água mostram escala do lugar"
+    ],
+    "mecanica": [
+      "nenhuma (cena)"
+    ],
+    "ensino": "Sem texto: o silêncio marca o fim do combate",
+    "ritmo": "alívio e contemplação",
+    "prints": [],
+    "licao_echoes": "Depois de vencer um chefe, uma luz suspensa sobre a água pode marcar o início da calma e da cura do lugar."
+  },
+  {
+    "inicio": "05:03:00",
+    "fim": "05:08:40",
+    "area": "memória da vila antes e depois da corrupção",
+    "tipo": "historia",
+    "resumo": "Sequência de cenas longas: uma vila viva com lanternas na neblina, um barco à vela deixando a costa com uma legenda sobre a busca por comida, a vila em chamas com a frase sobre tentativas de restaurar o equilíbrio, uma torre de pedra sob chuva com feixe de luz, e um horizonte com luzes distantes sobre a água. Termina com uma personagem de olhos fechados e uma legenda sobre o vínculo.",
+    "composicao": [
+      "Vila viva com lanternas acesas contra vila em chamas, com a mesma distância da câmera",
+      "Barco pequeno contra o horizonte com montanhas",
+      "Torre iluminada por um feixe sob chuva destaca o destino",
+      "Luzes distantes no mar mostram o próximo lugar"
+    ],
+    "mecanica": [
+      "nenhuma (cena)"
+    ],
+    "ensino": "Legendas curtas, de uma linha, sem caixa de diálogo",
+    "ritmo": "contemplação com peso emocional; sem interação por cerca de 5 minutos e 40 segundos",
+    "prints": [
+      "prints/05-03-20_vila-viva-com-lanternas.jpg",
+      "prints/05-04-00_vila-em-chamas.jpg",
+      "prints/05-06-40_torre-sob-chuva-com-feixe.jpg"
+    ],
+    "licao_echoes": "Mostrar a mesma vista do farol antes e depois da corrupção, com as lanternas acesas ou apagadas, conta a história sem texto e dá o motivo para curar."
+  },
+  {
+    "inicio": "05:08:40",
+    "fim": "05:10:40",
+    "area": "vila restaurada com lanternas de pedra e santuário",
+    "tipo": "hub",
+    "resumo": "Abre o mapa e vê a mancha escura ainda presente. Depois, anda por uma vila restaurada, com lanternas de pedra acesas, moradores sentados e uma conversa curta. Passa por portais de pedra com corda e recebe um objetivo, Ajudar Toshi, no santuário da montanha.",
+    "composicao": [
+      "Lanternas de pedra acesas marcam o caminho entre as casas e o santuário",
+      "Portais de pedra com corda delimitam a entrada do santuário",
+      "Moradores sentados criam pontos de parada e de conversa"
+    ],
+    "mecanica": [
+      "mapa",
+      "conversa",
+      "objetivo na tela",
+      "santuário de cura"
+    ],
+    "ensino": "O objetivo aparece no canto superior esquerdo com ícone dourado e frase curta; a lanterna acesa indica o caminho",
+    "ritmo": "alívio e leveza, com o retorno da vida no lugar",
+    "prints": [],
+    "licao_echoes": "Lanternas de pedra que acendem em sequência ao longo da trilha podem ensinar o caminho até o próximo sino sem texto e mostrar a cura da vila."
+  },
+  {
+    "inicio": "05:11:00",
+    "fim": "05:12:00",
+    "area": "escadaria de pedra e caverna de gelo",
+    "tipo": "travessia",
+    "resumo": "Sobe uma escadaria de pedra coberta de musgo em direção a uma luz no alto. Em seguida, entra numa caverna de gelo azul, atravessando uma poça escura com cuidado.",
+    "composicao": [
+      "Escadaria de pedra com luz no alto leva o olhar ao destino",
+      "Gelo azul claro contrasta com a poça escura, que pede cuidado no caminho"
+    ],
+    "mecanica": [
+      "subida",
+      "caminhada sobre superfície escorregadia"
+    ],
+    "ensino": "Sem texto: a luz no alto mostra a meta",
+    "ritmo": "transição calma, com leve aumento de tensão no gelo",
+    "prints": [],
+    "licao_echoes": "Uma escadaria que sobe para uma luz no alto pode ser o caminho natural até o próximo sino."
+  },
+  {
+    "inicio": "05:12:00",
+    "fim": "05:15:00",
+    "area": "caverna de gelo com espíritos e memória do menino",
+    "tipo": "historia",
+    "resumo": "Cenas em gelo: espíritos presos em uma tempestade rosada, uma criatura serpentina ferida deitada sobre a neve, e uma figura de criança perdida em meio a silhuetas encapuzadas, com a fala Pai, onde você está. A personagem principal diz que o espírito-guia chegou longe.",
+    "composicao": [
+      "Luz azul intensa no fundo da caverna destaca a silhueta da personagem",
+      "Silhuetas encapuzadas em gelo criam uma fileira que leva o olhar até a criança"
+    ],
+    "mecanica": [
+      "nenhuma (cena)"
+    ],
+    "ensino": "Legendas curtas, sem caixa de diálogo",
+    "ritmo": "tensão emocional e luto, com pouca ação",
+    "prints": [],
+    "licao_echoes": "Cenas de memória com silhuetas em gelo podem mostrar o que o eco guardou, sem interromper o passo do jogador."
+  },
+  {
+    "inicio": "05:15:00",
+    "fim": "05:17:40",
+    "area": "conversa com ancião e lembrança do santuário da montanha",
+    "tipo": "historia",
+    "resumo": "Cena com um ancião de barba branca. A personagem conta que o espírito de Toshi é diferente, mais forte que os outros, e que ele a empurrou das próprias memórias. Ela fala do santuário da montanha, ligado ao reino dos espíritos. O ancião diz que ajudar outros espíritos a encontrar paz faria o pai dela se orgulhar.",
+    "composicao": [
+      "Plano fechado nos rostos enquadra a emoção",
+      "Fundo de folhagem desfocada separa personagens do cenário"
+    ],
+    "mecanica": [
+      "nenhuma (cena)"
+    ],
+    "ensino": "Legendas de uma linha, sem tutorial",
+    "ritmo": "contemplação e apresentação de objetivo",
+    "prints": [],
+    "licao_echoes": "A missão nova pode ser apresentada numa conversa curta com plano fechado, com o motivo emocional antes do objetivo."
+  },
+  {
+    "inicio": "05:17:40",
+    "fim": "05:18:20",
+    "area": "vila dos espíritos com portais de passagem",
+    "tipo": "hub",
+    "resumo": "Volta ao controle na vila. Uma linha de texto na parte de baixo diz para procurar os portais da vila e atravessá-los para alcançar os reinos dos espíritos. Os moradores ficam em volta, e o santuário de pedra ao fundo fica visível.",
+    "composicao": [
+      "Santuário de pedra com luz no fundo fica no centro do quadro, como destino",
+      "Moradores em volta criam pontos de parada e de conversa"
+    ],
+    "mecanica": [
+      "atravessar portal",
+      "conversa"
+    ],
+    "ensino": "Uma linha de texto na parte de baixo diz o que fazer, como dica de contexto e não de tutorial",
+    "ritmo": "transição para a missão",
+    "prints": [],
+    "licao_echoes": "Um portal ou sino da vila pode ser apresentado como caminho para o farol, com uma única dica na tela."
+  },
+  {
+    "inicio": "05:18:20",
+    "fim": "05:19:00",
+    "area": "trilha de lanternas até a cascata",
+    "tipo": "exploracao",
+    "resumo": "Sai pela trilha entre lanternas de pedra acesas e pedras empilhadas. Um objetivo, Amor de Toshi, aparece no canto superior esquerdo com um ícone dourado e a instrução de buscar a relíquia de Toshi pelo caminho do guerreiro. Logo depois, a câmera mostra uma cascata azul à noite.",
+    "composicao": [
+      "Lanternas de pedra acesas alinhadas marcam o caminho",
+      "Pedras empilhadas e vegetação formam camadas entre o caminho e o fundo",
+      "Cascata azul no fundo indica a próxima área"
+    ],
+    "mecanica": [
+      "objetivo na tela",
+      "caminhada",
+      "portal roxo flutuante"
+    ],
+    "ensino": "O objetivo aparece com ícone dourado e uma linha curta; o caminho de lanternas guia sem texto",
+    "ritmo": "transição calma para a próxima área",
+    "prints": [],
+    "licao_echoes": "Lanternas acesas em sequência e um objetivo com ícone dourado podem ensinar o caminho do farol sem que o jogador leia um texto."
+  },
+  {
+    "inicio": "05:19:00",
+    "fim": "05:20:40",
+    "area": "margem noturna com inimigos corrompidos e escadaria",
+    "tipo": "combate",
+    "resumo": "Segue por uma margem escura e uma escadaria de madeira. Surgem inimigos rosados e um inimigo grande, de cor ciano brilhante. Kena usa o martelo de rot, com um contador de três pontos no HUD, e a luta acontece sobre a escadaria.",
+    "composicao": [
+      "Margem azul escura com luzes distantes mostra o caminho",
+      "Escadaria de madeira sobe e serve de palco para o combate"
+    ],
+    "mecanica": [
+      "ataque corpo a corpo",
+      "arma pesada (martelo)",
+      "esquiva",
+      "contador de energia no HUD"
+    ],
+    "ensino": "A cor dos inimigos e um contador no HUD mostram o estado da luta",
+    "ritmo": "tensão crescente, com pico no inimigo grande",
+    "prints": [],
+    "licao_echoes": "Inimigos corrompidos que brilham em cores quentes contra o azul da noite leem-se bem de longe, e isso serve para sinalizar a área doente."
+  },
+  {
+    "inicio": "05:20:40",
+    "fim": "05:22:00",
+    "area": "escadaria e rua escura da vila",
+    "tipo": "combate",
+    "resumo": "Continua a luta na escadaria com um inimigo grande e tentáculos de fogo, depois corre por uma rua escura da vila, ladeada de casas com lanternas fracas, enfrentando inimigos menores pelo caminho.",
+    "composicao": [
+      "Lanternas fracas em casas escuras indicam onde o caminho continua",
+      "Tábuas de madeira em diagonal guiam a corrida"
+    ],
+    "mecanica": [
+      "combate corpo a corpo",
+      "dash",
+      "contador de combo no HUD"
+    ],
+    "ensino": "O contador de combo no canto inferior direito cresce a cada golpe",
+    "ritmo": "tensão e movimento contínuo",
+    "prints": [],
+    "licao_echoes": "A rua de lanternas fracas em casas escuras pode mostrar a área doente, que se ilumina conforme o jogador avança."
+  },
+  {
+    "inicio": "05:22:00",
+    "fim": "05:23:20",
+    "area": "vila com entrega de correio do espírito e árvore de habilidades",
+    "tipo": "coleta",
+    "resumo": "Um aviso no canto diz Correio do espírito coletado, com a instrução de entregar na vila. Kena passa por uma barraca cercada de pequenas criaturas redondas. Depois, num momento de pausa, abre o menu de habilidades, que mostra a árvore de Kena e a de Rot, com o Martelo de Rot já desbloqueado e o nível de Rot em 24 de 30.",
+    "composicao": [
+      "Barraca em primeiro plano com panelas e cestos guia o olhar para a personagem",
+      "Pontes de madeira com corrimão marcam o caminho entre casas"
+    ],
+    "mecanica": [
+      "coleta de item de missão",
+      "entrega",
+      "menu de habilidades",
+      "evolução de habilidade"
+    ],
+    "ensino": "Um aviso curto no canto diz o que foi coletado e para onde levar; o menu mostra a habilidade desbloqueada com um pequeno vídeo de exemplo",
+    "ritmo": "alívio e recompensa; pausa para leitura de menu",
+    "prints": [
+      "prints/05-22-00_correio-do-espirito-coletado.jpg"
+    ],
+    "licao_echoes": "Um aviso curto de item coletado e um menu com um pequeno vídeo de exemplo ensinam a habilidade sem texto longo."
+  },
+  {
+    "inicio": "05:23:20",
+    "fim": "05:24:40",
+    "area": "floresta escura com ponte de madeira e clareira",
+    "tipo": "exploracao",
+    "resumo": "Depois de fechar o menu, atravessa uma ponte de madeira à noite, solta um objeto e segue por uma floresta escura. Em uma clareira, há pequenas criaturas redondas agrupadas perto de uma escada e de um altar de madeira. Mais adiante, uma parte da trilha sobe por um barranco de grama.",
+    "composicao": [
+      "Ponte de madeira com corrimão guia o olhar para a direita",
+      "Brilho azul da arma marca a personagem na penumbra",
+      "Escada e altar na clareira criam um ponto de atenção"
+    ],
+    "mecanica": [
+      "caminhada",
+      "soltar objeto",
+      "salto"
+    ],
+    "ensino": "A instrução na parte de baixo diz para soltar o objeto, sem menu",
+    "ritmo": "exploração calma com alguns sustos",
+    "prints": [
+      "prints/05-23-20_menu-de-habilidades.jpg"
+    ],
+    "licao_echoes": "Uma ponte de madeira com corrimão, sob luz fraca, pode guiar o olhar sem nenhum marcador."
+  },
+  {
+    "inicio": "05:24:40",
+    "fim": "05:26:00",
+    "area": "floresta com árvore morta corrompida",
+    "tipo": "combate",
+    "resumo": "Combate com inimigos de corpo teal que brilham, junto a uma árvore morta de galhos finos, com faíscas rosadas em explosões. Kena usa o martelo e recebe o contador de golpes no HUD. Ao final, aparece um inimigo grande de cor ciano.",
+    "composicao": [
+      "Árvore morta de galhos finos, em silhueta, marca a área doente",
+      "Faíscas rosadas contrastam com o azul da noite"
+    ],
+    "mecanica": [
+      "combate",
+      "martelo",
+      "esquiva"
+    ],
+    "ensino": "A cor das faíscas mostra onde o golpe atingiu",
+    "ritmo": "tensão alta em um combate curto",
+    "prints": [],
+    "licao_echoes": "A área doente pode ser lida pela silhueta de árvores secas, enquanto o combate ocorre com faíscas de cor contrastante."
+  },
+  {
+    "inicio": "05:26:00",
+    "fim": "05:26:40",
+    "area": "clareira com cristal azul e pequenas criaturas",
+    "tipo": "exploracao",
+    "resumo": "Corre por uma trilha de samambaias e chega a uma clareira vermelha com um cristal azul alto, em volta do qual se acumulam pequenas criaturas redondas. Logo depois, a personagem fica sobre uma plataforma de pedra com um símbolo circular entalhado.",
+    "composicao": [
+      "Cristal azul no centro é o foco do quadro, com brilho no fundo vermelho",
+      "Plataforma de pedra com símbolo circular aponta o próximo ponto de salto"
+    ],
+    "mecanica": [
+      "corrida",
+      "salto para plataforma",
+      "interação com cristal"
+    ],
+    "ensino": "O brilho do cristal diz que ali há algo a fazer, sem texto",
+    "ritmo": "tensão moderada com pausa no cristal",
+    "prints": [
+      "prints/05-26-20_cristal-azul-na-clareira.jpg"
+    ],
+    "licao_echoes": "Um cristal brilhante cercado de pequenas criaturas pode ser o ponto de cura do eco, com a clareira mudando de cor depois de purificada."
+  },
+  {
+    "inicio": "05:26:40",
+    "fim": "05:28:00",
+    "area": "rochas azuis com espíritos e inimigo grande",
+    "tipo": "combate",
+    "resumo": "Combate em uma beira de rochas azuis, com espíritos brilhantes e um inimigo grande em tom ciano. Kena alterna ataques e esquivas com o martelo, enquanto o contador de energia no HUD diminui.",
+    "composicao": [
+      "Rochas azuis em volta criam um círculo que prende o combate ao centro",
+      "Névoa clara ao fundo separa a luta do resto da floresta"
+    ],
+    "mecanica": [
+      "combate corpo a corpo",
+      "esquiva",
+      "martelo"
+    ],
+    "ensino": "Os espíritos azuis mostram quais inimigos ainda têm energia",
+    "ritmo": "tensão alta, sem pausa",
+    "prints": [],
+    "licao_echoes": "Rochas azuis em volta de uma arena pequena podem concentrar o combate sem muros artificiais."
+  },
+  {
+    "inicio": "05:28:00",
+    "fim": "05:29:20",
+    "area": "casa em ruínas com porta de luz e campo com cerca",
+    "tipo": "exploracao",
+    "resumo": "Entra em uma casa em ruínas com porta iluminada por um brilho ciano, passa por velas sobre uma mesa e surge num campo aberto com cerca de madeira. Um indicador de salvamento aparece no canto superior direito. Logo depois, um plano fechado de um personagem de manto mostra uma fala sobre o peso do tempo.",
+    "composicao": [
+      "Porta iluminada por brilho ciano centraliza o caminho dentro da casa",
+      "Cerca de madeira e névoa criam uma linha de profundidade no campo"
+    ],
+    "mecanica": [
+      "caminhada",
+      "salvamento automático",
+      "cena"
+    ],
+    "ensino": "O brilho ciano na porta sugere a passagem, e o indicador de salvamento aparece sem interromper a tela",
+    "ritmo": "transição calma com pausa de história",
+    "prints": [],
+    "licao_echoes": "Uma porta de luz dentro de uma casa em ruínas pode funcionar como passagem visual, sem marcador de missão."
+  },
+  {
+    "inicio": "05:29:20",
+    "fim": "05:30:40",
+    "area": "clareira com cristal azul e comandos na tela",
+    "tipo": "exploracao",
+    "resumo": "Em uma clareira na floresta, cristal azul brilhando no chão. A personagem usa o poder de Rot em cima de um objeto, com o comando Usar Rot aparecendo no canto inferior direito. Na tela também aparecem as ações Golpe e Espírito. Mais adiante, um santuário com altar vermelho em degraus.",
+    "composicao": [
+      "Cristal azul no chão atrai o olhar antes do altar",
+      "Lanternas em pares marcam os degraus do santuário"
+    ],
+    "mecanica": [
+      "usar poder Rot em objeto",
+      "golpe",
+      "invocação de espírito"
+    ],
+    "ensino": "Comando contextual na parte de baixo aparece só quando há algo para usar",
+    "ritmo": "exploração com pequenas pausas para interagir",
+    "prints": [],
+    "licao_echoes": "Um comando contextual que aparece só perto do objeto ensina a interação sem tutorial prolongado."
+  },
+  {
+    "inicio": "05:30:00",
+    "fim": "05:31:20",
+    "area": "santuário com escudo em bolha e combate com espíritos pálidos",
+    "tipo": "combate",
+    "resumo": "Um brilho roxo explode perto de uma pedra. Kena aparece dentro de uma bolha de escudo ciano, sob lanternas penduradas. Depois do escudo, surge um combate com espíritos pálidos e brilhantes de cada lado. Após a luta, há um brilho de objeto vermelho com o comando Soltar Objeto.",
+    "composicao": [
+      "Lanternas penduradas em tom quente criam um eixo de luz acima da personagem",
+      "Bolha ciano isola a personagem do cenário"
+    ],
+    "mecanica": [
+      "escudo",
+      "combate",
+      "soltar objeto"
+    ],
+    "ensino": "A bolha ciano mostra visualmente que a personagem está protegida",
+    "ritmo": "tensão e alívio alternados",
+    "prints": [],
+    "licao_echoes": "Uma bolha de proteção visível em torno da personagem serve de sinal de que o eco está protegendo o jogador."
+  },
+  {
+    "inicio": "05:31:20",
+    "fim": "05:33:00",
+    "area": "floresta escura com focos vermelhos de corrupção",
+    "tipo": "puzzle",
+    "resumo": "Caminha pela floresta escura entre focos vermelhos brilhantes no chão, parecidos com pequenas flores de corrupção. Em cada foco, o comando Usar Rot aparece em cima da personagem e um anel brilhante surge no chão. Em um dos focos, o comando Soltar Objeto aparece. Em 360p não dá para ver com certeza o que muda no foco depois do uso.",
+    "composicao": [
+      "Focos vermelhos brilhantes espalhados guiam a passagem",
+      "Anel brilhante no chão marca o ponto exato da interação",
+      "Árvores secas em silhueta dão escala à floresta"
+    ],
+    "mecanica": [
+      "usar poder Rot em foco de corrupção",
+      "soltar objeto",
+      "caminhada"
+    ],
+    "ensino": "Cada foco mostra a corrupção com cor vermelha e o comando aparece só ao chegar perto",
+    "ritmo": "exploração repetitiva com alívio a cada foco limpo",
+    "prints": [
+      "prints/05-31-40_anel-de-uso-rot.jpg"
+    ],
+    "licao_echoes": "Focos de corrupção que mudam de cor ao serem tocados pelo eco mostram a cura de cada ponto e dão ritmo ao caminho."
+  },
+  {
+    "inicio": "05:33:00",
+    "fim": "05:33:40",
+    "area": "casa escura com foco roxo e lanterna vermelha",
+    "tipo": "exploracao",
+    "resumo": "Caminha até um foco roxo brilhante na frente de uma casa escura. Aparece o comando Interagir na parte de baixo. Dentro da casa, uma lanterna vermelha acesa em meio a uma sala de madeira. Depois, a personagem se aproxima de uma névoa pesada.",
+    "composicao": [
+      "Foco roxo brilhante na frente da casa atrai o olhar",
+      "Lanterna vermelha dentro da casa mostra o único ponto de luz da cena",
+      "Névoa pesada ao fundo dá a ideia de limite"
+    ],
+    "mecanica": [
+      "interação com foco",
+      "caminhada"
+    ],
+    "ensino": "O comando Interagir aparece só ao chegar perto do foco",
+    "ritmo": "tensão crescente antes do chefe",
+    "prints": [],
+    "licao_echoes": "Uma única lanterna acesa dentro de uma casa escura pode servir de pista de que ali há algo a ser resolvido."
+  },
+  {
+    "inicio": "05:33:40",
+    "fim": "05:36:20",
+    "area": "arena de névoa rosa com segundo chefe de máscaras",
+    "tipo": "chefe",
+    "resumo": "Entra numa arena coberta de névoa rosa, com pilares de luz rosa que formam os limites da luta. O segundo chefe aparece com barra de vida no alto da tela, cercado por espíritos pálidos. A luta tem ondas de energia, ataques de esfera e pequenos espíritos que surgem do chão. Uma bolha protetora aparece em volta da personagem em um dos momentos, e o chefe lança um orbe laranja numa cena de transição.",
+    "composicao": [
+      "Pilares de luz rosa formam as bordas da arena e separam o espaço de luta do resto da floresta",
+      "Lanternas ao fundo mostram o ponto de retorno",
+      "Barra de vida no topo identifica o chefe"
+    ],
+    "mecanica": [
+      "esquiva",
+      "golpe em área",
+      "escudo em bolha",
+      "ataque em sequência de inimigos menores"
+    ],
+    "ensino": "Os pilares de luz delimitam a arena sem parede física",
+    "ritmo": "tensão alta com um intervalo de cena no meio da luta",
+    "prints": [
+      "prints/05-34-40_pilares-rosa-da-arena.jpg"
+    ],
+    "licao_echoes": "Limites da arena feitos de luz e não de parede deixam o cenário aberto e ainda marcam o espaço de luta."
+  },
+  {
+    "inicio": "05:36:40",
+    "fim": "05:37:20",
+    "area": "casa de templo com espíritos seguindo e conversa com ancião",
+    "tipo": "historia",
+    "resumo": "Chega a um templo com escadaria e um grupo de pequenas criaturas redondas que a seguem. Depois, conversa com o ancião em uma varanda de madeira. Uma legenda diz que ele se preocupava muito com o povo, e que perder tanta gente o levou a algo que a legenda, ilegível em 360p, completa.",
+    "composicao": [
+      "Escadaria central do templo leva o olhar para a porta",
+      "Pequenas criaturas agrupadas em volta da personagem mostram o seguimento"
+    ],
+    "mecanica": [
+      "diálogo",
+      "caminhada"
+    ],
+    "ensino": "Legenda curta de uma linha, sem caixa de diálogo",
+    "ritmo": "alívio e contemplação depois da luta",
+    "prints": [],
+    "licao_echoes": "Depois de um chefe, o ancião em uma varanda de templo pode fazer o papel de quem explica o que aconteceu, sem cortar o clima."
+  },
+  {
+    "inicio": "05:37:20",
+    "fim": "05:38:00",
+    "area": "trilha de grama até a cachoeira com portão roxo",
+    "tipo": "travessia",
+    "resumo": "Corre por uma trilha de grama entre árvores e um poste de madeira. Depois, chega a uma cachoeira de pedra com um portão roxo brilhante ao lado de uma escadaria.",
+    "composicao": [
+      "Poste de madeira ao fundo marca a direção da corrida",
+      "Cachoeira em tom claro contrasta com a vegetação escura e atrai o olhar",
+      "Portão roxo brilhante indica o próximo ponto de interesse"
+    ],
+    "mecanica": [
+      "corrida",
+      "salto"
+    ],
+    "ensino": "Sem texto: o portão roxo é o destino visível",
+    "ritmo": "transição e alívio",
+    "prints": [],
+    "licao_echoes": "Uma cachoeira com um portão de luz ao lado mostra o próximo destino sem marcador."
+  },
+  {
+    "inicio": "05:38:00",
+    "fim": "05:38:40",
+    "area": "ponte noturna com inimigos vermelhos",
+    "tipo": "combate",
+    "resumo": "Passa por uma ruína com lanterna de pedra e sinal dourado, depois entra numa ponte de madeira à noite, onde inimigos vermelhos atacam. A personagem usa lâmina azul e golpes de energia vermelha.",
+    "composicao": [
+      "Lanterna de pedra com sinal dourado guia a entrada na ponte",
+      "Ponte de madeira em diagonal leva o combate para o fundo"
+    ],
+    "mecanica": [
+      "combate",
+      "golpe em energia",
+      "esquiva"
+    ],
+    "ensino": "A cor vermelha dos inimigos contrasta com o azul da personagem",
+    "ritmo": "tensão de combate curto",
+    "prints": [],
+    "licao_echoes": "Inimigos de cor quente em uma ponte azul fria facilitam a leitura do combate."
+  },
+  {
+    "inicio": "05:39:00",
+    "fim": "05:40:20",
+    "area": "doca de madeira sobre a água e vila com árvore corrompida",
+    "tipo": "combate",
+    "resumo": "Luta numa doca de madeira com inimigos que aparecem dos lados. Depois, a câmera mostra a vila inteira sobre a água, com pontes, uma árvore com crescimento rosado e pequenas criaturas agrupadas nos cantos. Uma tela escura marca uma passagem antes de a personagem seguir por outra doca em direção a uma cachoeira.",
+    "composicao": [
+      "Vista ampla da vila sobre a água mostra o mapa do lugar",
+      "Crescimento rosado na árvore destaca a área doente",
+      "Cachoeira ao fundo marca o próximo destino"
+    ],
+    "mecanica": [
+      "combate corpo a corpo",
+      "contador de combo no HUD",
+      "caminhada"
+    ],
+    "ensino": "A vista ampla mostra o caminho sem nenhum marcador",
+    "ritmo": "combate curto, depois um momento de vista ampla que reduz a tensão",
+    "prints": [],
+    "licao_echoes": "Uma vista ampla da vila sobre a água, com a área doente em rosa, mostra ao jogador o que ele precisa curar."
+  },
+  {
+    "inicio": "05:40:20",
+    "fim": "05:41:40",
+    "area": "desafio cronometrado com baú amaldiçoado",
+    "tipo": "combate",
+    "resumo": "Caminha por uma passarela de madeira e, ao chegar a um ponto, aparece um desafio: Baú amaldiçoado, com a regra de derrotar todos os inimigos antes do tempo acabar. Um cronômetro e um contador de inimigos ficam no topo. A personagem usa o arco de Rot e faíscas aparecem a cada golpe. Ao fim, entra numa bolha ciano em volta da personagem sobre a ponte.",
+    "composicao": [
+      "Cronômetro e contador no topo da tela mostram a pressão sem tomar a imagem",
+      "Passarela de madeira com lanternas guia a corrida"
+    ],
+    "mecanica": [
+      "desafio cronometrado",
+      "arco de Rot",
+      "contador de inimigos",
+      "escudo em bolha"
+    ],
+    "ensino": "A regra do desafio fica escrita em uma linha pequena no canto, ao lado do ícone do baú",
+    "ritmo": "pressão de tempo, com alívio ao terminar",
+    "prints": [
+      "prints/05-40-40_desafio-com-cronometro.jpg"
+    ],
+    "licao_echoes": "Um desafio opcional com cronômetro pequeno no topo, com a regra escrita ao lado do ícone, dá tensão sem interromper a exploração."
+  },
+  {
+    "inicio": "05:41:40",
+    "fim": "05:43:20",
+    "area": "pontes com lanternas e portão roxo",
+    "tipo": "travessia",
+    "resumo": "Atravessa uma ponte de madeira com lanternas de pedra, num escudo azul. Depois, cruza outra ponte até um portão roxo brilhante, com a vista de um pavilhão em forma de torii no horizonte.",
+    "composicao": [
+      "Lanternas de pedra acesas ao longo da ponte marcam o trajeto",
+      "Portão roxo brilhante cria um ponto de chegada na margem",
+      "Pavilhão em forma de torii ao fundo, sobre uma plataforma circular, é o próximo destino"
+    ],
+    "mecanica": [
+      "caminhada",
+      "escudo em bolha"
+    ],
+    "ensino": "Sem texto: lanternas e o portão roxo indicam o caminho",
+    "ritmo": "transição calma com a vista do destino",
+    "prints": [],
+    "licao_echoes": "Lanternas ao longo da ponte e um pavilhão no horizonte podem mostrar o próximo sino sem texto."
+  },
+  {
+    "inicio": "05:43:20",
+    "fim": "05:44:40",
+    "area": "floresta chuvosa com lanterna de pedra e árvores corrompidas",
+    "tipo": "exploracao",
+    "resumo": "Atravessa uma clareira chuvosa, passa por uma lanterna de pedra grande e acesa, e entra numa área com árvores secas e um pilar de pedra entalhado. Mariposas amarelas voam em volta, e a personagem atira flechas de Rot em uma pedra escura.",
+    "composicao": [
+      "Lanterna de pedra grande e acesa é a única fonte de luz no meio da chuva",
+      "Árvores secas em silhueta criam profundidade",
+      "Pilar de pedra entalhado emerge da névoa"
+    ],
+    "mecanica": [
+      "caminhada",
+      "arco de Rot",
+      "exploração"
+    ],
+    "ensino": "Mariposas amarelas voando guiam o olhar para o próximo ponto",
+    "ritmo": "exploração silenciosa com tensão leve",
+    "prints": [],
+    "licao_echoes": "Uma lanterna grande e acesa no meio da chuva pode ser o ponto de referência da área, como o farol visto de longe."
+  },
+  {
+    "inicio": "05:44:40",
+    "fim": "05:46:20",
+    "area": "praça de pedra com raízes corrompidas",
+    "tipo": "combate",
+    "resumo": "Desce por uma passagem de pedra escura e entra numa praça com raízes espinhosas e brilhos vermelhos. Usa um escudo azul em volta da personagem no início, depois luta contra as raízes com golpes de martelo e flechas. Vermelhos e rosados marcam as partes perigosas do cenário.",
+    "composicao": [
+      "Brilhos vermelhos nas raízes destacam os pontos perigosos",
+      "Pedras do chão em perspectiva levam o olhar até o fundo da praça",
+      "Escudo azul em volta da personagem separa o corpo do resto do quadro"
+    ],
+    "mecanica": [
+      "combate corpo a corpo",
+      "arco",
+      "escudo em bolha",
+      "contador de combo"
+    ],
+    "ensino": "Os brilhos vermelhos nas raízes mostram onde o perigo está, sem tutorial",
+    "ritmo": "tensão alta em combate contínuo",
+    "prints": [],
+    "licao_echoes": "Brilhos vermelhos em raízes espinhosas ensinam a evitar o perigo sem texto, o que ajuda o eco a ser lido de longe."
+  },
+  {
+    "inicio": "05:46:20",
+    "fim": "05:47:20",
+    "area": "vale enevoado com escalada em rocha",
+    "tipo": "travessia",
+    "resumo": "Atravessa um vale envolto em névoa, onde ao longe há uma construção em ruínas com flashes rosados. Depois, escala uma parede de rocha, com o comando Soltar Objeto aparecendo na parte de baixo.",
+    "composicao": [
+      "Névoa separa o primeiro plano do fundo e cria profundidade",
+      "Flashes rosados na construção ao longe dão um destino visível",
+      "Rocha inclinada leva o olhar à borda do penhasco"
+    ],
+    "mecanica": [
+      "escalada",
+      "soltar objeto",
+      "caminhada"
+    ],
+    "ensino": "O comando Soltar Objeto aparece só quando há algo a ser solto",
+    "ritmo": "exploração com ascensão e pequena pausa",
+    "prints": [],
+    "licao_echoes": "Uma construção distante com flashes de luz em meio à névoa pode ser o destino a ser alcançado, sem marcador."
+  },
+  {
+    "inicio": "05:47:20",
+    "fim": "05:48:40",
+    "area": "beirada de penhasco com pequenas criaturas e lanterna",
+    "tipo": "exploracao",
+    "resumo": "Chega à beirada de um penhasco, onde pequenas criaturas redondas se juntam em volta da personagem. Uma lanterna de pedra acesa fica ao lado. Pouco depois, aparece uma esfera de luz sobre a água, com brilhos brancos que se espalham.",
+    "composicao": [
+      "Lanterna de pedra acesa no canto cria um ponto de referência",
+      "Esfera de luz sobre a água é o ponto focal do quadro",
+      "Criaturas agrupadas em primeiro plano preenchem o espaço e dão escala"
+    ],
+    "mecanica": [
+      "caminhada",
+      "acompanhamento de criaturas",
+      "ataque à distância"
+    ],
+    "ensino": "As criaturas se juntam em volta da personagem sem texto",
+    "ritmo": "pausa calma com ponto de atenção",
+    "prints": [],
+    "licao_echoes": "Pequenas criaturas que se juntam em volta do jogador podem ser o eco visual de quem o acompanha, sem precisar de diálogo."
+  },
+  {
+    "inicio": "05:48:40",
+    "fim": "05:49:40",
+    "area": "píer de madeira com pilares quebrados e orbe roxo",
+    "tipo": "exploracao",
+    "resumo": "Corre sobre um píer de madeira com pilares quebrados. Um orbe roxo de energia flutua à frente, e o comando Usar Rot aparece no canto inferior direito. Um pilar de madeira surge no horizonte.",
+    "composicao": [
+      "Pilares quebrados em linha guiam o olhar para um ponto de luz",
+      "Orbe roxo é o alvo visual do caminho"
+    ],
+    "mecanica": [
+      "corrida",
+      "usar poder Rot em orbe"
+    ],
+    "ensino": "O orbe roxo chama a atenção e o comando aparece só ao chegar perto",
+    "ritmo": "exploração ativa com chamada visual",
+    "prints": [],
+    "licao_echoes": "Um orbe de luz que flutua à frente pode servir de chamariz, com o comando de uso aparecendo só quando o jogador se aproxima."
+  },
+  {
+    "inicio": "05:49:40",
+    "fim": "05:50:00",
+    "area": "cena com figura pálida e árvore de flores rosadas",
+    "tipo": "historia",
+    "resumo": "Uma cena curta com uma figura pálida de contorno brilhante em primeiro plano, diante de uma árvore de flores rosadas e de uma escada de madeira. Corte seco para a luta.",
+    "composicao": [
+      "Flores rosadas no fundo contrastam com a figura pálida",
+      "Escada de madeira em diagonal leva o olhar para a luta"
+    ],
+    "mecanica": [
+      "nenhuma (cena)"
+    ],
+    "ensino": "Sem texto",
+    "ritmo": "respiro breve antes do chefe",
+    "prints": [],
+    "licao_echoes": "Uma imagem de respiro antes de um chefe, com flores de cor viva, cria contraste com a tensão que vem depois."
+  },
+  {
+    "inicio": "05:50:00",
+    "fim": "05:50:40",
+    "area": "início da luta com chefe pálido em arena de madeira",
+    "tipo": "chefe",
+    "resumo": "Entra na luta com um chefe pálido e brilhante, com barra de vida no topo da tela (nome ilegível em 360p). A arena tem tábuas de madeira, névoa e uma lua rosada. Kena alterna golpes e esquivas, e o chefe usa lâminas e ondas de energia.",
+    "composicao": [
+      "Lua rosada ao fundo cria um ponto focal acima da arena",
+      "Barra de vida no topo identifica o inimigo",
+      "Tábuas de madeira em perspectiva dão espaço para esquiva"
+    ],
+    "mecanica": [
+      "esquiva",
+      "golpe corpo a corpo",
+      "barra de vida do chefe"
+    ],
+    "ensino": "A barra de vida no topo informa o progresso sem tela extra",
+    "ritmo": "tensão alta, início de chefe",
+    "prints": [],
+    "licao_echoes": "Uma lua rosada ao fundo da arena pode ser o sinal visual que marca a fase de um chefe, como o eco que muda a luz do céu."
+  },
+  {
+    "inicio": "05:50:40",
+    "fim": "05:51:40",
+    "area": "arena de madeira com chefe guerreiro em duas fases",
+    "tipo": "chefe",
+    "resumo": "Continua a luta contra o chefe pálido, que tem uma lança longa e uma esfera de energia rosa que vem em linha reta. A personagem esquiva, e o chefe usa um golpe em leque com lâmina azul. Em um momento, o chefe fica coberto por névoa azul e muda de postura, numa virada de fase.",
+    "composicao": [
+      "Esfera rosa em linha reta cria uma linha de perigo visível",
+      "Névoa azul sobre o chefe marca a virada de fase",
+      "Tábuas de madeira em perspectiva dão espaço para a esquiva"
+    ],
+    "mecanica": [
+      "esquiva",
+      "golpe corpo a corpo",
+      "disparo de arco",
+      "virada de fase"
+    ],
+    "ensino": "A linha rosa do ataque mostra a direção antes do golpe",
+    "ritmo": "tensão alta com virada de fase",
+    "prints": [],
+    "licao_echoes": "Uma linha de luz rosa mostrando a trajetória do ataque antes do golpe ensina o jogador a ler o chefe com calma."
+  },
+  {
+    "inicio": "05:51:40",
+    "fim": "05:52:20",
+    "area": "fim do chefe e relíquia dourada",
+    "tipo": "historia",
+    "resumo": "Depois da luta, uma cena mostra uma mão com um objeto dourado brilhante, com fios de luz que se espalham. Logo após, o jogo corta para o mapa.",
+    "composicao": [
+      "Objeto dourado em primeiro plano é o foco da cena",
+      "Mão ao redor dá escala ao objeto"
+    ],
+    "mecanica": [
+      "nenhuma (cena)",
+      "recebimento de relíquia"
+    ],
+    "ensino": "Sem texto: o brilho dourado indica algo importante",
+    "ritmo": "recompensa e pausa",
+    "prints": [],
+    "licao_echoes": "Uma relíquia dourada entregue numa cena curta pode marcar o fim de um chefe sem texto."
+  },
+  {
+    "inicio": "05:52:20",
+    "fim": "05:53:00",
+    "area": "mapa com lista de colecionáveis da vila",
+    "tipo": "coleta",
+    "resumo": "Abre o mapa, que mostra a área com a mancha escura ainda presente. Um painel na direita lista os colecionáveis da vila: rot, chapéus, santuário de flores, correios do espírito e baús amaldiçoados, com os contadores por categoria. A barra de topo mostra três contadores. Um aviso na parte de baixo mostra as opções de Teletransporte e Fechar.",
+    "composicao": [
+      "Mancha escura no mapa é a área doente, visível mesmo sem legenda",
+      "Painel lateral com lista é o único ponto de texto do mapa"
+    ],
+    "mecanica": [
+      "mapa",
+      "lista de colecionáveis",
+      "teletransporte"
+    ],
+    "ensino": "O painel lateral com contadores por categoria mostra o que falta sem tutorial",
+    "ritmo": "pausa de organização",
+    "prints": [
+      "prints/05-52-20_mapa-com-lista-de-colecionaveis.jpg"
+    ],
+    "licao_echoes": "Um mapa com uma lista curta de contadores por categoria mostra ao jogador o que ainda falta na ilha, sem texto de tutorial."
+  },
+  {
+    "inicio": "05:53:00",
+    "fim": "05:53:40",
+    "area": "vila à beira do lago com ancião",
+    "tipo": "hub",
+    "resumo": "Anda pelo gramado de uma vila com o ancião, depois corre por uma trilha de madeira até um lago com casas e lanternas. Um aviso de salvamento aparece no canto superior direito.",
+    "composicao": [
+      "Lanternas acesas ao longo do lago mostram a direção",
+      "Trilha de madeira leva o olhar para a vila ao fundo"
+    ],
+    "mecanica": [
+      "caminhada",
+      "conversa",
+      "salvamento automático"
+    ],
+    "ensino": "Sem texto: as lanternas do lago guiam o caminho",
+    "ritmo": "alívio, com o retorno à vila",
+    "prints": [],
+    "licao_echoes": "Lanternas acesas ao longo do lago, na direção da vila, mostram o caminho de volta depois de uma luta."
+  },
+  {
+    "inicio": "05:53:40",
+    "fim": "05:55:00",
+    "area": "mata escura com inimigos vermelhos e pedras",
+    "tipo": "combate",
+    "resumo": "Entra numa mata escura, cheia de pedras, em que inimigos vermelhos atacam em grupo. A personagem usa o arco e o cajado, e o contador de combo cresce no HUD. Salva o progresso ao final, com o aviso de salvamento.",
+    "composicao": [
+      "Pedras grandes em primeiro plano separam caminhos",
+      "Inimigos vermelhos em meio ao verde escuro destacam o perigo"
+    ],
+    "mecanica": [
+      "combate corpo a corpo",
+      "arco",
+      "contador de combo",
+      "salvamento"
+    ],
+    "ensino": "A cor vermelha dos inimigos contrasta com o fundo verde escuro",
+    "ritmo": "tensão média em combate contínuo",
+    "prints": [],
+    "licao_echoes": "Inimigos de cor quente numa mata verde escura são fáceis de ler e marcam áreas que precisam de cura."
+  },
+  {
+    "inicio": "05:55:00",
+    "fim": "05:55:40",
+    "area": "corredor de névoa rosa com trilha de pétalas",
+    "tipo": "exploracao",
+    "resumo": "Entra num corredor de névoa rosa, com uma trilha de pétalas brilhantes no chão. As pétalas formam uma linha contínua que leva o olhar e a personagem para o fundo da floresta.",
+    "composicao": [
+      "Trilha de pétalas brilhantes no chão é a guia principal do caminho",
+      "Névoa rosa ao redor tira a distração das laterais e dá destaque à linha",
+      "Tronco escuro em silhueta ao fundo mostra a profundidade"
+    ],
+    "mecanica": [
+      "caminhada",
+      "seguir a trilha"
+    ],
+    "ensino": "A trilha de pétalas indica o caminho sem texto, e o jogador a segue sem perceber",
+    "ritmo": "tensão suave, com destaque para o caminho",
+    "prints": [
+      "prints/05-55-20_trilha-de-petalas-na-nevoa.jpg"
+    ],
+    "licao_echoes": "Uma linha de luz no chão que atravessa uma névoa colorida pode ser a trilha do eco, lida mesmo quando o cenário está carregado."
+  },
+  {
+    "inicio": "05:55:40",
+    "fim": "05:56:40",
+    "area": "clareira com criaturas agrupadas e combate com brotos",
+    "tipo": "combate",
+    "resumo": "Em uma clareira, pequenas criaturas se juntam em volta de Kena. Logo depois, um combate contra inimigos pálidos e um broto verde no chão. Os comandos Golpe, Girar e Soltar aparecem na tela.",
+    "composicao": [
+      "Criaturas agrupadas em volta de Kena criam ponto focal",
+      "Broto verde no meio da clareira é o alvo visível da luta",
+      "Feixes de brilho cortam o quadro e marcam os golpes"
+    ],
+    "mecanica": [
+      "combate",
+      "golpe",
+      "girar",
+      "soltar objeto"
+    ],
+    "ensino": "Os comandos aparecem no canto inferior e somem quando não são úteis",
+    "ritmo": "tensão e ação, com pouca pausa",
+    "prints": [],
+    "licao_echoes": "Um broto verde que brilha no meio de uma clareira corrompida pode mostrar o ponto de cura a ser alcançado."
+  },
+  {
+    "inicio": "05:56:40",
+    "fim": "05:57:40",
+    "area": "bosque com raízes azul-claras e marcas rosadas no chão",
+    "tipo": "combate",
+    "resumo": "Luta perto de uma formação de raízes azul-claras que brilham ao ser atingidas. Depois, a personagem corre por um gramado do bosque e encontra no chão marcas rosadas, que pegam em volta de alguns troncos.",
+    "composicao": [
+      "Raízes azul-claras contrastam com o verde do bosque",
+      "Marcas rosadas no chão marcam o perigo e a área doente"
+    ],
+    "mecanica": [
+      "combate corpo a corpo",
+      "contador de combo",
+      "esquiva"
+    ],
+    "ensino": "A cor azul das raízes mostra onde atingir",
+    "ritmo": "tensão média com ação contínua",
+    "prints": [],
+    "licao_echoes": "Uma formação que brilha azul quando é atingida mostra onde golpear, sem texto."
+  },
+  {
+    "inicio": "05:57:40",
+    "fim": "05:58:20",
+    "area": "bosque com lago e lanternas de pedra",
+    "tipo": "exploracao",
+    "resumo": "Caminha por um bosque escuro até um lago pequeno cercado de lanternas de pedra. Uma trilha de pedras chatas atravessa a água e leva para o próximo ponto.",
+    "composicao": [
+      "Trilha de pedras chatas atravessa a água e leva o olhar",
+      "Lanternas de pedra nas margens formam um caminho de luz",
+      "Troncos altos dão escala ao bosque"
+    ],
+    "mecanica": [
+      "caminhada",
+      "salto em pedras"
+    ],
+    "ensino": "A trilha de pedras chatas é clara o suficiente para ser seguida sem texto",
+    "ritmo": "exploração calma antes do chefe",
+    "prints": [],
+    "licao_echoes": "Lanternas de pedra formam um caminho de luz até a próxima ponte, sem marcador de missão."
+  },
+  {
+    "inicio": "05:58:20",
+    "fim": "06:01:40",
+    "area": "clareira chuvosa com chefe caçador",
+    "tipo": "chefe",
+    "resumo": "Um chefe de cor magenta e silhueta de caçador aparece no ar, sob chuva, com garras longas. Na luta, ele dispara lanças rosadas e cria explosões de partículas. Kena usa uma bolha ciano para se proteger em um dos momentos, e ataca com arco e lâmina. A barra de vida no topo tem o título Caçador.",
+    "composicao": [
+      "Chefe em silhueta magenta contra o céu azul-cinza cria forte contraste",
+      "Chuva em diagonal dá movimento ao quadro",
+      "Lanternas ao fundo marcam o limite da clareira"
+    ],
+    "mecanica": [
+      "esquiva",
+      "escudo em bolha",
+      "arco",
+      "golpe corpo a corpo",
+      "disparo de lança"
+    ],
+    "ensino": "O brilho magenta antes do golpe avisa o jogador da direção do ataque",
+    "ritmo": "tensão alta em luta longa, com uma pausa de escudo no meio",
+    "prints": [
+      "prints/05-58-40_chefe-cacador-com-bolha.jpg"
+    ],
+    "licao_echoes": "Um chefe de silhueta forte contra o céu claro é fácil de ler de longe; o brilho antes do golpe ensina quando agir."
+  },
+  {
+    "inicio": "06:02:00",
+    "fim": "06:02:40",
+    "area": "corredor de chuva e cena com criatura",
+    "tipo": "historia",
+    "resumo": "Um close de uma criatura de garras escuras com olho rosado, depois um corredor escuro sob chuva com pequenas luzes laranja ao fundo. A personagem entra num cenário de pedras e árvores coberto de cogumelos roxos.",
+    "composicao": [
+      "Corredor escuro leva o olhar para o fundo com pequenas luzes laranja",
+      "Pedras entalhadas em primeiro plano dão textura e sinalizam que se entrou em outro lugar"
+    ],
+    "mecanica": [
+      "nenhuma (cena)",
+      "caminhada"
+    ],
+    "ensino": "Sem texto: a mudança de cenário é percebida pela cor",
+    "ritmo": "respiro e tensão baixa após o chefe",
+    "prints": [],
+    "licao_echoes": "Uma mudança de cor no corredor, de escuro para roxo, pode marcar a entrada num lugar diferente sem texto."
+  },
+  {
+    "inicio": "06:02:40",
+    "fim": "06:03:40",
+    "area": "clareira de cogumelos roxos com ancião e relatos antigos",
+    "tipo": "historia",
+    "resumo": "Corre por uma clareira com cogumelos roxos e pedras entalhadas. O ancião conta, com legenda curta na parte de baixo, que os ensinamentos dos antigos servem para que as gerações futuras entendam o equilíbrio da natureza. Moradores e pequenas criaturas se juntam em volta.",
+    "composicao": [
+      "Cogumelos roxos em primeiro plano formam uma linha de cor que leva ao ancião",
+      "Pedras entalhadas ao redor dão a ideia de lugar antigo",
+      "Criaturas agrupadas em volta da personagem"
+    ],
+    "mecanica": [
+      "caminhada",
+      "diálogo"
+    ],
+    "ensino": "Legenda de uma linha, na parte de baixo",
+    "ritmo": "contemplação e transição para o chefe",
+    "prints": [],
+    "licao_echoes": "Cogumelos ou flores de cor forte alinhados em uma clareira podem ser a guia da passagem para o ancião, sem texto de marcador."
+  },
+  {
+    "inicio": "06:03:40",
+    "fim": "06:04:40",
+    "area": "portal rúnico azul e cenas de confronto",
+    "tipo": "historia",
+    "resumo": "Um portal azul com anéis rúnicos brilha em meio à escuridão. Em seguida, cortes rápidos: um close da personagem com um fogo laranja ao lado, uma silhueta encapuzada numa sala de gelo, e um close da personagem olhando para frente. Depois, ela caminha por uma arena escura em direção a uma torre de luz ao longe.",
+    "composicao": [
+      "Portal azul centralizado com anéis dourados dá destaque ao ponto de passagem",
+      "Fogo laranja ao lado do rosto cria contraste com o azul",
+      "Torre de luz ao longe é o destino visível da arena"
+    ],
+    "mecanica": [
+      "nenhuma (cena)",
+      "caminhada"
+    ],
+    "ensino": "Sem texto: o portal e a torre indicam o caminho",
+    "ritmo": "tensão crescente antes do chefe",
+    "prints": [],
+    "licao_echoes": "Um portal de luz com anéis que aparece no escuro pode ser a passagem para a próxima ilha, sem texto."
+  },
+  {
+    "inicio": "06:04:40",
+    "fim": "06:06:40",
+    "area": "arena de gelo com chefe totem corrompido",
+    "tipo": "chefe",
+    "resumo": "Caminha até uma arena de gelo com tochas e pedras altas, onde o chefe totem corrompido aparece com barra de vida no topo. Kena alterna esquivas e golpes de lâmina azul. O chefe lança ondas de energia branca e roxa, com flashes de partículas. Em um momento, uma parede de fogo laranja sobe da pedra, numa virada de fase.",
+    "composicao": [
+      "Tochas nas bordas da arena marcam os limites",
+      "Pedras de gelo altas formam colunas que dividem o espaço de luta",
+      "Parede de fogo laranja cria uma linha de perigo visível"
+    ],
+    "mecanica": [
+      "esquiva",
+      "golpe corpo a corpo",
+      "virada de fase",
+      "onda de energia"
+    ],
+    "ensino": "A parede de fogo laranja mostra onde não ficar antes do golpe",
+    "ritmo": "tensão alta com virada de fase",
+    "prints": [],
+    "licao_echoes": "Colunas de gelo que dividem a arena funcionam como cobertura e como sinal dos limites da luta."
+  },
+  {
+    "inicio": "06:06:40",
+    "fim": "06:07:40",
+    "area": "virada de fase do chefe chifrudo",
+    "tipo": "historia",
+    "resumo": "Após a virada de fase, corta para um close de um chefe com cabeça de madeira chifruda e olhos brilhantes, com a legenda, em tradução livre, de que ele já enfrentou isso antes. Depois, corta para uma fase de ataques com faíscas laranja e rastros de luz sobre gelo.",
+    "composicao": [
+      "Close do chefe com chifres preenche o quadro e transmite ameaça",
+      "Rastros de luz laranja sobre o gelo mostram a direção dos ataques"
+    ],
+    "mecanica": [
+      "nenhuma (cena)",
+      "esquiva"
+    ],
+    "ensino": "A legenda curta reforça a ameaça sem tutorial",
+    "ritmo": "tensão alta com corte para cena",
+    "prints": [],
+    "licao_echoes": "Um close de chefe antes da fase decisiva, com uma só frase, cria um momento de tensão sem parar o ritmo."
+  },
+  {
+    "inicio": "06:07:40",
+    "fim": "06:08:40",
+    "area": "caminho de neve até o santuário da montanha",
+    "tipo": "travessia",
+    "resumo": "Após a luta, anda sobre uma planície nevada com um cartão de título do local na tela. Segue por um caminho de neve entre árvores secas, em direção a uma luz azul que sai do alto, com pedras flutuando no ar. Em seguida, aparece o chefe chifrudo em close.",
+    "composicao": [
+      "Luz azul no alto da trilha puxa o olhar para o destino",
+      "Pedras flutuando no ar criam movimento e marcam a passagem de um lugar a outro",
+      "Árvores secas nas laterais formam moldura"
+    ],
+    "mecanica": [
+      "caminhada",
+      "cartão de título de local"
+    ],
+    "ensino": "O cartão de título aparece sozinho, sem tutorial, e some em seguida",
+    "ritmo": "transição calma com esperança depois da luta",
+    "prints": [],
+    "licao_echoes": "Um cartão de título que aparece ao entrar numa área nova ajuda a orientar sem interromper a exploração."
+  },
+  {
+    "inicio": "06:09:00",
+    "fim": "06:12:00",
+    "area": "névoa avermelhada com o deus corrompido, fase de estilhaços",
+    "tipo": "chefe",
+    "resumo": "Luta final contra um grande ser corrompido, de cor vermelha escura e com um núcleo rosado brilhante no peito. A barra de vida fica no topo. Estilhaços vermelhos caem do céu e se espalham pelo chão em brasas. Kena alterna lança e golpes de energia branca, esquivando de rajadas e de um rastro vermelho no chão. Uma legenda pequena, Pular, aparece para cenas.",
+    "composicao": [
+      "Núcleo rosado no peito do chefe é o ponto de atenção",
+      "Estilhaços vermelhos no ar criam uma camada de perigo acima da personagem",
+      "Névoa cinza-avermelhada apaga o fundo e concentra o olhar na luta"
+    ],
+    "mecanica": [
+      "esquiva",
+      "golpe com lança",
+      "golpe de energia",
+      "pular cena"
+    ],
+    "ensino": "Os estilhaços caem em padrão visível antes de cada rajada",
+    "ritmo": "tensão alta e contínua, com pico de rajadas",
+    "prints": [],
+    "licao_echoes": "Estilhaços que caem em padrão visível antes da rajada ensinam o jogador a se mover e a não correr no escuro."
+  },
+  {
+    "inicio": "06:12:00",
+    "fim": "06:14:40",
+    "area": "portão de torii em névoa roxa e plataformas de pedra flutuantes",
+    "tipo": "chefe",
+    "resumo": "Segunda fase: a personagem entra num círculo luminoso sob um portão de torii, em névoa roxa. Um espírito ciano de corpo fluido aparece e ataca. O chefe volta em forma de tronco retorcido, de vermelho e cinza. Depois, a luta passa para pedras flutuantes sobre o vazio, com um corte de lâmina azul e um ataque final em que o chefe se agacha e avança.",
+    "composicao": [
+      "Portão de torii em silhueta cria um ponto focal ao fundo",
+      "Círculo luminoso no chão sob a personagem marca o momento de agir",
+      "Pedras flutuantes no vazio criam plataformas de combate"
+    ],
+    "mecanica": [
+      "esquiva",
+      "golpe de lâmina",
+      "salto entre plataformas",
+      "uso de halo"
+    ],
+    "ensino": "O círculo luminoso sob a personagem indica onde ela está protegida ou pronta para agir",
+    "ritmo": "tensão crescente, com a virada para plataformas",
+    "prints": [],
+    "licao_echoes": "Plataformas de pedra que flutuam sobre o vazio dão ao chefe final um campo de luta diferente do da primeira fase, sem mudar o controle."
+  },
+  {
+    "inicio": "06:15:00",
+    "fim": "06:17:40",
+    "area": "névoa com fragmentos do chefe e aparição espectral",
+    "tipo": "chefe",
+    "resumo": "A personagem entra num círculo de pó dourado sob um portão de torii, que brilha e marca o momento de virada. Depois, o chefe aparece como uma massa vermelha caída e com fogo. Blocos vermelhos se soltam dele e flutuam pela arena. Uma figura espectral ciano surge ao lado dela e luta junto; em 360p não dá para saber com certeza quem é. Por fim, o chefe reaparece no fundo, com brilho rosa e estilhaços sobre a água.",
+    "composicao": [
+      "Círculo de pó dourado no chão cria um ponto de cura ou virada",
+      "Massa vermelha do chefe no fundo cria o ponto focal do quadro",
+      "Reflexos da água no chão dão profundidade e ajudam a ver o movimento"
+    ],
+    "mecanica": [
+      "esquiva",
+      "golpe corpo a corpo",
+      "aliado espectral",
+      "virada de fase"
+    ],
+    "ensino": "O círculo dourado sob o portão mostra onde a virada acontece, sem texto",
+    "ritmo": "tensão crescente, com alívio pelo aliado espectral",
+    "prints": [],
+    "licao_echoes": "Uma figura espectral aliada que luta ao lado do jogador, como o eco, pode dar sensação de parceria no chefe final."
+  },
+  {
+    "inicio": "06:18:00",
+    "fim": "06:20:40",
+    "area": "cena de história na aldeia com velas e o homem de cajado",
+    "tipo": "historia",
+    "resumo": "Cenas longas sobre o passado: uma névoa azul com figuras ao longe, a personagem de olhar triste com uma criatura pequena no ombro, um caminho de floresta até um santuário iluminado, e uma sala de velas com oferendas e criaturas. O ancião e um homem barbado conversam, e a legenda diz que a casa estava desmoronando e que o povo buscava respostas. Depois, um corpo deitado, com velas, e a fala de que a presença e a fome fazem parte de um ciclo natural. Termina com o homem barbado segurando um cajado de luz rosada.",
+    "composicao": [
+      "Velas em grupo na sala criam luz quente e guiam o olhar para as oferendas",
+      "Caminho de floresta até o santuário leva o olhar à luz azul",
+      "Rosto do homem barbado iluminado pelo cajado rosado destaca a ameaça"
+    ],
+    "mecanica": [
+      "nenhuma (cena)"
+    ],
+    "ensino": "Legendas de uma linha, sem caixa de diálogo",
+    "ritmo": "contemplação e tensão de história",
+    "prints": [],
+    "licao_echoes": "Uma sala de velas com oferendas pode contar a história de uma aldeia doente sem diálogo longo, deixando o cenário falar."
+  },
+  {
+    "inicio": "06:21:00",
+    "fim": "06:23:40",
+    "area": "lembranças de inverno, neve e aldeia azul",
+    "tipo": "historia",
+    "resumo": "Sequência de lembranças: uma figura rosada atacando na sala de velas, uma planície de neve com árvores secas e pedras esculpidas, uma criatura branca e alta contra a luz, o homem barbado de peles olhando com raiva, e o ancião com um cajado. Termina com uma vila azul sobre a água, com lanternas, e uma legenda sobre a mudança fazer parte da vida.",
+    "composicao": [
+      "Planície de neve com árvores secas cria uma moldura clara para a história",
+      "Luz forte atrás da criatura alta a transforma em silhueta",
+      "Vila azul com lanternas sobre a água encerra a sequência"
+    ],
+    "mecanica": [
+      "nenhuma (cena)"
+    ],
+    "ensino": "Legendas de uma linha, sem caixa de diálogo",
+    "ritmo": "contemplação com emoção crescente",
+    "prints": [],
+    "licao_echoes": "A vila azul com lanternas sobre a água pode ser o último plano de uma sequência de lembranças, com a mesma luz que a cura."
+  },
+  {
+    "inicio": "06:23:40",
+    "fim": "06:24:40",
+    "area": "conversa de luto e perdão numa caverna azul",
+    "tipo": "historia",
+    "resumo": "Kena conversa com o homem de peles numa caverna azul, com pequenas luzes de cor quente e fria em volta. As legendas dizem que o luto é natural, mas pode prender a pessoa e mudar quem ela é, e que é preciso perdoar a si mesmo para a terra poder se curar.",
+    "composicao": [
+      "Pequenas luzes azuis e laranjas desfocadas criam profundidade e calma",
+      "Rosto em primeiro plano concentra a emoção",
+      "Duas figuras lado a lado mostram o vínculo"
+    ],
+    "mecanica": [
+      "nenhuma (cena)"
+    ],
+    "ensino": "Legendas curtas, na parte de baixo, com a ideia central",
+    "ritmo": "respiro emocional e reflexão",
+    "prints": [],
+    "licao_echoes": "A ideia de que a terra só se cura quando quem a cuida se perdoa pode guiar o tom das falas finais do eco."
+  },
+  {
+    "inicio": "06:24:40",
+    "fim": "06:25:40",
+    "area": "cena de cura entre ancião e homem de peles",
+    "tipo": "historia",
+    "resumo": "O ancião e o homem de peles se ajoelham diante de uma luz azul, e a mão deles se toca. Logo depois, Kena aparece de perfil, com uma criatura pequena e verde no ombro.",
+    "composicao": [
+      "Luz azul entre as mãos é o ponto focal da cena",
+      "Criatura verde no ombro de Kena é um detalhe de companhia"
+    ],
+    "mecanica": [
+      "nenhuma (cena)"
+    ],
+    "ensino": "Sem texto",
+    "ritmo": "alívio e esperança",
+    "prints": [],
+    "licao_echoes": "Um gesto de reconciliação com a luz no centro pode ser a cena de encerramento da história sem diálogo."
+  },
+  {
+    "inicio": "06:25:40",
+    "fim": "06:26:40",
+    "area": "vale nevado com objetivo Soltar e criaturas que se reúnem",
+    "tipo": "exploracao",
+    "resumo": "Volta ao controle num vale nevado com esculturas de árvores secas e pedras. Um objetivo, Soltar, aparece no canto superior esquerdo, com ícone dourado. Pequenas criaturas escuras e redondas seguem a personagem. Depois, ela se ajoelha ao lado de uma poça azul brilhante, cercada das mesmas criaturas.",
+    "composicao": [
+      "Pedras esculpidas com árvores secas formam um caminho em perspectiva",
+      "Criaturas escuras agrupadas criam uma linha de presença atrás da personagem",
+      "Poça azul brilhante no chão é o ponto de descanso"
+    ],
+    "mecanica": [
+      "caminhada",
+      "objetivo na tela",
+      "ajoelhar junto da poça"
+    ],
+    "ensino": "O objetivo com ícone dourado diz a intenção final sem texto longo",
+    "ritmo": "calma e fechamento",
+    "prints": [
+      "prints/06-25-40_objetivo-soltar-no-vale-nevado.jpg"
+    ],
+    "licao_echoes": "O objetivo final pode ser uma ação de soltar, sem combate, com as criaturas acalmadas que se reúnem em volta da poça."
+  },
+  {
+    "inicio": "06:26:40",
+    "fim": "06:29:50",
+    "area": "epílogo com criatura alada, meditação e créditos",
+    "tipo": "historia",
+    "resumo": "Cena de epílogo: a personagem fica numa rocha com uma criatura chifruda. Depois, uma criatura longa de crina verde voa sobre montanhas nevadas. Kena medita sentada numa poça azul. O logotipo do jogo aparece, seguido dos créditos, que ocupam o resto do vídeo.",
+    "composicao": [
+      "Criatura de crina verde voando sobre montanhas dá amplitude ao final",
+      "Kena sentada na poça azul cria um quadro de calma e centro"
+    ],
+    "mecanica": [
+      "nenhuma (cena)"
+    ],
+    "ensino": "Sem texto além do logotipo e dos créditos",
+    "ritmo": "fechamento calmo, com créditos longos",
+    "prints": [],
+    "licao_echoes": "Um epílogo em que o jogador vê a criatura que voa livre sobre a paisagem curada pode ser a recompensa visual do fim da campanha."
+  }
+]

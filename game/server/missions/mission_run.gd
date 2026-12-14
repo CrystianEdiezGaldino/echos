@@ -19,20 +19,23 @@ const REJECT_ACTOR := "ator_desconhecido"
 const REJECT_METHOD := "metodo_invalido"
 const REJECT_LOCKED_BELL := "sino_bloqueado"
 const REJECT_ENDED := "instancia_encerrada"
+const REJECT_STORY_FLAG := "marca_desconhecida"
 
 const KNOWN_EVENTS: Array[String] = [
 	MissionIds.EV_TALK_NPC, MissionIds.EV_DODGE, MissionIds.EV_TARGET_HIT,
 	MissionIds.EV_PLATE_ENGRAVED, MissionIds.EV_ALTAR_LIT, MissionIds.EV_BRIDGE_CROSSED,
 	MissionIds.EV_DEER_FREED, MissionIds.EV_NILO_FREED, MissionIds.EV_BELL_RUNG,
-	MissionIds.EV_TIME_EXPIRED]
+	MissionIds.EV_TIME_EXPIRED, MissionIds.EV_BELL_MUTE, MissionIds.EV_LIGHT_LIT]
 const ACTOR_EVENTS: Array[String] = [
 	MissionIds.EV_TALK_NPC, MissionIds.EV_DODGE, MissionIds.EV_TARGET_HIT,
-	MissionIds.EV_PLATE_ENGRAVED]
+	MissionIds.EV_PLATE_ENGRAVED, MissionIds.EV_BELL_MUTE, MissionIds.EV_LIGHT_LIT]
 
+## "expired": o relógio zerou nesta instância. "returned": o Retornante voltou à ponte por isso,
+## e a cela do Nilo (S01) fica fechada até o fim da instância. Nenhum dos dois encerra a instância.
 var catalog: MissionCatalog
 var flags: Dictionary = {
 	"crossed": false, "deer_freed": false, "nilo_freed": false,
-	"bell_unlocked": false, "bell_rung": false, "expired": false, "ended": false}
+	"bell_unlocked": false, "bell_rung": false, "expired": false, "returned": false, "ended": false}
 var outcome: String = OUTCOME_ACTIVE
 var final_id: String = ""
 var _trackers: Dictionary = {}
@@ -67,12 +70,24 @@ func apply_event(event: Dictionary) -> Dictionary:
 	return _response(true, "", results)
 
 
+## Pedido "story_choice": grava uma marca de história na conta de quem escolheu. Só por inserção:
+## marca fora de MissionIds.STORY_FLAGS é recusada, e nada que já foi gravado sai.
+func story_choice(char_id: String, flag: String) -> Dictionary:
+	var t := tracker(char_id)
+	if t == null:
+		return {"ok": false, "reason": REJECT_ACTOR}
+	if not MissionIds.STORY_FLAGS.has(flag):
+		return {"ok": false, "reason": REJECT_STORY_FLAG}
+	var is_new: bool = t.profile.add_story_flag(flag)
+	return {"ok": true, "reason": "", "flag": flag, "new": is_new}
+
+
 func _validate(type: String, event: Dictionary) -> String:
 	if not KNOWN_EVENTS.has(type):
 		return REJECT_UNKNOWN
 	if ACTOR_EVENTS.has(type) and not _trackers.has(String(event.get("actor", ""))):
 		return REJECT_ACTOR
-	if bool(flags["ended"]):
+	if bool(flags["ended"]) and not MissionIds.POST_END_EVENTS.has(type):
 		return REJECT_ENDED
 	match type:
 		MissionIds.EV_BRIDGE_CROSSED:
@@ -98,11 +113,10 @@ func _update_run_flags(type: String) -> void:
 			outcome = OUTCOME_DAWN
 			final_id = MissionIds.FINAL_NILO_LIVRE if bool(flags["nilo_freed"]) else MissionIds.FINAL_SEM_NILO
 		MissionIds.EV_TIME_EXPIRED:
+			# Sem derrota: o Retornante volta à ponte com o que já fez (M04, altares, marcas).
 			flags["expired"] = true
-			flags["ended"] = true
+			flags["returned"] = true
 			outcome = OUTCOME_EXPIRED
-			for char_id in _trackers:
-				(_trackers[char_id] as MissionTracker).mark_failed()
 	if bool(flags["crossed"]) and bool(flags["deer_freed"]):
 		flags["bell_unlocked"] = true
 

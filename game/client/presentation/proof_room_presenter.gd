@@ -5,9 +5,7 @@ extends Node3D
 
 const PLATE_MARKER := "PlateMarker"
 const GATE_MARKER := "GateMarker"
-const IARA_RADIUS := 0.35
-const IARA_HEIGHT := 1.75
-const IARA_COLOR := Color("#5E8FA0")
+const NPC_DIR := "res://art/models/npcs/"
 
 var plate: ObjectivePlate3D
 var gate: ObjectiveGate3D
@@ -34,22 +32,32 @@ func build(room_root: Node3D) -> void:
 	gate.gate_id = GameConst.PROOF_GATE_ID
 	gate.position = _gate_at
 	add_child(gate)
-	_add_iara()
+	add_npc("Iara", GameConst.IARA_POS, 1.75, 0.0)
 	if vfx != null:
 		vfx.set_anchor(GameConst.PROOF_PLATE_ID, _plate_at)
 		vfx.set_anchor(GameConst.PROOF_GATE_ID, _gate_at)
 
 
-## Iara, provisória: cápsula azul-cinza na entrada (o Render troca quando tiver o modelo).
-func _add_iara() -> void:
-	var body := MeshInstance3D.new()
-	var capsule := CapsuleMesh.new()
-	capsule.radius = IARA_RADIUS
-	capsule.height = IARA_HEIGHT
-	body.mesh = capsule
-	body.material_override = TrainingPresenter._material(IARA_COLOR)
-	body.position = GameConst.IARA_POS + Vector3(0.0, IARA_HEIGHT * 0.5, 0.0)
-	add_child(body)
+## Elenco visual da sala de prova. A interação com Iara continua no servidor.
+func add_npc(id: String, at: Vector3, height: float, yaw: float) -> void:
+	var scene := load(NPC_DIR + id + ".glb") as PackedScene
+	if scene == null:
+		push_error("Modelo ausente para " + id)
+		return
+	var actor := scene.instantiate() as Node3D
+	actor.name = id
+	add_child(actor)
+	var mesh := actor.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	# O GLB guarda a malha na pose de vínculo, com o eixo Y para cima.
+	var box := mesh.mesh.get_aabb()
+	actor.scale = Vector3.ONE * height / box.size.y
+	actor.position = at - Vector3.UP * box.position.y * actor.scale.y
+	actor.rotation_degrees.y = yaw
+	var player := actor.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if player != null and player.has_animation("Idle"):
+		player.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
+		player.play("Idle")
+		player.advance(0.0)
 
 
 func plate_position() -> Vector3:

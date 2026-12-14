@@ -69,6 +69,10 @@ static func _make(id: String, title: String, summary: String, prereq: Array[Stri
 
 static func build_defs() -> Array[MissionDef]:
 	var out: Array[MissionDef] = []
+	out.append(_make(MissionIds.M00, "A tentativa", "Tocar o sino do prólogo, sem som.", [],
+		["tocar_sino_mudo"],
+		[_bind(MissionIds.EV_BELL_MUTE, "tocar_sino_mudo", "actor")],
+		{}, false))
 	out.append(_make(MissionIds.M01, "Bússola de Iara",
 		"Falar com Iara no mapa azul e receber a bússola.", [], ["falar_iara"],
 		[_bind(MissionIds.EV_TALK_NPC, "falar_iara", "actor", {"require": {"npc": ["iara"]}})],
@@ -96,12 +100,17 @@ static func build_defs() -> Array[MissionDef]:
 		{"unlocks": [MissionIds.UNLOCK_BELL]}))
 	out.append(_make(MissionIds.M05, "O primeiro sino",
 		"Tocar o sino antes do tempo acabar.", [MissionIds.M04], ["sino"],
-		[_bind(MissionIds.EV_BELL_RUNG, "sino", "all",
-			{"requires_run": ["bell_unlocked"], "forbids_run": ["expired"]})],
+		[_bind(MissionIds.EV_BELL_RUNG, "sino", "all", {"requires_run": ["bell_unlocked"]})],
 		{"grants": [{"kind": MissionIds.KIND_ITEM, "id": MissionIds.ITEM_LENCO, "amount": 1, "once": true}]}))
+	out.append(_make(MissionIds.M06, "A luz do farol", "Acender a lente do farol e falar com Anil.",
+		[MissionIds.M05], ["acender_farol", "falar_anil"],
+		[_bind(MissionIds.EV_LIGHT_LIT, "acender_farol", "actor"),
+			_bind(MissionIds.EV_TALK_NPC, "falar_anil", "actor", {"require": {"npc": ["anil"]}})],
+		{"unlocks": [MissionIds.UNLOCK_BANCADA, MissionIds.UNLOCK_DIARIO, MissionIds.UNLOCK_VIAGEM]},
+		false))
 	var s01 := _make(MissionIds.S01, "O barqueiro", "Soltar Nilo antes do sino.",
 		[MissionIds.M03], ["nilo"],
-		[_bind(MissionIds.EV_NILO_FREED, "nilo", "all", {"forbids_run": ["bell_rung", "expired"]})],
+		[_bind(MissionIds.EV_NILO_FREED, "nilo", "all", {"forbids_run": ["bell_rung", "returned"]})],
 		{"grants": [{"kind": MissionIds.KIND_STAMP, "id": MissionIds.STAMP_NILO, "amount": 1, "once": true}],
 			"diary_flags": ["nilo_rescued"]})
 	s01.optional = true

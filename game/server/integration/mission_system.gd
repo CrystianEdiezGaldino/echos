@@ -30,6 +30,12 @@ var _expedition_started := false
 
 ## Expedição iniciada (uma vez): o templo liga os altares a partir daqui.
 signal expedition_begun
+## O relógio do eclipse zerou: o Retornante volta à ponte (ponte e arena reagem; nada se apaga).
+signal run_expired
+## Uma missão de um jogador mudou de estado (já enviado ao cliente). Usado pelos gatilhos de história (StoryCues).
+signal mission_moved(player_id: String, mission_id: String, state: String)
+## Uma missão que conclui uma ilha (GameConst.ISLAND_BY_MISSION) ficou concluída para um jogador. A barreira da ponte escuta.
+signal island_completed(player_id: String, island_id: String)
 
 
 func _init(session: NetSession, progression: ProgressionService = null, run_id: String = DEFAULT_RUN_ID) -> void:
@@ -45,6 +51,7 @@ func on_player_joined(player_id: String) -> void:
 	if _run.tracker(player_id) == null:
 		_participants.append(player_id)
 		_run.add_participant(player_id, MissionProfile.new())
+	_run.tracker(player_id).character_id = _character_of(player_id)
 	if _progression != null:
 		_progression.create_account(player_id)
 		_progression.create_character(player_id, player_id, player_id)
@@ -53,9 +60,14 @@ func on_player_joined(player_id: String) -> void:
 	_send_affinity(player_id)
 
 
+## Personagem da sessão (pelo retrato): dá a afinidade e a marca "personagem_<id>" nas falas.
+func _character_of(player_id: String) -> String:
+	return CharacterAffinity.character_for_portrait(str(_session.ack_for(player_id).get("portrait", "")))
+
+
 ## Afinidade do personagem (pelo retrato da sessão): a barra de técnicas e o treino a usam.
 func _send_affinity(player_id: String) -> void:
-	var character := CharacterAffinity.character_for_portrait(str(_session.ack_for(player_id).get("portrait", "")))
+	var character := _character_of(player_id)
 	var affinity := CharacterAffinity.affinity_of(character)
 	_session.send_event(player_id, "character_affinity", {"character_id": character,
 		"name": CharacterAffinity.name_of(character), "affinity": affinity})
@@ -69,8 +81,11 @@ func step(_dt: float, ctx: Dictionary) -> void:
 	var players: Dictionary = ctx["players"]
 	for item in ctx["intents"]:
 		var pid: String = item["player_id"]
-		if str(item["intent"]) == INTENT_TALK and players.has(pid) and _near_iara(players[pid]):
+		var intent := str(item["intent"])
+		if intent == INTENT_TALK and players.has(pid) and _near_iara(players[pid]):
 			push_event({"type": MissionIds.EV_TALK_NPC, "actor": pid, "npc": NPC_ID})
+		elif intent.begins_with(MissionIds.STORY_CHOICE_PREFIX):
+			_on_story_choice(pid, intent.trim_prefix(MissionIds.STORY_CHOICE_PREFIX))
 	var events := _queue.duplicate()
 	_queue.clear()
 	for event in events:
@@ -114,6 +129,12 @@ func run_flag(flag: String) -> bool:
 	return bool(_run.flags.get(flag, false))
 
 
+## Marca de história gravada na conta do personagem (escolha de diálogo). Só consulta.
+func has_story_flag(player_id: String, flag: String) -> bool:
+	var t := _run.tracker(player_id)
+	return t != null and t.profile.has_flag(flag)
+
+
 func _near_iara(player: SessionPlayer) -> bool:
 	var p := player.sim.position
 	var flat := Vector2(p.x - GameConst.IARA_POS.x, p.z - GameConst.IARA_POS.z)
@@ -127,7 +148,18 @@ func _apply(event: Dictionary) -> void:
 	var participants: Dictionary = res.get("participants", {})
 	for pid in participants:
 		_deliver_rewards(pid, participants[pid])
+	if str(event.get("type", "")) == MissionIds.EV_TIME_EXPIRED:
+		run_expired.emit()
 	_announce_changes()
+
+
+## Escolha de diálogo que grava uma marca (pedido "story_choice:<marca>"). Marca recusada não muda nada.
+func _on_story_choice(player_id: String, flag: String) -> void:
+	var res := _run.story_choice(player_id, flag)
+	if not bool(res.get("ok", false)):
+		push_warning("MissionSystem: marca recusada '%s' (%s)" % [flag, str(res.get("reason", ""))])
+		return
+	_send_context(player_id)
 
 
 ## Concessões de missão (itens) e etapas concluídas vão à Progressão; o cliente recebe o resumo.
@@ -180,6 +212,9 @@ func _announce_changes() -> void:
 		for mission_id in now:
 			if before.get(mission_id, "") != now[mission_id]:
 				_session.send_event(pid, "mission_state_changed", {"mission_id": mission_id, "state": now[mission_id]})
+				mission_moved.emit(pid, mission_id, str(now[mission_id]))
+				if str(now[mission_id]) == MissionIds.STATE_COMPLETED and GameConst.ISLAND_BY_MISSION.has(mission_id):
+					island_completed.emit(pid, GameConst.ISLAND_BY_MISSION[mission_id])
 		_last_states[pid] = now
 		_send_context(pid)
 

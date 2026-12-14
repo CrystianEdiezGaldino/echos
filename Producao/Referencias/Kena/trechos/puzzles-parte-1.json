@@ -1,0 +1,115 @@
+[
+  {
+    "tempo": "00:13:20",
+    "area": "Ponte de pedra logo após o combate de ensino",
+    "problema": "Um objeto pesado bloqueia a passagem. A personagem sozinha não consegue movê-lo.",
+    "solucao": "Mandar o companheiro pegar o objeto (aperta o botão de interação), mirar com o analógico para o ponto de destino e apertar de novo para soltar.",
+    "pista_visual": "O objeto fica no meio do caminho, em luz e sombra. O ponto de soltura é uma área plana com contraste de chão. Um painel curto com ícones aparece ao lado do objeto e mostra os dois comandos.",
+    "mecanicas": [
+      "companheiro pega objeto",
+      "mirar a direção",
+      "soltar no ponto"
+    ],
+    "duracao_seg": 140,
+    "dificuldade": "1",
+    "prints": [
+      "prints/00-14-02_painel-objeto-companheiro.jpg"
+    ],
+    "analogo_echoes": "Na ponte do farol, o eco pega uma placa de pedra e a leva até o ponto que o jogador mirar. O jogador só precisa aprender o gesto de mirar e soltar, ensinado num painel ao lado da placa."
+  },
+  {
+    "tempo": "00:42:00",
+    "area": "Caminho entre rochas com massa vermelha de espinhos",
+    "problema": "Uma massa vermelha de espinhos bloqueia a passagem e a personagem não consegue atravessá-la nem destruí-la com ataques comuns.",
+    "solucao": "Usar a nuvem de lágrimas do companheiro: ela é lançada sobre a massa e a dissolve, abrindo a passagem.",
+    "pista_visual": "A massa vermelha tem contraste forte com o verde e fica em posição de bloqueio. A fonte de pedra com brilho ao fundo mostra para onde seguir depois.",
+    "mecanicas": [
+      "nuvem de lágrimas",
+      "limpar barreira de corrupção"
+    ],
+    "duracao_seg": 60,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Uma barreira de corrupção na ponte do farol só cai quando o jogador leva a onda de maré até ela, com a mesma pista de cor contrastante, ensinada antes num gramado vazio."
+  },
+  {
+    "tempo": "00:43:00",
+    "area": "Clareira em anel de pedra",
+    "problema": "Um objeto no centro de um anel de pedras precisa chegar à borda para liberar a passagem.",
+    "solucao": "Mandar o companheiro pegar o objeto e levá-lo até a borda do anel, depois soltar no ponto certo.",
+    "pista_visual": "O anel de pedras é um alvo visual claro. Flores roxas nas bordas marcam a área de ação.",
+    "mecanicas": [
+      "companheiro pega objeto",
+      "soltar no anel"
+    ],
+    "duracao_seg": 60,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Um eco que leva uma placa até um anel de maré, sem painel na segunda vez, mostra que o jogador já aprendeu o comando de soltar."
+  },
+  {
+    "tempo": "01:05:40",
+    "area": "Ponte quebrada sobre cascata",
+    "problema": "A ponte de troncos quebrou e deixou uma falha intransponível para a personagem.",
+    "solucao": "Mandar o companheiro levar um tronco até a falha, usando o mesmo comando de pegar e soltar já ensinado.",
+    "pista_visual": "Tronco solto perto da borda e a cascata ao fundo mostram o problema. A legenda sugere que o companheiro pode ajudar.",
+    "mecanicas": [
+      "companheiro pega objeto",
+      "reparar travessia"
+    ],
+    "duracao_seg": 40,
+    "dificuldade": "2",
+    "prints": [
+      "prints/01-05-45_ponte-quebrada-legenda.jpg"
+    ],
+    "analogo_echoes": "Uma ponte de maré quebrada, em que o eco leva um tronco até a falha, usando o gesto de pegar e soltar já conhecido."
+  },
+  {
+    "tempo": "01:09:00",
+    "area": "Passagem com bloco azul cristalino",
+    "problema": "Um bloco azul cristalino bloqueia a passagem e a personagem não o move sozinha.",
+    "solucao": "Levar o bloco com o companheiro até o ponto de soltura, que fica num caminho de pedra entre os lados.",
+    "pista_visual": "O bloco azul é o único objeto colorido da cena, o que o destaca. O caminho de pedra entre os lados indica o ponto.",
+    "mecanicas": [
+      "companheiro pega objeto",
+      "soltar no ponto"
+    ],
+    "duracao_seg": 40,
+    "dificuldade": "2",
+    "prints": [],
+    "analogo_echoes": "Um bloco de maré colorido, único objeto com cor na cena, indica o que o eco deve levar até a placa de pedra."
+  },
+  {
+    "tempo": "01:19:00",
+    "area": "Estande de tiro sob árvore com lanternas",
+    "problema": "Acertar alvos suspensos em alturas diferentes dentro de um limite de tempo (30 segundos).",
+    "solucao": "Mirar com o arco e acertar o sino pendurado e a torre com alvo dourado antes do cronômetro zerar.",
+    "pista_visual": "Lanternas e bandeiras marcam a área do treino. Os alvos estão em alturas diferentes, o que organiza a rota de tiro. O cronômetro no topo mostra o tempo.",
+    "mecanicas": [
+      "arco",
+      "mirar alvo suspenso",
+      "tempo limitado"
+    ],
+    "duracao_seg": 90,
+    "dificuldade": "2",
+    "prints": [
+      "prints/01-19-20_cronometro-de-30-segundos.jpg"
+    ],
+    "analogo_echoes": "Um estande de mira do eco com alvos suspensos e cronômetro curto, depois que o jogador já aprendeu o gesto de lançar a placa."
+  },
+  {
+    "tempo": "01:32:00",
+    "area": "Suporte de madeira com dois discos de alvo",
+    "problema": "Acertar os dois discos de um suporte de madeira com o arco.",
+    "solucao": "Puxar a flecha e acertar os dois discos, um de cada vez, na ordem que o suporte permite.",
+    "pista_visual": "Dois discos iguais no mesmo suporte deixam claro que são dois alvos. A forma do alvo lê de longe.",
+    "mecanicas": [
+      "arco",
+      "mirar alvo duplo"
+    ],
+    "duracao_seg": 45,
+    "dificuldade": "1",
+    "prints": [],
+    "analogo_echoes": "Um suporte de alvos pareados do eco, em que o jogador acerta os dois para abrir a passagem, com o alvo claro pela forma."
+  }
+]

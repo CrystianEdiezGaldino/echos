@@ -16,6 +16,7 @@ signal choice_picked(index: int)
 const NUMBER_KEYS := [KEY_1, KEY_2, KEY_3, KEY_4]
 const NUMPAD_KEYS := [KEY_KP_1, KEY_KP_2, KEY_KP_3, KEY_KP_4]
 const PLATE_SLICE := Vector4i(40, 0, 40, 0)
+const NARRATOR_KIND := "narrador"  # NPC de narração (anil.json): a fala vai para a legenda, não para esta caixa
 
 var layout: DialogueLayout
 var _backdrop: DialogueBackdrop
@@ -29,6 +30,8 @@ var _text: DialogueText
 var _hint: Label
 var _choices: DialogueChoiceList
 var _open: bool = false
+var _narrating: bool = false
+var _narration: NarrationLayer
 var _meta: Dictionary = {}
 var _tweens: Array[Tween] = []
 
@@ -114,6 +117,7 @@ func _build() -> void:
 	# Âncoras no canto e tamanho explícito: sob uma CanvasLayer, âncoras de tela cheia dão 0×0.
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mount_narration()
 	_backdrop = DialogueBackdrop.new()
 	add_child(_backdrop)
 	_back = _layer()
@@ -133,6 +137,19 @@ func _build() -> void:
 	_choices.picked.connect(_on_picked)
 	_front.add_child(_choices)
 	_front.add_child(UiMotionBinder.new())
+
+
+## A narração (legenda, cartão, prólogo) fica numa CanvasLayer própria, fora da visibilidade desta caixa.
+func _mount_narration() -> void:
+	var overlay := CanvasLayer.new()
+	overlay.layer = NarrationLayer.LAYER
+	add_child(overlay)
+	_narration = NarrationLayer.new()
+	overlay.add_child(_narration)
+
+
+func narration() -> NarrationLayer:
+	return _narration
 
 
 func _layer() -> Control:
@@ -199,6 +216,9 @@ func _on_setting_changed(key: String, _value: Variant) -> void:
 
 func _on_started(npc_id: String) -> void:
 	var data := DialogueLibrary.load_npc(npc_id)
+	_narrating = String(data.get("speaker_kind", "npc")) == NARRATOR_KIND
+	if _narrating:
+		return
 	var shown := String(data.get("display_name", npc_id))
 	_name.text = shown
 	_portrait.present({
@@ -217,6 +237,8 @@ func _on_meta(meta: Dictionary) -> void:
 func _on_line(speaker: String, text: String) -> void:
 	var meta := _meta
 	_meta = {}
+	if _narrating:
+		return
 	if not _open:
 		_open_screen()
 	var opening := _portrait.modulate.a < 1.0
@@ -233,6 +255,7 @@ func _on_line(speaker: String, text: String) -> void:
 
 
 func _on_ended(_npc_id: String) -> void:
+	_narrating = false
 	_close_screen()
 
 

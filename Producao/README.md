@@ -8,5 +8,6 @@
 | [Jogo](Jogo/README.md) | Integrar Ari, câmera e movimento no cais | Chegar a Iara e abrir o mapa |
 | [Online](Online/README.md) | Definir autoridade e sincronização do grupo | Dois clientes concordam sobre a ponte e o eco |
 | [Qualidade](Qualidade/README.md) | Executar os testes do protótipo | Registrar resultado e reprodução de falhas |
+| [Referências](Referencias/Kena/para-echoes.md) | Estudo do Kena: composição, ensino, ritmo e cura | Usar como inspiração, nunca como cópia |
 
 As listas descrevem trabalho planejado. Só marcar uma tarefa após verificar o resultado.

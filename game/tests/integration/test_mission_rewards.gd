@@ -46,7 +46,7 @@ func test_mission_reward_reaches_store_and_client_once() -> void:
 	check_eq(reopened.items_of(pid), ["bussola"], "reinício do servidor mantém a bússola")
 
 
-func test_time_expiry_marks_active_mission_as_failed() -> void:
+func test_time_expiry_keeps_active_mission_and_does_not_fail_it() -> void:
 	var rig := RoomRig.new()
 	check_eq(rig.open(tree, 62), OK, "servidor de teste abre")
 	var ari := rig.add_client("Ari")
@@ -59,12 +59,10 @@ func test_time_expiry_marks_active_mission_as_failed() -> void:
 	check_eq(missions.state_of(pid, "M02"), "active", "M02 começa com a primeira etapa")
 	missions.push_event({"type": "time_expired"})
 	await rig.pump_for(SETTLE_SECONDS)
-	check_eq(missions.state_of(pid, "M02"), "failed", "relógio zerado falha a missão ativa")
-	var failed := false
+	check_eq(missions.state_of(pid, "M02"), "active", "sem derrota: a missão ativa continua ativa")
 	for ev in ari.events:
-		if ev["kind"] == "mission_state_changed" and ev["data"].get("state", "") == "failed":
-			failed = true
-	check(failed, "cliente recebe mission_state_changed com 'failed'")
+		check(not (ev["kind"] == "mission_state_changed" and ev["data"].get("state", "") == "failed"),
+			"nenhum aviso de missão falha")
 	rig.close()
 
 

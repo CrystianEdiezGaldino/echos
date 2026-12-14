@@ -138,6 +138,7 @@ func _make_portrait(diameter: float, piece: String, font_px: int) -> Label:
 
 func _make_picture() -> TextureRect:
 	var picture := TextureRect.new()
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_SCALE
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE

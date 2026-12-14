@@ -27,6 +27,7 @@ const LOWERED_HEAD_RAD := -0.6         # cabeça baixa depois da libertação
 var _body: Node3D
 var _antler_left: MeshInstance3D
 var _antler_right: MeshInstance3D
+var _model_view: CervoModelView = null   # só quando use_model foi chamado (cena de teste)
 
 
 func _ready() -> void:
@@ -98,13 +99,60 @@ func _set_antlers(color: Color) -> void:
 		(node.material_override as StandardMaterial3D).albedo_color = color
 
 
-func _on_boss_moved(_boss_id: String, pos: Vector3, facing: Vector3, _state: String) -> void:
+## Troca o corpo provisório pelo modelo animado (MOB_CervoMare.glb). Por ora só a cena de teste chama;
+## a cena de produção continua com o provisório.
+func use_model(scene: PackedScene) -> void:
+	if scene == null:
+		push_error("CervoPresenter: modelo do Cervo ausente (%s)" % CervoModelView.MODEL_PATH)
+		return
+	var model := scene.instantiate() as Node3D
+	var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if player == null:
+		push_error("CervoPresenter: modelo do Cervo sem AnimationPlayer")
+		model.free()
+		return
+	for child in _body.get_children():
+		(child as Node3D).visible = false
+	_body.add_child(model)
+	_model_view = CervoModelView.new()
+	_model_view.name = "CervoModelView"
+	add_child(_model_view)
+	_model_view.setup(_body, player)
+	EventBus.danger_warning.connect(_on_danger_warning)
+	EventBus.danger_cleared.connect(_on_danger_cleared)
+	EventBus.combat_result.connect(_on_combat_result)
+
+
+func model_view() -> CervoModelView:
+	return _model_view
+
+
+func _on_danger_warning(warning_id: String, kind: String, _area: Dictionary, duration: float) -> void:
+	_model_view.on_warning(warning_id, kind, duration)
+
+
+func _on_danger_cleared(warning_id: String) -> void:
+	_model_view.on_warning_cleared(warning_id)
+
+
+func _on_combat_result(result: String, target_id: String, _source_id: String) -> void:
+	if result == "hit" and target_id == AiCervoDaMare.BOSS_ID:
+		_model_view.on_hit_taken()
+
+
+func _on_boss_moved(_boss_id: String, pos: Vector3, facing: Vector3, state: String) -> void:
+	if _model_view != null:
+		_model_view.on_moved(pos, facing, state)
+		return
 	_body.position = pos
 	if facing.length_squared() > 0.0:
 		_body.rotation.y = atan2(facing.x, facing.z)
 
 
 func _on_liberated(_boss_id: String, antlers: String, head_lowered: bool) -> void:
+	if _model_view != null:
+		_model_view.on_liberated()
+		return
 	_set_antlers(ANTLER_BLUE if antlers == "blue" else ANTLER_ORANGE)
 	if head_lowered:
 		_body.rotation.x = LOWERED_HEAD_RAD

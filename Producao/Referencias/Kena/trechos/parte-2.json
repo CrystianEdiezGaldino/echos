@@ -1,0 +1,590 @@
+[
+  {
+    "inicio": "01:39:00",
+    "fim": "01:45:00",
+    "area": "Clareira de gramado que vira floresta morta, até o santuário escuro",
+    "tipo": "exploracao",
+    "resumo": "O personagem junta esferas vermelhas de Rot numa clareira verde, corre pela grama e sobe por uma borda de rocha. A cor vai se apagando: a floresta fica cinza, com troncos secos e fios rosados, até um santuário escuro onde um objetivo aparece no canto da tela.",
+    "composicao": [
+      "A grama clara e iluminada contrasta com a copa escura em volta; o caminho que sai da clareira é o trecho mais claro, então o olhar segue para ele.",
+      "A dessaturação progressiva marca a entrada na área doente: primeiro cores quentes e depois quase só cinza, azul e um vermelho pontual.",
+      "Um brilho azul no alto da copa funciona como farol, mostrando a direção sem marcador de interface."
+    ],
+    "mecanica": ["coleta de Rot (esferas no chão)", "corrida e subida por borda de rocha", "objetivo de santuário"],
+    "ensino": "A primeira coleta é de esferas vermelhas espalhadas no chão, sem texto; o contador no canto sobe ao passar por cima, e isso ensina que aquilo é recurso.",
+    "ritmo": "Calmo no início, com alívio na clareira; a virada para a floresta morta cria um leve desconforto que serve de gancho.",
+    "prints": [
+      "prints/01-41-20_arco-de-pedra-guia-o-olhar.jpg",
+      "prints/01-42-16_objetivo-santuario-escuro.jpg"
+    ],
+    "licao_echoes": "A transição de cor, de aquarela viva para papel desbotado, pode marcar a entrada numa ilha doente e guiar o olhar sem texto."
+  },
+  {
+    "inicio": "01:45:00",
+    "fim": "01:51:00",
+    "area": "Vila nas copas: pontes de madeira, combate na ponte e praça de pedra",
+    "tipo": "travessia",
+    "resumo": "A trilha sobe para uma vila construída entre troncos, com plataformas, cordas e pontes de tábua. Há um combate com arco numa ponte estreita, depois uma praça de pedra com um NPC encapuzado e placas no chão que pedem para carregar objetos.",
+    "composicao": [
+      "As pontes de madeira formam linhas que convergem para uma árvore maior ao fundo; o destino aparece antes de o jogador chegar.",
+      "As plataformas seguintes ficam em alturas escalonadas, e cada uma tem apoio visível para o pulo.",
+      "A ponte estreita tem grades de madeira dos dois lados, o que força a passagem em linha reta e concentra a luta."
+    ],
+    "mecanica": ["arco (mirar e disparar)", "descer de plataforma (Drop)", "carregar e soltar objeto (Move/Release)", "Rot como auxílio"],
+    "ensino": "Os prompts de tela aparecem só quando a ação está disponível: 'Drop' na borda, 'Draw Arrow' quando surge inimigo. Nada é explicado em texto.",
+    "ritmo": "Alternância rápida: travessia, luta curta, parada na praça e um respiro com o NPC antes do puzzle.",
+    "prints": [
+      "prints/01-44-40_plataforma-de-folha-azul.jpg",
+      "prints/01-46-02_ponte-de-madeira-guia.jpg"
+    ],
+    "licao_echoes": "Uma ponte de madeira que converge para a torre do farol, com um marcador azul em cada apoio, mostra o destino sem mapa."
+  },
+  {
+    "inicio": "01:51:00",
+    "fim": "01:56:20",
+    "area": "Baú amaldiçoado na mata, lagoa tranquila e cena de memória",
+    "tipo": "combate",
+    "resumo": "Um baú amaldiçoado vira desafio: derrotar todos os inimigos antes que o cronômetro zere. Depois de vencer, o caminho leva a uma lagoa com lanterna de pedra e a uma cena azul com três figuras num pedestal.",
+    "composicao": [
+      "O baú fica no centro de uma clareira fechada por rochas e samambaias, então o desafio tem um limite claro de espaço.",
+      "A lagoa abre a câmera para uma vista larga, com o reflexo da copa; a luz fria indica que a tensão acabou.",
+      "A cena de memória usa tons azuis e tira a paleta de cor, deixando a história em primeiro plano."
+    ],
+    "mecanica": ["arco", "desafio cronometrado", "contador de inimigos na tela"],
+    "ensino": "O contador de tempo e de inimigos aparece no topo com o nome do desafio e uma frase curta de regra, sem parar o jogo.",
+    "ritmo": "Tensão curta e intensa, depois alívio e uma pausa de história.",
+    "prints": [
+      "prints/01-52-40_bau-amaldicoado-timer.jpg"
+    ],
+    "licao_echoes": "Um desafio opcional com cronômetro e regra escrita em uma linha pode ser recompensa de exploração sem punir quem o ignora."
+  },
+  {
+    "inicio": "01:56:20",
+    "fim": "01:59:20",
+    "area": "Mata corrompida: árvore morta com bulbos vermelhos e combates até o portão rosa",
+    "tipo": "combate",
+    "resumo": "A área doente se mostra em árvores secas com bulbos vermelhos, túmulos de pedra e inimigos que surgem em grupos. A rota passa por subidas de pedra e termina diante de um portão iluminado por lanternas.",
+    "composicao": [
+      "A corrupção se concentra num ponto: a árvore com bulbos vermelhos fica no centro do enquadramento, cercada por caminho limpo.",
+      "O caminho limpo com flores brancas aparece logo depois dos combates, criando contraste entre corrompido e curado.",
+      "O portão rosa com lanternas é visto de longe e serve de destino."
+    ],
+    "mecanica": ["combate com arco e Rot", "escalada curta em pedra", "uso de Rot (Use Rot)"],
+    "ensino": "A diferença entre área doente e área limpa é mostrada pela cor, sem texto. O prompt 'Use Rot' aparece perto da árvore, indicando a ação.",
+    "ritmo": "Tensão crescente com combates em sequência, depois alívio no caminho limpo.",
+    "prints": [
+      "prints/01-55-20_arvore-morta-com-bulbos.jpg",
+      "prints/01-55-40_caminho-limpo-apos-corrupcao.jpg"
+    ],
+    "licao_echoes": "Duas imagens lado a lado, a mesma árvore doente e depois limpa, deixam o efeito da cura legível sem legenda."
+  },
+  {
+    "inicio": "01:59:20",
+    "fim": "02:02:00",
+    "area": "Santuário da água com pedras azuis e menu de colecionáveis",
+    "tipo": "historia",
+    "resumo": "O personagem chega a um santuário de pedra à beira da água corrente. Um NPC encapuzado fala, em legenda, que a água vem do degelo e é sagrada. Depois, um menu mostra os colecionáveis já encontrados.",
+    "composicao": [
+      "Pedras azuis luminosas formam um corredor que leva à nascente; a água aparece como faixa clara no chão.",
+      "O enquadramento do NPC alinha a figura com a pedra, criando um eixo de visão para o santuário.",
+      "Flores roxas e cogumelos vermelhos na beira do caminho separam o trilho da mata."
+    ],
+    "mecanica": ["diálogo com NPC", "menu de colecionáveis"],
+    "ensino": "O menu de colecionáveis mostra cada categoria com contador (ex.: 1/1, 4/4), o que ensina a voltar atrás sem texto explicativo.",
+    "ritmo": "Respiro depois dos combates: fala calma, luz suave e menu de progresso.",
+    "prints": [
+      "prints/01-59-20_santuario-da-agua-e-npc.jpg"
+    ],
+    "licao_echoes": "Um santuário de pedra com a água sagrada pode ser a primeira imagem da ilha curada, com contador de colecionáveis fora do caminho principal."
+  },
+  {
+    "inicio": "02:02:00",
+    "fim": "02:05:00",
+    "area": "Névoa sobre o lago, segundo baú amaldiçoado e trilha de samambaias",
+    "tipo": "exploracao",
+    "resumo": "A trilha atravessa samambaias e palha seca, passa por um cogumelo gigante de dentes aparentes na beira do caminho e chega a um lago de névoa com pedra azul. Logo depois, outro baú amaldiçoado, agora à noite, com cronômetro na tela.",
+    "composicao": [
+      "A névoa separa planos: folhagem escura no primeiro plano, fundo claro com árvores, o que cria profundidade.",
+      "A pedra azul no lago é o ponto focal, enquadrado pela margem e pelos troncos.",
+      "O cogumelo gigante fica na beira do caminho e é lido como ameaça antes de se revelar criatura."
+    ],
+    "mecanica": ["arco", "desafio cronometrado noturno", "exploração de margem de lago"],
+    "ensino": "A regra do baú se repete à noite; o jogador já sabe ler o contador, então a segunda vez é revisão, não ensino.",
+    "ritmo": "Exploração calma, com um pico de tensão no desafio noturno.",
+    "prints": [
+      "prints/02-02-20_lago-de-nevoa-com-pedra-azul.jpg"
+    ],
+    "licao_echoes": "A névoa com planos sobrepostos pode dar profundidade ao lago do Farol e tornar a pedra de cada sino o foco da cena."
+  },
+  {
+    "inicio": "02:05:00",
+    "fim": "02:06:40",
+    "area": "Arena de pedra com inimigo de elite e barra de vida",
+    "tipo": "chefe",
+    "resumo": "Um inimigo de elite aparece com barra de vida no topo da tela. A luta acontece numa arena de pedra com um círculo marcado no chão, cercada por criaturas menores que surgem da mata.",
+    "composicao": [
+      "O círculo no chão marca o limite da arena e puxa o jogador para o centro.",
+      "O inimigo fica no meio da cena, com a barra de vida em destaque no topo.",
+      "Os inimigos menores surgem de trás das rochas, ocupando a borda da tela."
+    ],
+    "mecanica": ["arco e Rot", "barra de vida de inimigo de elite"],
+    "ensino": "A barra de vida aparece no topo com o nome do inimigo, sem texto de tutorial.",
+    "ritmo": "Pico de tensão antes do desfecho do bloco.",
+    "prints": [
+      "prints/02-05-04_barra-de-chefe-elite.jpg"
+    ],
+    "licao_echoes": "Uma arena de pedra com um círculo no chão pode servir de palco do chefe da Maré, com o limite visível sem parede."
+  },
+  {
+    "inicio": "02:06:40",
+    "fim": "02:09:00",
+    "area": "Círculo de pedra, figura encapuzada e entrada da caverna da lanterna",
+    "tipo": "historia",
+    "resumo": "Uma figura encapuzada, com máscara de pássaro e cajado, conversa com o personagem junto a um círculo de pedra. Depois, um objetivo aparece na tela: limpar a corrupção na caverna da lanterna. O portão de entrada tem lanternas dos dois lados.",
+    "composicao": [
+      "A figura encapuzada ocupa o primeiro plano, enquadrada à esquerda, com o caminho ao fundo.",
+      "As lanternas nas duas laterais do portão formam um eixo de luz que conduz o olhar até a entrada.",
+      "A caverna fica escura por dentro, e a luz do portão indica onde ela começa."
+    ],
+    "mecanica": ["diálogo com NPC", "objetivo de área", "magia de inimigo (barra de magia)"],
+    "ensino": "O objetivo entra na tela com nome e uma frase curta, e a área escura é apresentada pela luz, sem legenda longa.",
+    "ritmo": "Fala calma antes de uma mudança de área; a caverna dá tensão silenciosa.",
+    "prints": [],
+    "licao_echoes": "Lanternas dos dois lados de um portão podem anunciar uma área que ainda precisa ser limpa, antes de qualquer texto."
+  },
+  {
+    "inicio": "02:09:00",
+    "fim": "02:12:00",
+    "area": "Escadaria de pedra, combates leves e gruta com criaturas pequenas",
+    "tipo": "historia",
+    "resumo": "Uma escadaria de pedra sobe entre lanternas. Na névoa há combates leves, e depois uma gruta onde um grupo de criaturas pequenas e escuras, com uma maior de pelo amarelo, se reúne junto a uma pedra. Uma cena roxa e onírica encerra o trecho.",
+    "composicao": [
+      "A escadaria leva o olhar para cima, e as lanternas dos degraus servem de guia noturno.",
+      "A gruta é enquadrada pela rocha, com as criaturas agrupadas no primeiro plano, o que faz o grupo parecer uma família.",
+      "O roxo da cena final muda a paleta e marca a passagem para outro estado."
+    ],
+    "mecanica": ["combate leve com arco e Rot", "interação (Interact)", "criaturas que seguem o jogador"],
+    "ensino": "O prompt 'Interact' aparece perto do baú, sem texto. As criaturas são apresentadas primeiro de longe e depois de perto.",
+    "ritmo": "Combate curto, depois uma pausa calma com as criaturas, e um corte para o onírico.",
+    "prints": [
+      "prints/02-10-20_criaturas-pequenas-na-gruta.jpg"
+    ],
+    "licao_echoes": "Um grupo de criaturas pequenas e amigáveis numa gruta mostra o resultado de cuidar do mundo sem nenhum texto."
+  },
+  {
+    "inicio": "02:12:00",
+    "fim": "02:15:20",
+    "area": "Mata com corrupção viva e golpes de Rot (Slam, Spin, Release)",
+    "tipo": "combate",
+    "resumo": "O personagem sobe uma colina de grama com bulbos vermelhos e entra numa mata onde a corrupção ataca em nuvens de partículas. Os golpes com Rot aparecem na tela como Slam, Spin e Release.",
+    "composicao": [
+      "A colina dá altura e mostra a mata em volta, o que deixa a corrupção à vista antes da luta.",
+      "Os clarões azuis e vermelhos marcam o impacto, e a câmera se aproxima quando o golpe acerta.",
+      "Pedras e troncos formam anteparos que limitam o avanço dos inimigos."
+    ],
+    "mecanica": ["golpes com Rot (Slam, Spin, Release)", "arco", "esquiva"],
+    "ensino": "Os três golpes aparecem como prompts no canto inferior, um por vez, à medida que o jogador ganha o poder. Não há tutorial em texto.",
+    "ritmo": "Combate contínuo, com picos de impacto e pausas curtas entre as ondas.",
+    "prints": [],
+    "licao_echoes": "Os golpes de eco podem aparecer como prompts curtos, um de cada vez, à medida que o jogador os conquista."
+  },
+  {
+    "inicio": "02:15:20",
+    "fim": "02:17:20",
+    "area": "Trilha de raízes azuis, esconderijo de cristais e mapa de colecionáveis",
+    "tipo": "exploracao",
+    "resumo": "A trilha segue por raízes e pedras, com cristais azuis escondidos atrás dos arbustos. Um mapa de área mostra o caminho e uma lista de colecionáveis por categoria.",
+    "composicao": [
+      "As raízes brancas, retorcidas e escuras formam um corredor que leva à luz do fundo.",
+      "Os cristais azuis escondidos atrás das folhagens são pistas de exploração opcional.",
+      "O mapa mostra o caminho com cor de terra e destaca a área atual."
+    ],
+    "mecanica": ["mapa de área", "lista de colecionáveis por categoria", "cristais escondidos"],
+    "ensino": "O mapa apresenta categorias com contador de encontrados, o que dá ao jogador uma meta de exploração sem exigir texto.",
+    "ritmo": "Exploração calma, um respiro antes da caverna.",
+    "prints": [
+      "prints/01-46-00_mapa-com-checklist-da-floresta.jpg"
+    ],
+    "licao_echoes": "Um mapa com contadores por categoria para cada área do arquipélago dá ao jogador um motivo para revisitar ilhas sem marcar nada no mundo."
+  },
+  {
+    "inicio": "02:17:20",
+    "fim": "02:21:00",
+    "area": "Caverna da lanterna: guardião de santuário",
+    "tipo": "chefe",
+    "resumo": "O personagem entra numa caverna escura com lanternas e vai até um guardião de santuário, com barra de vida no topo. A luta acontece numa arena com fogo baixo no chão e tem fases com ataques de energia e disparos com arco.",
+    "composicao": [
+      "A caverna escura tem um ponto de luz no fundo, e as lanternas da entrada guiam até a arena.",
+      "Os postes de fogo no chão da arena marcam o perímetro e direcionam o jogador ao centro.",
+      "O guardião fica em destaque na frente, contra um fundo de lanternas."
+    ],
+    "mecanica": ["arco (Draw Arrow)", "golpe de Rot", "esquiva", "barra de vida de chefe"],
+    "ensino": "O prompt 'Draw Arrow' aparece no canto antes de o arco ser usado, e a barra de vida do chefe no topo ensina o ritmo da luta.",
+    "ritmo": "Tensão alta, pico no meio da luta, alívio quando o chefe cai e surge a recompensa.",
+    "prints": [
+      "prints/02-18-20_guardiao-na-arena-das-lanternas.jpg"
+    ],
+    "licao_echoes": "Uma arena de lanternas e postes de fogo pode ser o palco do Guardião do Eclipse, com o perímetro desenhado pela luz."
+  },
+  {
+    "inicio": "02:21:00",
+    "fim": "02:24:00",
+    "area": "Chuva noturna, pote de Rot e combate com arco",
+    "tipo": "combate",
+    "resumo": "Depois do chefe, um pote azul guarda um recurso recém-encontrado. A chuva cai sobre a mata escura, e o personagem enfrenta inimigos com arco e um prompt 'Rot Arrow'.",
+    "composicao": [
+      "O pote azul no primeiro plano é um objeto de recompensa iluminado contra a escuridão.",
+      "A chuva cria um véu que separa planos e pede que o jogador olhe para a luz dos inimigos.",
+      "Os focos de luz azul nas mãos do personagem guiam o olhar para o alvo."
+    ],
+    "mecanica": ["recurso encontrado (Rot Found)", "arco com Rot (Rot Arrow)", "salvar em ponto de luz"],
+    "ensino": "A mensagem 'Rot Found!' aparece no alto com a barra de progresso, sem texto explicativo.",
+    "ritmo": "Recompensa curta, depois combate noturno com ritmo mais lento.",
+    "prints": [],
+    "licao_echoes": "Um pote de recurso com a mensagem de encontro na tela pode ser a forma de recompensar a exploração de cada canto."
+  },
+  {
+    "inicio": "02:24:00",
+    "fim": "02:26:00",
+    "area": "Trilha de lanternas, menu de memórias e círculo de runas",
+    "tipo": "exploracao",
+    "resumo": "A trilha de lanternas leva a um menu de memórias com um contador, depois a um aviso de chapéu novo no coletável de pinha. Um círculo de runas no chão, na clareira, indica uma passagem.",
+    "composicao": [
+      "Lanternas laterais formam uma trilha guiada, e o chão vermelho de rot marca o caminho.",
+      "O círculo de runas fica no centro da clareira, para onde a câmera converge.",
+      "A pinha no canto e a legenda curta do coletável guiam o olhar para o item."
+    ],
+    "mecanica": ["menu de memórias (contador)", "coletável com aviso de novo item", "círculo de runas"],
+    "ensino": "O aviso 'Pinecone - New Red Hat Available' ensina que coletar gera recompensa visual sem parar a ação.",
+    "ritmo": "Exploração calma com uma recompensa curta antes do chefe.",
+    "prints": [],
+    "licao_echoes": "Um aviso de item novo no canto da tela ensina a coletar sem interromper o passeio, e o círculo de runas indica o próximo passo."
+  },
+  {
+    "inicio": "02:26:00",
+    "fim": "02:30:40",
+    "area": "Chefe corrompido sob chuva, com fases e anéis de ataque",
+    "tipo": "chefe",
+    "resumo": "Um chefe corrompido, de corpo de raízes e núcleo luminoso, aparece na clareira sob chuva. A luta tem fases: o chefe ataca com anel vermelho no chão e o jogador golpeia pontos rosados nas costas do corpo. Uma esfera azul ao fim da luta encerra a fase.",
+    "composicao": [
+      "O núcleo luminoso no peito é o alvo principal e fica na altura da câmera.",
+      "O anel vermelho no chão marca o alcance do ataque e dá tempo de reação.",
+      "Os pontos rosados nas costas aparecem quando o chefe se vira, mostrando o momento de atacar."
+    ],
+    "mecanica": ["arco (Rot Arrow)", "golpe de espada", "esquiva do anel vermelho", "pontos de dano nas costas"],
+    "ensino": "O anel vermelho no chão é o sinal de ataque, e o barulho e a luz avisam antes de o golpe cair.",
+    "ritmo": "Tensão crescente com picos de fase; a esfera azul final abre um silêncio.",
+    "prints": [
+      "prints/02-28-39_anel-vermelho-de-ataque.jpg"
+    ],
+    "licao_echoes": "O sinal de ataque como um anel no chão, visível antes do golpe, pode servir de leitura para o chefe da Garça de Cinza."
+  },
+  {
+    "inicio": "02:30:40",
+    "fim": "02:36:40",
+    "area": "Cutscene de memórias: irmãos, proteção e culpa",
+    "tipo": "historia",
+    "resumo": "Depois do chefe, uma longa cena de memória mostra o personagem e os irmãos num acampamento, com legendas curtas sobre proteção e culpa. Termina com uma vista de montanha e um corte para a floresta.",
+    "composicao": [
+      "A paleta quente da fogueira contrasta com o azul frio da lembrança.",
+      "A montanha ao fundo, com névoa, marca uma mudança de cena e de tom.",
+      "Os close-ups alternam rostos e mãos, o que aproxima o espectador da emoção."
+    ],
+    "mecanica": ["cena de história sem controle"],
+    "ensino": "A história é contada sem texto de interface, só com legenda.",
+    "ritmo": "Alívio emocional longo, com quebra de ritmo depois da luta.",
+    "prints": [],
+    "licao_echoes": "Uma cena de lembrança com paleta fria contrastada com o fogo pode ser usada depois de cada sino curado."
+  },
+  {
+    "inicio": "02:36:40",
+    "fim": "02:38:40",
+    "area": "Clareira com círculo de runas, criaturas pequenas e pedra com inscrições",
+    "tipo": "exploracao",
+    "resumo": "O personagem acorda numa clareira com um círculo de runas no chão. Criaturas pequenas e escuras se reúnem em volta, e o caminho passa por uma pedra com inscrições e um ponto de salvar.",
+    "composicao": [
+      "O círculo de runas no chão marca o centro da clareira e mostra a área curada.",
+      "As criaturas se aproximam do personagem, então o grupo fica no primeiro plano.",
+      "A pedra com inscrições, à direita, serve de guia para a próxima trilha."
+    ],
+    "mecanica": ["pular de borda (Drop)", "salvar em ponto de luz"],
+    "ensino": "O prompt 'Drop' aparece na borda, sem texto. O ponto de salvar mostra o aviso 'Saving' no canto.",
+    "ritmo": "Alívio calmo depois do chefe, com convivência com as criaturas.",
+    "prints": [
+      "prints/02-37-04_clareira-com-circulo-de-runas.jpg"
+    ],
+    "licao_echoes": "Depois de cada chefe, uma clareira com um círculo de runas e criaturas que se aproximam mostra que a ilha voltou a ser habitável."
+  },
+  {
+    "inicio": "02:38:40",
+    "fim": "02:42:00",
+    "area": "Floresta de raízes gigantes com estátuas de santuário e um inimigo azul",
+    "tipo": "exploracao",
+    "resumo": "A trilha passa por uma estátua pequena de santuário entre samambaias, depois por um espírito branco que solta partículas ao pé de uma árvore. Um grupo de inimigos aparece na clareira seguinte e é enfrentado com os golpes de Rot. Uma estátua com cristal azul fica no fim da trilha.",
+    "composicao": [
+      "A estátua pequena, entre as samambaias, é o primeiro ponto de interesse e fica numa dobra do caminho.",
+      "A árvore enorme, com raízes que cruzam o caminho, funciona como moldura e indica o caminho certo.",
+      "O cristal azul da estátua brilha contra a folhagem escura, destacando o destino."
+    ],
+    "mecanica": ["golpes com Rot (Slam, Spin)", "arco", "observação de santuário"],
+    "ensino": "Os prompts de golpe aparecem no canto só quando o inimigo está perto; o jogador aprende a combater sem texto.",
+    "ritmo": "Exploração lenta, com combate curto na clareira e recompensa de cristal no fim.",
+    "prints": [],
+    "licao_echoes": "Uma estátua pequena com cristal azul na dobra da trilha pode ser o convite para o jogador olhar para a ilha antes de entrar na luta."
+  },
+  {
+    "inicio": "02:42:00",
+    "fim": "02:44:20",
+    "area": "Criaturas em torno de pedra, riacho raso e loja de itens de coleta",
+    "tipo": "coleta",
+    "resumo": "Um grupo de criaturas pequenas e escuras, uma delas com cogumelo vermelho, se reúne ao pé de uma pedra roxa. O caminho segue por um riacho raso e chega a uma loja com itens de coleta à venda por moedas.",
+    "composicao": [
+      "O grupo de criaturas se concentra no primeiro plano, junto da pedra roxa, o que destaca a cena como convivência.",
+      "O riacho raso corta o caminho em diagonal e vira um espelho que leva o olhar para a frente.",
+      "Na loja, a lista de itens ocupa o lado esquerdo e o personagem fica à direita, com o balcão no centro."
+    ],
+    "mecanica": ["loja com compra", "coleta de itens (cogumelo, pena, bolota, pinha)", "moeda de troca"],
+    "ensino": "A lista da loja mostra o nome do item e o preço, com botões 'Purchase' e 'Leave Store' no canto. O preço é igual para todos, o que deixa a troca fácil de entender.",
+    "ritmo": "Respiro calmo com convivência, depois o menu de compras.",
+    "prints": [],
+    "licao_echoes": "Uma loja com itens de coleta vendidos por preço fixo pode servir de ponto de troca na vila do farol sem depender de texto."
+  },
+  {
+    "inicio": "02:44:20",
+    "fim": "02:46:00",
+    "area": "Vila de madeira nas árvores, com pontes, roda d'água e torre ao fundo",
+    "tipo": "hub",
+    "resumo": "A trilha passa entre casas de madeira com bandeirolas vermelhas e chega a uma vila construída nas árvores. Uma roda d'água e pontes ligam os níveis, e uma torre aparece ao fundo, no alto da copa.",
+    "composicao": [
+      "As bandeirolas vermelhas no alto guiam o olhar para a entrada da vila.",
+      "A roda d'água e a ponte de madeira formam um eixo vertical que puxa o olhar para cima.",
+      "A torre ao fundo, sobre a copa, é o destino visível desde o início da vila."
+    ],
+    "mecanica": ["travessia por pontes", "subida de plataformas", "exploração de vila"],
+    "ensino": "O personagem entra na vila por um caminho largo e sem obstáculos; os desníveis são vencidos por pontes que aparecem na frente.",
+    "ritmo": "Pausa para explorar, com alternância entre casas e passagens altas.",
+    "prints": [],
+    "licao_echoes": "Uma vila de pontes e bandeirolas ao pé de uma torre dá um centro social para o farol, com a torre visível desde a chegada."
+  },
+  {
+    "inicio": "02:46:00",
+    "fim": "02:50:40",
+    "area": "Clareira do baú amaldiçoado em ondas, com linhas vermelhas e fases",
+    "tipo": "combate",
+    "resumo": "O desafio do baú acontece em uma clareira com trilhas de luz vermelha no chão e inimigos que chegam em ondas. O cronômetro e o contador de inimigos ficam no topo. Quando a última onda cai, o jogo salva e a recompensa aparece.",
+    "composicao": [
+      "As linhas vermelhas no chão mostram a zona de perigo e funcionam como o limite da arena.",
+      "O baú fica no fundo da clareira, enquadrado por pedras e um arco de madeira, como alvo da luta.",
+      "Os focos de luz azul nas mãos e no chão indicam os golpes que acertam."
+    ],
+    "mecanica": ["arco", "golpe em área (Slam)", "desafio por ondas", "cronômetro e contador"],
+    "ensino": "O contador de inimigos e o tempo ficam no topo; as linhas vermelhas ensinam a zona de perigo sem texto.",
+    "ritmo": "Pico de tensão em ondas sucessivas, com alívio quando o contador zera e o salvamento aparece.",
+    "prints": [],
+    "licao_echoes": "Um desafio em ondas com linhas no chão como zona de perigo pode ser uma prova opcional em cada ilha curada."
+  },
+  {
+    "inicio": "02:51:00",
+    "fim": "02:53:40",
+    "area": "Vila de madeira: santuário de cristal, mapa da vila e cogumelos",
+    "tipo": "hub",
+    "resumo": "O personagem usa uma força azul num santuário de cristal da vila e abre o mapa, onde a vila mostra uma lista de categorias de coleta. Depois, sobe por uma escada de pedra e recolhe cogumelos roxos de uma pilha de lenha.",
+    "composicao": [
+      "A porta de cristal azul no fundo de uma moldura de madeira é o foco, com o personagem em frente.",
+      "No mapa, a área da vila fica destacada com uma marcação dourada, e a lista de categorias fica ao lado.",
+      "A escada de pedra sobe em diagonal e é ladeada por grama, o que mostra o caminho sem marca."
+    ],
+    "mecanica": ["santuário de cristal", "mapa com lista de categorias", "coleta de cogumelos"],
+    "ensino": "O mapa mostra o nome da área e uma lista por categoria com contador de encontrados, o que mostra quanto ainda falta sem texto de tutorial.",
+    "ritmo": "Passeio calmo na vila, com pausa de contemplação diante do cristal.",
+    "prints": [],
+    "licao_echoes": "Uma porta de cristal numa vila de madeira, com a lista de categorias no mapa, pode ser o ponto de ligação entre o santuário e a coleta do farol."
+  },
+  {
+    "inicio": "02:53:40",
+    "fim": "02:57:00",
+    "area": "Margem do rio com roda d'água, pontes de tábua e combate com barreira",
+    "tipo": "travessia",
+    "resumo": "Saindo da vila, o caminho desce à margem de um rio com uma roda d'água grande. Há combates curtos, incluindo um escudo de folhas em forma de cúpula e uma explosão de arcos azuis. O trecho termina numa ponte de tábuas sobre a água.",
+    "composicao": [
+      "A roda d'água enorme, de madeira, vira um marco visível de longe e separa a vila da margem.",
+      "A ponte de tábuas atravessa o rio em linha reta, com o destino do outro lado visível desde o início.",
+      "A cúpula de folhas azuladas cria uma bolha que isola o personagem do resto da cena."
+    ],
+    "mecanica": ["escudo de folhas (cúpula)", "arco", "golpes com Rot (Slam, Spin)", "travessia de ponte"],
+    "ensino": "A cúpula de folhas aparece como efeito visual de defesa, sem texto, e o jogador a associa ao golpe que a gerou.",
+    "ritmo": "Alternância de combate curto com travessia larga, com alívio na ponte.",
+    "prints": [],
+    "licao_echoes": "Uma roda d'água grande à margem do rio pode marcar a passagem da vila para a travessia, visível de longe como o farol visto do mar."
+  },
+  {
+    "inicio": "02:57:00",
+    "fim": "02:59:40",
+    "area": "Pontes de corda sobre o rio e santuário de pedra com lanterna",
+    "tipo": "historia",
+    "resumo": "Uma ponte de corda atravessa o rio, levando a uma gruta de pedra com uma lanterna de santuário. Um NPC fala com o personagem junto à lanterna, e um conjunto de máscaras de raposa numa estaca aparece com legenda sobre deixar partir. O trecho termina diante de um arco de lanternas com fogo embaixo, e a legenda indica o próximo passo.",
+    "composicao": [
+      "A lanterna de pedra fica no centro da cena, em frente ao NPC, e serve de ponto de fala.",
+      "As máscaras presas à estaca formam uma linha que leva o olhar ao arco de lanternas adiante.",
+      "O arco com fogo embaixo é visto de longe e marca o destino."
+    ],
+    "mecanica": ["diálogo com NPC", "ponte de corda", "legenda com objetivo"],
+    "ensino": "O objetivo aparece como legenda curta no pé da tela, o que serve de convite sem parar a caminhada.",
+    "ritmo": "Respiro emocional com fala calma, depois um destino marcado.",
+    "prints": [],
+    "licao_echoes": "Uma lanterna de pedra como ponto de fala, com o objetivo dito em uma frase no pé da tela, pode ser o padrão de conversa com os guardiões do farol."
+  },
+  {
+    "inicio": "02:59:40",
+    "fim": "03:02:40",
+    "area": "Vila de casas de palha, campo de brotos e combate com gigante de casca",
+    "tipo": "combate",
+    "resumo": "A vila tem casas de palha e um campo de brotos pequenos no chão. Um gigante de casca e madeira surge e é enfrentado com arco e golpes de Rot; uma luta grande, com poucos inimigos menores ao redor.",
+    "composicao": [
+      "Os brotos no chão do campo mostram a vida voltando, em contraste com o solo nu de outras áreas.",
+      "O gigante fica em destaque na frente das casas, com o telhado de palha como fundo.",
+      "A vila em duas camadas, casas no alto e campo no chão, dá uma leitura clara de espaço habitado."
+    ],
+    "mecanica": ["arco (Draw Arrow)", "golpes com Rot (Slam, Spin, Release)", "combate contra inimigo grande"],
+    "ensino": "O prompt 'Draw Arrow' aparece antes do inimigo grande entrar em cena, o que ensina a mirar sem texto.",
+    "ritmo": "Pico de tensão com inimigo grande, depois o campo calmo com brotos.",
+    "prints": [],
+    "licao_echoes": "Brotos novos num campo de vila, plantados depois de uma luta, mostram o efeito da cura sem texto."
+  },
+  {
+    "inicio": "03:02:40",
+    "fim": "03:04:20",
+    "area": "Jardim de placas de runa e objeto azul a deslocar",
+    "tipo": "puzzle",
+    "resumo": "Em um jardim com placas de runa no chão, o personagem usa os comandos Move Object e Draw Arrow para mover um objeto azul até uma placa. O objeto brilha e deixa rastro azul no caminho.",
+    "composicao": [
+      "As placas de runa claras no gramado marcam o destino e são o alvo visual do objeto.",
+      "O objeto azul brilhante contrasta com o verde, o que o torna fácil de achar.",
+      "A pedra grande ao lado forma um limite que orienta o empurrão."
+    ],
+    "mecanica": ["mover objeto (Move Object)", "soltar objeto (Release Object)", "arco (Draw Arrow)"],
+    "ensino": "Os prompts 'Move Object' e 'Release Object' aparecem no canto quando o objeto está ao alcance, então o jogador aprende o comando na hora.",
+    "ritmo": "Pausa de pensamento, sem pressão de tempo.",
+    "prints": [],
+    "licao_echoes": "Um objeto de luz azul que se move até uma placa de runa pode ser um puzzle de eco: a gravação repete o movimento até a placa."
+  },
+  {
+    "inicio": "03:04:20",
+    "fim": "03:06:00",
+    "area": "Círculo de pedra com porta de madeira e cena escura de lembrança",
+    "tipo": "historia",
+    "resumo": "Num círculo de pedra com placas no chão, uma porta de madeira em forma de roda se abre. O trecho escurece, e uma cena de lembrança mostra uma figura com um cristal azul na mão, em close.",
+    "composicao": [
+      "A roda de madeira na porta tem um centro claro, e o círculo no chão repete o mesmo eixo.",
+      "A escuridão em volta concentra a luz no cristal e no rosto.",
+      "A figura em close deixa o espectador perto da emoção."
+    ],
+    "mecanica": ["círculo de runas", "cena de história"],
+    "ensino": "O círculo de runas com luz no centro repete o motivo do puzzle anterior, então o jogador já sabe o que a placa significa.",
+    "ritmo": "Silêncio e escuridão, com a luz voltando aos poucos.",
+    "prints": [],
+    "licao_echoes": "Uma porta redonda com círculo de runas no chão pode ser a entrada do santuário do eco, com o mesmo símbolo de cada placa."
+  },
+  {
+    "inicio": "03:06:00",
+    "fim": "03:08:40",
+    "area": "Lembrança sobre as raízes e o Rot pelo caminho",
+    "tipo": "historia",
+    "resumo": "Uma lembrança mostra uma figura falando sobre usar os recursos da terra e outra dizendo que a energia que corre pelas raízes é a mesma que puxou o personagem para o lugar. Depois, Kena segue pelo caminho com Rot, encontra um novo recurso e passa por um brilho azul na água.",
+    "composicao": [
+      "O close na figura com a ferramenta azul de metal faz a lembrança parecer um objeto em foco.",
+      "A água com brilho azul leva o olhar para o fundo escuro.",
+      "A luz azul do Rot ao longo do caminho marca a trilha de volta."
+    ],
+    "mecanica": ["coleta de Rot (Rot Found!)", "diálogo", "cena de história"],
+    "ensino": "A mensagem 'Rot Found!' com barra de progresso ensina o contador de recurso, sem texto explicativo.",
+    "ritmo": "Lembrança densa, depois um pequeno alívio na coleta.",
+    "prints": [],
+    "licao_echoes": "Uma lembrança com legenda curta sobre a energia do solo pode ser usada para explicar a corrupção do Echoes sem diálogo longo."
+  },
+  {
+    "inicio": "03:08:40",
+    "fim": "03:11:20",
+    "area": "Galeria escura com plataformas azuis sobre a água",
+    "tipo": "travessia",
+    "resumo": "O personagem entra numa galeria escura, com chuva e pouca luz, e atravessa plataformas de pedra que brilham em azul sobre uma água parada. A única luz vem das runas e dos cristais.",
+    "composicao": [
+      "As plataformas azuis brilhantes guiam o olhar de uma para a outra, e o caminho escuro fica destacado pela luz.",
+      "A escada de madeira leva para cima e se perde na escuridão, o que dá ao caminho uma sensação de profundidade.",
+      "A água escura reflete o brilho das plataformas e cria um segundo plano luminoso."
+    ],
+    "mecanica": ["travessia por plataformas", "pulo entre apoios", "observação de runas"],
+    "ensino": "As plataformas azuis brilhantes marcam o caminho; o jogador entende o próximo apoio pelo brilho, sem texto.",
+    "ritmo": "Tensão silenciosa, com travessias pontuais e pouca luz.",
+    "prints": [],
+    "licao_echoes": "Plataformas que brilham no escuro podem marcar a rota de uma galeria submersa do Echoes, sem depender de um mapa."
+  },
+  {
+    "inicio": "03:11:20",
+    "fim": "03:12:40",
+    "area": "Totem de anéis de runa atingido por flecha",
+    "tipo": "puzzle",
+    "resumo": "No alto de uma pilha de pedras, um totem com anéis azuis de runa aparece com o comando Draw Arrow. O personagem mira nos anéis para ativar o totem e seguir adiante. (Leitura de 360p; o efeito exato de cada anel não aparece claro.)",
+    "composicao": [
+      "O totem fica no alto da pilha, em silhueta contra a escuridão, então é o alvo principal.",
+      "Os anéis azuis brilham e marcam os pontos de mira.",
+      "O personagem fica em primeiro plano na base, o que mostra a distância até o alvo."
+    ],
+    "mecanica": ["arco (Draw Arrow)", "ativação por mira", "runas como alvo"],
+    "ensino": "O prompt 'Draw Arrow' aparece antes de o jogador ver o totem por inteiro, então ele associa o comando ao alvo.",
+    "ritmo": "Pausa de pensamento curta, sem pressão.",
+    "prints": [],
+    "licao_echoes": "Um totem de anéis azuis que se ativa com flecha pode virar um puzzle de eco: a flecha lançada na gravação anterior ativa o anel."
+  },
+  {
+    "inicio": "03:12:40",
+    "fim": "03:14:40",
+    "area": "Névoa com lanternas, bombas e combate contra inimigos pequenos",
+    "tipo": "combate",
+    "resumo": "A galeria se abre para uma área de névoa com lanternas. Inimigos pequenos aparecem em grupos; o jogador usa arco e bombas (Throw Bomb) e, às vezes, uma cúpula de energia para bloquear ataques.",
+    "composicao": [
+      "As lanternas nas laterais criam uma linha de luz que mostra o limite da área.",
+      "A névoa esconde o fundo, o que faz os inimigos aparecerem em camadas.",
+      "A pedra grande no centro serve de anteparo entre o jogador e os inimigos."
+    ],
+    "mecanica": ["arco (Draw Arrow)", "bomba (Throw Bomb)", "cúpula de defesa", "golpes com Rot"],
+    "ensino": "Os prompts 'Draw Arrow' e 'Throw Bomb' aparecem juntos no canto, um para cada item, o que ensina a alternância sem texto.",
+    "ritmo": "Combate contínuo, com picos quando os grupos chegam.",
+    "prints": [],
+    "licao_echoes": "Lanternas dos dois lados de uma névoa podem marcar o limite de uma área de combate do Echoes, com a luz guiando a leitura."
+  },
+  {
+    "inicio": "03:14:40",
+    "fim": "03:16:40",
+    "area": "Árvore de melhorias e cavidade com pedras azuis flutuantes",
+    "tipo": "exploracao",
+    "resumo": "Um menu de melhorias mostra duas árvores, uma de Kena e outra de Rot, com a pergunta 'Unlock this upgrade?' antes de comprar. Depois, na cavidade, pedras azuis flutuam acima de um banco de pedra e uma mensagem avisa um novo chapéu do Besouro.",
+    "composicao": [
+      "As duas árvores de melhoria ficam lado a lado, com ícones que mostram a ligação entre elas.",
+      "As pedras azuis flutuam no centro da cavidade, e a luz em volta delas guia o olhar.",
+      "O banco de pedra embaixo serve de apoio visual para a altura."
+    ],
+    "mecanica": ["árvore de melhorias (Kena e Rot)", "confirmação de compra", "coletável com aviso de novo item"],
+    "ensino": "A pergunta 'Unlock this upgrade?' com Accept e Cancel ensina a comprar sem texto longo. O aviso 'New Rot Hat Available' ensina a coletar.",
+    "ritmo": "Pausa de progressão, com exploração calma depois.",
+    "prints": [],
+    "licao_echoes": "Uma árvore de melhorias com duas colunas (personagem e eco) e uma confirmação simples pode mostrar a progressão do eco sem texto."
+  },
+  {
+    "inicio": "03:16:40",
+    "fim": "03:18:00",
+    "area": "Esfera azul gigante de Rot e marca de salvamento",
+    "tipo": "combate",
+    "resumo": "Num ponto com marcador de salvar, o personagem lança uma bomba de Rot e acumula uma esfera azul gigante, que ocupa a tela. O trecho termina nessa imagem, no fim da parte 2 do vídeo.",
+    "composicao": [
+      "A esfera ocupa quase toda a tela e, por contraste, deixa o personagem pequeno à esquerda.",
+      "O marcador de salvamento no canto guia a leitura do momento.",
+      "A pedra com lanterna ao lado sinaliza o ponto de descanso."
+    ],
+    "mecanica": ["bomba de Rot (Rot Bomb)", "habilidade de área com esfera", "salvamento"],
+    "ensino": "O aviso 'Rot Bomb' aparece no canto antes do uso, e a esfera mostra o efeito em escala grande.",
+    "ritmo": "Pico visual antes de uma transição.",
+    "prints": [],
+    "licao_echoes": "Uma habilidade de área com esfera grande é uma imagem forte para o clímax do eco, desde que a leitura do alcance seja clara antes do disparo."
+  }
+]
