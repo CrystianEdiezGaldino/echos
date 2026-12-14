@@ -263,7 +263,8 @@ func _on_liberated(e: Dictionary) -> void:
 	_missions.set_boss_active(false)
 	_session.broadcast_event(EV_LIBERATED, {"boss_id": BOSS_ID, "antlers": str(e["antlers"]),
 		"head_lowered": bool(e["head_lowered"])})
-	_session.broadcast_event("narration_requested", {"topic_id": TOPIC_MASK_FALLS})
+	if StoryCues.linked:
+		_session.broadcast_event("narration_requested", {"topic_id": TOPIC_MASK_FALLS})
 
 
 func _broadcast_boss_state() -> void:

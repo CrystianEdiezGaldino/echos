@@ -4,7 +4,7 @@ extends Node
 ## até a última posição recebida. Não decide golpe, dano nem derrota.
 ##
 ## Todos os GLB de MODELS têm os mesmos clipes: parado e andar (repetem), ataque, dano e morte (uma vez).
-## O Musgo Vivo tem também "cura" e a Garça de Cinza tem "pouso" (golpe próprio, ver KIND_CLIPS). Em
+## O Musgo Vivo e o Sineiro Vazio têm também "cura" (canalização) e a Garça de Cinza tem "pouso" (golpe próprio, ver KIND_CLIPS). Em
 ## "ataque", "cura" e "pouso" o golpe cai em STRIKE_MARK segundos do clipe, que estica para o golpe cair
 ## no fim do aviso do servidor.
 
@@ -14,6 +14,12 @@ const MODELS := {
 	"musgo_vivo": "res://art/models/musgo_vivo/MOB_MusgoVivo.glb",
 	"siri_de_sal": "res://art/models/siri_de_sal/MOB_SiriDeSal.glb",
 	"garca_de_cinza": "res://art/models/garca_de_cinza/MOB_GarcaDeCinza.glb",
+	"enguia": "res://art/models/enguia/MOB_Enguia.glb",
+	"eco_perdido": "res://art/models/eco_perdido/MOB_EcoPerdido.glb",
+	"gaivota_de_vidro": "res://art/models/gaivota_de_vidro/MOB_GaivotaDeVidro.glb",
+	"caramujo": "res://art/models/caramujo/MOB_Caramujo.glb",
+	"caranguejo_coral": "res://art/models/caranguejo_coral/MOB_CaranguejoCoral.glb",
+	"sineiro_vazio": "res://art/models/sineiro_vazio/MOB_SineiroVazio.glb",
 }
 ## Golpes com clipe próprio (tipo do aviso -> clipe); os outros tocam "ataque".
 const KIND_CLIPS := {
@@ -26,6 +32,12 @@ const HEIGHTS := {
 	"musgo_vivo": 0.95,
 	"siri_de_sal": 1.1,
 	"garca_de_cinza": 3.4,
+	"enguia": 0.8,
+	"eco_perdido": 1.7,
+	"gaivota_de_vidro": 2.3,            # paira acima do chão
+	"caramujo": 0.85,
+	"caranguejo_coral": 1.25,
+	"sineiro_vazio": 1.6,
 }
 const ANIM_IDLE := "parado"
 const ANIM_WALK := "andar"

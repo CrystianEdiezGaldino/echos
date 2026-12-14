@@ -19,6 +19,7 @@ const SKY_FIRST_TOLL := 2
 
 func after_each() -> void:
 	StoryCues.prologue_on_join = false
+	StoryCues.linked = false
 	CervoSystem.island_gate = false
 	TempleSystem.calm_clock = GameConst.CALM_CLOCK_DEFAULT
 
@@ -40,9 +41,25 @@ func test_bridge_gate_stays_closed_until_porto_is_done() -> void:
 	rig.close()
 
 
-func test_bridge_has_no_gate_outside_the_act_flow() -> void:
-	var rig := _open(212)
-	check(not _has_gate(rig.server.session.room_obstacles(GameConst.CERVO_ROOM_ID)), "sem portão fora do fluxo do Ato I")
+## Fora do fluxo do Ato I (StoryCues.linked falso, como nos cenários de teste): M02 conclui, mas nada de história
+## é enviado (sem cartão do capítulo 2) e a ponte não ganha portão.
+func test_no_story_or_gate_outside_the_act_flow() -> void:
+	StoryCues.linked = false
+	var rig := RoomRig.new()
+	check_eq(rig.open(tree, 212, null), OK, "servidor de teste abre")
+	var ari := rig.add_client("Ari")
+	check(await rig.wait_all_ready(CONNECT_SECONDS), "entrada na partida")
+	var pid := ari.player_id()
+	var missions: MissionSystem = rig.chapter["missions"]
+	missions.push_event({"type": MissionIds.EV_TALK_NPC, "actor": pid, "npc": "iara"})
+	missions.push_event({"type": MissionIds.EV_DODGE, "actor": pid})
+	missions.push_event({"type": MissionIds.EV_TARGET_HIT, "actor": pid, "target_id": "dummy_1"})
+	missions.push_event({"type": MissionIds.EV_PLATE_ENGRAVED, "actor": pid, "plate_id": GameConst.PROOF_PLATE_ID})
+	await rig.pump_for(SETTLE_SECONDS)
+	check_eq(ari.count("chapter_started"), 0, "sem cartão do capítulo fora do Ato I")
+	check_eq(ari.count("narration_requested"), 0, "sem narração fora do Ato I")
+	check_eq(ari.count("sky_state_requested"), 0, "sem céu fora do Ato I")
+	check(not _has_gate(rig.server.session.room_obstacles(GameConst.CERVO_ROOM_ID)), "sem portão fora do Ato I")
 	rig.close()
 
 
@@ -54,6 +71,7 @@ func _has_gate(obstacles: Array[Rect2]) -> bool:
 
 
 func _open(seed_value: int) -> RoomRig:
+	StoryCues.linked = true
 	var rig := RoomRig.new()
 	check_eq(rig.open(tree, seed_value, null), OK, "servidor de teste abre")
 	return rig

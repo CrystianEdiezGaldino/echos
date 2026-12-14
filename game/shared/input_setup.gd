@@ -1,13 +1,17 @@
 class_name InputSetup
 extends RefCounted
 ## Ações de entrada padrão (04-Combate). Criadas em código para permitir remapeamento.
+## Movimento de combate: Espaço pula, Shift rola (esquiva), Ctrl dá o dash (também dois toques na direção).
+## jump e dash também estão no [input] do project.godot, com as mesmas teclas.
 
 const DEFAULTS := {
 	"move_up": [KEY_W],
 	"move_down": [KEY_S],
 	"move_left": [KEY_A],
 	"move_right": [KEY_D],
-	"dodge": [KEY_SPACE],
+	"jump": [KEY_SPACE],
+	"dodge": [KEY_SHIFT],
+	"dash": [KEY_CTRL],
 	"interact": [KEY_E],
 	"echo": [KEY_V],
 	"ability_q": [KEY_Q],

@@ -1,0 +1,10 @@
+[
+  {"id": "NPC_Anil", "face_limit": 5000,
+   "prompt": "Anil, an anthropomorphic indigo-blue cat wizard standing upright on two legs in a relaxed A-pose, arms slightly away from the body, grumpy frowning face, long patched purple coat with mismatched cloth patches and a small golden spiral embroidery, leather belt, game character for a cozy watercolor adventure game, hand-painted watercolor texture, soft muted colors, full body, clean silhouette"},
+  {"id": "MOB_SineiroVazio", "face_limit": 3000,
+   "prompt": "Sineiro Vazio, a hollow bronze construct shaped like a large bell walking on two short stubby bronze legs, the bell is the torso with a dark empty mouth opening at the bottom, two thin bronze arms holding a small clapper hammer, engraved golden spiral on the bell, a glowing violet crack across the bronze, matte aged brass with soft green patina, stylized hand-painted watercolor texture, game enemy, full body"},
+  {"id": "MOB_GaivotaDeVidro", "face_limit": 3000,
+   "prompt": "Gaivota de Vidro, a seagull made of frosted sea glass, wings fully spread open horizontally, translucent pale sea-green and cream glass feathers with painted highlights, golden spiral pattern on each wing, a thin glowing violet crack on the chest, warm yellow beak, stylized hand-painted watercolor texture, game enemy, clean silhouette"},
+  {"id": "MOB_Enguia", "face_limit": 3000,
+   "prompt": "Enguia, a long sea eel enemy with its body stretched straight out horizontally, smooth slender body with a long dorsal fin, deep indigo-blue back fading to a cream belly, golden spiral markings along its side, a glowing violet crack near its head, open mouth with small teeth, stylized hand-painted watercolor texture, game enemy, full body"}
+]

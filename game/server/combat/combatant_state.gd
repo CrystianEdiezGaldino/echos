@@ -32,6 +32,7 @@ var stamina: float = GameConst.BASE_STAMINA
 
 var position: Vector3 = Vector3.ZERO
 var facing: Vector3 = Vector3(0.0, 0.0, -1.0)
+var air_height: float = 0.0    # m acima do piso (pulo do jogador): a sala copia da simulação a cada passo
 
 # Queda
 var downed: bool = false
@@ -108,6 +109,12 @@ func is_invulnerable() -> bool:
 
 func is_boss() -> bool:
 	return size_class == SIZE_BOSS
+
+
+## Pulo alto o bastante para passar por cima de um perigo rasteiro (onda do treino, anel no chão).
+## Quem resolve um golpe rasteiro pergunta aqui antes de aplicar o dano.
+func clears_ground_hazard() -> bool:
+	return air_height >= GameConst.GROUND_HAZARD_CLEARANCE - TIME_EPS
 
 
 ## Escudos não se somam: vale o maior.

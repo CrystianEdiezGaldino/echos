@@ -114,6 +114,11 @@ func _resolve(w: CombatWorld, pending: Dictionary) -> void:
 	var e: Dictionary = pending["entry"]
 	w.emit("danger_cleared", {"warning_id": pending["id"]})
 	for p in w.players():
-		if p.is_alive() and _inside(e, p.position):
-			w.apply_damage(p.id, float(e["power"]), float(e["coefficient"]), e["origin"], "wave",
-					{"kind": "wave"})
+		if not p.is_alive() or not _inside(e, p.position):
+			continue
+		# A onda corre rente ao chão (entrada "ground", padrão true): o pulo passa por cima.
+		if bool(e.get("ground", true)) and p.clears_ground_hazard():
+			w.emit("dodged", {"target": p.id, "source": "wave", "by": "jump"})
+			continue
+		w.apply_damage(p.id, float(e["power"]), float(e["coefficient"]), e["origin"], "wave",
+				{"kind": "wave"})

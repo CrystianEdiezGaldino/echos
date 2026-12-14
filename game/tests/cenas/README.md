@@ -6,7 +6,7 @@ Cena padrão para mostrar, testar e gravar mecânicas. Não é a cena de produç
 
     godot --path game res://tests/cenas/cena_teste.tscn -- --cenario=<nome> [--personagem=aria|bram|iris]
 
-Cenários: `treino`, `templo`, `dialogo`, `ponte`, `sino`, `narrador`, `chefe_cervo`, `chefe_garca`, `chefe_guardiao`. Sem `--cenario`, roda `treino`.
+Cenários: `treino`, `movimento`, `templo`, `dialogo`, `ponte`, `sino`, `narrador`, `chefe_cervo`, `chefe_garca`, `chefe_guardiao`, `anil_objetos`. Sem `--cenario`, roda `treino`.
 
 Gravar (só a cena de teste, pela ferramenta da casa):
 
@@ -18,7 +18,8 @@ Gravar (só a cena de teste, pela ferramenta da casa):
 - Chão neutro com grade leve no lugar do piso de produção. A sala de prova fica (a placa e o portão vêm dela).
 - `--personagem` escolhe a afinidade do solo (Aria = Vendaval, Bram = Maré, Íris = Brasa).
 - O Cervo da Maré aparece com o modelo animado `art/models/cervo/MOB_CervoMare.glb` (só aqui; a produção ainda usa o corpo provisório). O `CervoModelView` escolhe o clipe pelos eventos do servidor: aviso de investida, chifrada e anel, corrida, tranco, atordoado e libertação.
-- No cenário `bestiario`, Água-viva, Vigia Oco, Musgo Vivo e Siri de Sal (este no fim da fila) aparecem com os modelos animados de `art/models/` (só aqui). O `MobModelView` toca parado/andar e, pelos eventos da IA, ataque (esticado até o fim do aviso), cura (Musgo), dano e morte. Os outros adversários seguem em cápsula.
+- No cenário `bestiario`, todos os dez adversários do bestiário (Água-viva, Enguia, Vigia Oco, Eco Perdido, Musgo Vivo, Gaivota de Vidro, Caramujo, Caranguejo Coral, Sineiro Vazio, Garça de Cinza) e o Siri de Sal (no fim da fila) aparecem com os modelos animados de `art/models/` (só aqui). O `MobModelView` toca parado/andar e, pelos eventos da IA, ataque (esticado até o fim do aviso), cura (Musgo; o Sineiro toca o próprio sino na canalização), pouso (Garça), dano e morte.
+- O cenário `anil_objetos` mostra a Anil (narradora; ciclo parado → falar → andar ida e volta) e, em pedestais que giram, a Bússola da Iara e o Sino Mudo. Só mostruário: não mexe em missão nem diálogo.
 - A cada segundo, o servidor imprime uma linha `[estado]` (ponte atravessada, arena, M04, M05), e o roteiro imprime `[roteiro] t=... pos=...`. Os dois servem para a verificação headless.
 
 ## Como acrescentar um cenário
@@ -35,7 +36,10 @@ Passos de roteiro (um por item do array):
 |---|---|
 | `{"walk": Vector3}` | anda até o ponto (chão, xz) |
 | `{"press": "interact"}` / `"echo"` / `"ability_q"` ... | uma intenção |
-| `{"dodge": Vector2}` | esquiva na direção |
+| `{"dodge": Vector2}` | esquiva (rolamento, Shift) na direção |
+| `{"dash": Vector2}` | dash (Ctrl) na direção; `Vector2.ZERO` = para a frente |
+| `{"jump": Vector2}` | pulo (Espaço), andando na direção no mesmo passo |
+| `{"until": Callable}` | fica parado até a função devolver true (ex.: fim de um aviso de perigo no servidor) |
 | `{"attack": Vector3}` | golpe básico com mira |
 | `{"wait": segundos}` | fica parado |
 | `{"talk": true}` | conversa com a Iara |
@@ -46,6 +50,7 @@ O roteiro só produz entradas. Quem decide é o servidor.
 ## Cenários
 
 - `treino`: porta, esquiva, golpe no alvo, placa com eco (roteiro do treino).
+- `movimento`: circuito do movimento de combate na sala de treino. Pulo sobre o anel e sobre a faixa da onda, rolamento através do cone (invulnerável), dois dash seguidos (as cargas somem e voltam no anel de vigor) e duas correntes de três golpes no boneco (pausa no impacto, recuo, tremor suave). Log `[movimento]` com cada ação prevista e cada resultado do servidor.
 - `templo`: Iara, expedição, placa, três altares, sino trancado (roteiro do templo).
 - `dialogo`: chega perto da Iara e conversa.
 - `ponte`: M01 a M03 feitos pelo servidor. Entra na ponte, vai além de z 16, volta à porta de saída, aperta V na sala de prova; o eco cruza a ponte. Depois entra na arena e troca golpes com o Cervo.

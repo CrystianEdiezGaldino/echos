@@ -44,4 +44,14 @@ static func install_chapter(session: NetSession, progression: ProgressionService
 	session.register_system(cervo)
 	session.player_left.connect(cervo.on_player_left)
 	var story := StoryCues.new(session, missions)
-	return {"training": training, "missions": missions, "temple": temple, "cervo": cervo, "story": story}
+	return {"training": training, "missions": missions, "temple": temple, "cervo": cervo, "story": story,
+		"proof": proof}
+
+
+## Cena de teste: chefes de arena (Garça de Cinza e Guardião do Eclipse) lutam na sala de prova.
+## Só a cena de teste chama esta instalação; o capítulo de produção não tem estes chefes.
+static func install_arena_fights(session: NetSession, proof: ProofRoomSystem) -> ArenaFightSystem:
+	var system := ArenaFightSystem.new(session, proof)
+	session.register_system(system)
+	session.player_left.connect(system.on_player_left)
+	return system

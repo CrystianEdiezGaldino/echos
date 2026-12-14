@@ -22,7 +22,7 @@ func test_rebind_accepts_mouse_and_rejects_unknown_action() -> void:
 func test_reset_bindings_restores_defaults() -> void:
 	settings.rebind("dodge", key_event(KEY_Z))
 	settings.reset_bindings()
-	check_eq(UiKeys.label("dodge"), "Space", "padrão volta")
+	check_eq(UiKeys.label("dodge"), "Shift", "padrão volta (rolamento no Shift; Espaço é o pulo)")
 	check_eq((settings.values["bindings"] as Dictionary).size(), 0, "sem remapeamentos guardados")
 
 

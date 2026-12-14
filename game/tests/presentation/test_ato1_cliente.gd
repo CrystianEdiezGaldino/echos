@@ -21,6 +21,26 @@ func test_completed_mission_opens_its_island_on_the_event_bus() -> void:
 		"só missões de ilha concluídas abrem a ilha (M01 e M03 ainda não)")
 
 
+## Narração fora de conversa avança sozinha (sem E) e some quando um perigo aparece.
+func test_narration_advances_alone_and_stops_at_danger() -> void:
+	var legend := NarrationLegend.new()
+	var player := NarrationPlayer.new()
+	tree.root.add_child(legend)
+	tree.root.add_child(player)
+	player.setup(legend)
+	check(player.play("cap3_cervo"), "tópico da máscara começa")
+	var first := String((player.runner.current_line() as Dictionary).get("text", ""))
+	var moved := await _wait_for(func() -> bool:
+		return not player.is_playing() or String((player.runner.current_line() as Dictionary).get("text", "")) != first,
+		WAIT_SECONDS)
+	check(moved, "a fala avança sozinha pelo tempo de leitura, sem E")
+	check(player.play("cap3_cervo"), "tópico recomeça")
+	EventBus.danger_warning.emit("aviso_teste", "rect", {}, 1.0)
+	check(not player.is_playing(), "aviso de perigo encerra a narração")
+	player.queue_free()
+	legend.queue_free()
+
+
 func _wait_for(condition: Callable, seconds: float) -> bool:
 	var started := Time.get_ticks_msec()
 	while Time.get_ticks_msec() - started < seconds * 1000.0:

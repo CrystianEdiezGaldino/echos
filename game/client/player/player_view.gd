@@ -4,26 +4,80 @@ extends Node3D
 ## Só mostra: a colisão e a posição vêm de CharacterSim. O osso Hips é travado no plano
 ## (sem deslocamento horizontal do clipe), então o modelo nunca empurra a posição lógica.
 ## A velocidade real escolhe o clipe e ajusta a passada: anda mais rápido, passo mais rápido.
+##
+## Movimento de combate por código (o modelo só tem Idle, Walk e Run): o corpo gira em volta de um
+## pivô na cintura. Rolamento = cambalhota para a frente encolhida; dash = inclinado e esticado;
+## pulo = altura da simulação, compressão na saída e no pouso; golpes = torção do tronco (1 e 2) e
+## giro inteiro com pulinho (3). Sombra redonda no piso (lê a altura do pulo de cima) e brilho
+## curto enquanto a esquiva protege. hold(s) congela tudo por um instante (pausa no impacto).
 
 const ARI_SCENE := "res://art/models/ari/Ari.glb"
 const ROOT_BONE := "mixamorig_Hips"
 const CLIP_IDLE := "Idle"
 const CLIP_WALK := "Walk"
 const CLIP_RUN := "Run"
+const PIVOT_HEIGHT := 0.9            # m: cintura, centro da cambalhota e dos giros
+const ROLL_TUCK := 0.3               # quanto o corpo encolhe no meio do rolamento
+const DASH_LEAN := 0.45              # rad de inclinação para a frente no dash
+const DASH_STRETCH := 0.12           # alongamento no sentido do dash
+const SWING_TWIST := [[-0.9, 0.8], [0.8, -0.9]]   # rad de torção (de, para) nos golpes 1 e 2
+const SWING_LEAN := 0.18             # rad de inclinação no golpe
+const FINISH_HOP := 0.25             # m do pulinho do 3º golpe
+const AIR_CLIP_RATE := 0.35          # passada lenta no ar
+const SQUASH_STIFFNESS := 320.0      # mola da compressão (saída e pouso)
+const SQUASH_DAMPING := 16.0
+const TAKEOFF_STRETCH := 0.16
+const LAND_SQUASH := -0.24
+const SHADOW_SIZE := 1.0             # m de diâmetro da sombra no piso
+const SHADOW_ALPHA := 0.32
+const SHADOW_LIFT := 0.015
+const SHADOW_COLOR := Color("#3E3026")
+const GLOW_SIZE := 2.2               # m do brilho da esquiva
+const GLOW_COLOR := Color("#DFF7FF")
+const GLOW_ALPHA := 0.55
 
 var current_clip := ""
+var height := 0.0                     # m acima do piso (da simulação)
+var roll_progress := -1.0             # 0..1 durante o rolamento, -1 fora dele
+var dashing := false
+var swing_index := -1
+var swing_progress := -1.0            # 0..1 durante o golpe
+var invulnerable := false
 var _model: Node3D
+var _body: Node3D                     # pivô na cintura: rola, inclina, torce, encolhe
+var _shadow: MeshInstance3D
+var _glow: MeshInstance3D
 var _player: AnimationPlayer
 var _skeleton: Skeleton3D
 var _root_bone := -1
 var _rest_xz := Vector2.ZERO
+var _hold_left := 0.0
+var _squash := 0.0
+var _squash_vel := 0.0
+var _rising := false
 
 
 func _ready() -> void:
+	_body = Node3D.new()
+	_body.name = "Corpo"
+	add_child(_body)
+	_shadow = _make_disc(SHADOW_SIZE, SHADOW_COLOR, SHADOW_ALPHA, false)
+	_shadow.name = "Sombra"
+	add_child(_shadow)
+	_glow = _make_disc(GLOW_SIZE, GLOW_COLOR, GLOW_ALPHA, true)
+	_glow.name = "BrilhoEsquiva"
+	_glow.visible = false
+	_body.add_child(_glow)
 	_build_model()
+	_compose_body()
 
 
 func _process(delta: float) -> void:
+	if _hold_left > 0.0:
+		_hold_left = maxf(0.0, _hold_left - delta)
+		return
+	_step_squash(delta)
+	_compose_body()
 	if _player == null:
 		return
 	_player.advance(delta)
@@ -37,9 +91,90 @@ func set_pose(world_pos: Vector3, yaw: float, speed: float) -> void:
 	_select_clip(speed)
 
 
+## Estado de movimento da simulação prevista (pulo, rolamento, dash, golpe, invulnerabilidade).
+func apply_sim(sim: CharacterSim) -> void:
+	height = sim.height
+	_rising = sim.vertical_speed > 0.0
+	roll_progress = 1.0 - sim.dodge_time_left / GameConst.DODGE_TIME if sim.dodge_time_left > 0.0 else -1.0
+	dashing = sim.dash_time_left > 0.0
+	swing_index = sim.swing_index
+	swing_progress = 1.0 - sim.swing_left / GameConst.BASIC_SWING_TIME if sim.swing_left > 0.0 else -1.0
+	invulnerable = sim.iframes_left > 0.0
+	if _player != null and (height > 0.0 or roll_progress >= 0.0):
+		_player.speed_scale = AIR_CLIP_RATE if roll_progress < 0.0 else 0.0
+
+
+## Pausa no impacto: congela clipe e pose por alguns centésimos.
+func hold(seconds: float) -> void:
+	_hold_left = maxf(_hold_left, seconds)
+
+
+func is_held() -> bool:
+	return _hold_left > 0.0
+
+
+func play_takeoff() -> void:
+	_squash = TAKEOFF_STRETCH
+	_squash_vel = 0.0
+
+
+func play_land() -> void:
+	_squash = LAND_SQUASH
+	_squash_vel = 0.0
+
+
+## Transformação do corpo (pivô na cintura), para testes e diagnóstico.
+func body_transform() -> Transform3D:
+	return _body.transform if _body != null else Transform3D.IDENTITY
+
+
 ## Altura real do modelo medida no glb (metros). Para diagnóstico e testes.
 func model_height() -> float:
 	return _model.scale.y * _measure_height() if _model != null else 0.0
+
+
+func _step_squash(delta: float) -> void:
+	var accel := -SQUASH_STIFFNESS * _squash - SQUASH_DAMPING * _squash_vel
+	_squash_vel += accel * delta
+	_squash += _squash_vel * delta
+
+
+## Junta pulo, rolamento, dash, golpe e compressão numa transformação do pivô.
+func _compose_body() -> void:
+	if _body == null:
+		return
+	var basis := Basis.IDENTITY
+	var stretch := Vector3(1.0 - _squash * 0.5, 1.0 + _squash, 1.0 - _squash * 0.5)
+	var lift := height
+	if roll_progress >= 0.0:
+		basis = Basis(Vector3.RIGHT, roll_progress * TAU)
+		var tuck := 1.0 - ROLL_TUCK * sin(PI * roll_progress)
+		stretch *= Vector3(1.0, tuck, tuck)
+	elif dashing:
+		basis = Basis(Vector3.RIGHT, DASH_LEAN)
+		stretch *= Vector3(1.0 - DASH_STRETCH * 0.5, 1.0 - DASH_STRETCH * 0.5, 1.0 + DASH_STRETCH)
+	elif swing_progress >= 0.0:
+		var swing := _swing_pose()
+		basis = swing["basis"]
+		lift += float(swing["hop"])
+	elif height > 0.0 and _rising:
+		stretch *= Vector3(0.96, 1.06, 0.96)
+	_body.transform = Transform3D(basis.scaled(stretch), Vector3(0.0, PIVOT_HEIGHT + lift, 0.0))
+	_shadow.position = Vector3(0.0, SHADOW_LIFT, 0.0)
+	var k := clampf(height / GameConst.JUMP_HEIGHT, 0.0, 1.0)
+	_shadow.scale = Vector3.ONE * lerpf(1.0, 0.6, k)
+	_glow.visible = invulnerable
+
+
+## Golpes 1 e 2: torção rápida do tronco com inclinação; golpe 3: giro inteiro com pulinho.
+func _swing_pose() -> Dictionary:
+	var t := ease(swing_progress, 0.4)
+	if swing_index == 2:
+		return {"basis": Basis(Vector3.UP, t * TAU) * Basis(Vector3.RIGHT, SWING_LEAN),
+			"hop": FINISH_HOP * sin(PI * swing_progress)}
+	var twist: Array = SWING_TWIST[clampi(swing_index, 0, 1)]
+	var angle := lerpf(float(twist[0]), float(twist[1]), t)
+	return {"basis": Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, SWING_LEAN * sin(PI * swing_progress)), "hop": 0.0}
 
 
 func _build_model() -> void:
@@ -48,7 +183,7 @@ func _build_model() -> void:
 		push_error("PlayerView: não carregou %s (rode --import)" % ARI_SCENE)
 		return
 	_model = scene.instantiate() as Node3D
-	add_child(_model)
+	_body.add_child(_model)
 	RenderMaterials.apply_to_character(_model)
 	_player = _find_first(_model, "AnimationPlayer") as AnimationPlayer
 	_skeleton = _find_first(_model, "Skeleton3D") as Skeleton3D
@@ -93,7 +228,7 @@ func _lock_root_motion() -> void:
 	_skeleton.set_bone_pose_position(_root_bone, Vector3(_rest_xz.x, pose.y, _rest_xz.y))
 
 
-## Escala o modelo para a altura de referência e apoia os pés no piso (y = 0).
+## Escala o modelo para a altura de referência e apoia os pés no piso (y = 0) sob o pivô.
 func _fit_to_height(target_height: float) -> void:
 	var measured := _measure_height()
 	if measured <= 0.0:
@@ -101,7 +236,7 @@ func _fit_to_height(target_height: float) -> void:
 		return
 	var k := target_height / measured
 	_model.scale = Vector3.ONE * k
-	_model.position = Vector3.ZERO
+	_model.position = Vector3(0.0, -PIVOT_HEIGHT, 0.0)
 
 
 func _measure_height() -> float:
@@ -113,6 +248,43 @@ func _measure_height() -> float:
 		box = local if first else box.merge(local)
 		first = false
 	return box.size.y
+
+
+## Disco macio (gradiente radial): sombra no piso ou brilho de frente para a câmera (aditivo).
+static func _make_disc(size: float, color: Color, alpha: float, billboard: bool) -> MeshInstance3D:
+	var node := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(size, size)
+	if not billboard:
+		quad.orientation = PlaneMesh.FACE_Y
+	node.mesh = quad
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(color, alpha)
+	mat.albedo_texture = _soft_dot()
+	mat.no_depth_test = false
+	if billboard:
+		mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	node.material_override = mat
+	return node
+
+
+static func _soft_dot() -> GradientTexture2D:
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color(1.0, 1.0, 1.0, 1.0))
+	gradient.set_color(1, Color(1.0, 1.0, 1.0, 0.0))
+	gradient.add_point(0.55, Color(1.0, 1.0, 1.0, 0.6))
+	var tex := GradientTexture2D.new()
+	tex.gradient = gradient
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 64
+	tex.height = 64
+	return tex
 
 
 static func _find_first(root: Node, type_name: String) -> Node:

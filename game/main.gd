@@ -136,7 +136,8 @@ func _start_server(port: int, bind_address: String) -> void:
 	var proof := MatchAssembler.install_proof_room(_server.session)
 	TempleSystem.calm_clock = calm_clock_from_settings()
 	StoryCues.prologue_on_join = scene_file_path == "res://main.tscn"
-	CervoSystem.island_gate = StoryCues.prologue_on_join
+	StoryCues.linked = StoryCues.prologue_on_join
+	CervoSystem.island_gate = StoryCues.linked
 	_chapter = MatchAssembler.install_chapter(_server.session, null, proof)
 	print("Servidor ouvindo em %s:%d (versão %s)" % [bind_address, _server.bound_port, GameConst.PROTOCOL_VERSION])
 

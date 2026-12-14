@@ -231,7 +231,7 @@ func _bell_data() -> Dictionary:
 
 ## Pede ao cliente a troca de céu, uma vez por estado e por partida.
 func _send_sky(state: int, seconds: float) -> void:
-	if _sky_sent.has(state):
+	if not StoryCues.linked or _sky_sent.has(state):
 		return
 	_sky_sent[state] = true
 	_session.broadcast_event("sky_state_requested", {"state": state, "seconds": seconds})

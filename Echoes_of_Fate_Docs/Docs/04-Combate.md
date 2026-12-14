@@ -1,8 +1,82 @@
 # Combate, controles e tempo
 
-Câmera vista de cima, com os modos descritos em [Câmera](#câmera). WASD relativo à tela, cursor projetado no chão. Clique esquerdo encadeia três pulsos de 0,8 / 0,9 / 1,3 vezes o poder a cada 0,4 s. Direito mantém guarda frontal de 120°, reduz 60% do dano e consome 20 de vigor por segundo. Espaço desloca 4 m em 0,3 s com 0,18 s de invulnerabilidade por 30 de vigor. Movimento de 5,5 m/s. E interage. Q, R, F e C usam técnicas. T desperta. V ativa o eco. Tab abre inventário sem pausar o grupo. Remapeamento disponível. Os atalhos das artes são ilustrativos.
+Câmera vista de cima, com os modos descritos em [Câmera](#câmera). WASD relativo à tela, cursor projetado no chão. Clique esquerdo encadeia três pulsos de 0,8 / 0,9 / 1,3 vezes o poder a cada 0,4 s. Direito mantém guarda frontal de 120°, reduz 60% do dano e consome 20 de vigor por segundo. Shift rola 4 m em 0,3 s com 0,18 s de invulnerabilidade por 30 de vigor. Espaço pula e Ctrl dá o dash (ver [Movimento de combate](#movimento-de-combate)). Movimento de 5,5 m/s. E interage. Q, R, F e C usam técnicas. T desperta. V ativa o eco. Tab abre inventário sem pausar o grupo. Remapeamento disponível. Os atalhos das artes são ilustrativos.
 
 Base de nível 1 • 300 PV, 50 de poder, 100 mana, 100 vigor. Mana recupera 6/s, vigor 18/s após 1 s de repouso. Dano final arredondado = poder × coeficiente × 100 / (100 + defesa). Defesa mínima zero. Exemplo com poder 50, coeficiente 2 e defesa 25 resulta em 80 PV. Sem crítico no primeiro teste.
+
+## Movimento de combate
+
+O personagem pula, rola, dá o dash e encadeia o básico. O servidor decide tudo. O cliente prevê com a mesma simulação (`CharacterSim`), então a tecla responde no mesmo quadro e a reconciliação continua valendo. Todos os números ficam em `GameConst`, bloco Movimento. São hipóteses para o primeiro teste.
+
+### Teclas padrão
+
+Todas podem ser trocadas em Opções › Controles.
+
+| Tecla | Ação |
+|---|---|
+| Espaço | Pulo |
+| Shift | Rolamento (esquiva) |
+| Ctrl, ou dois toques na mesma direção em até 0,25 s | Dash |
+| Clique esquerdo | Básico em corrente de três golpes |
+| Clique direito | Guarda |
+
+### Números
+
+| Movimento | Números | Custo e recarga | Proteção |
+|---|---|---|---|
+| Rolamento | 4 m em 0,3 s (13,3 m/s) | 30 de vigor | Invulnerável nos primeiros 0,18 s |
+| Dash | 3,5 m em 0,2 s (17,5 m/s) | Sem vigor. 2 cargas, cada uma volta em 1,6 s, uma de cada vez | Nenhuma |
+| Pulo | Altura de 1,0 m, gravidade de 26 m/s², cerca de 0,55 s no ar | Grátis | Passa por cima de perigo rasteiro enquanto estiver a 0,3 m ou mais do chão (cerca de 0,46 s) |
+| Básico | Pulsos de 0,8, 0,9 e 1,3 vezes o poder a cada 0,4 s. A corrente volta ao primeiro golpe depois de 1,0 s sem golpear | — | — |
+
+**Detalhes do básico.** Cada golpe vira o personagem para a mira e dá um passo curto à frente: 0,3 m, 0,3 m e 0,6 m, em 0,1 s. Durante os 0,28 s do golpe, o personagem anda a 35% da velocidade.
+
+**Detalhes da sensação** (só na apresentação):
+
+| Efeito | Golpes 1 e 2 | Golpe 3 |
+|---|---|---|
+| Pausa no impacto | 0,06 s | 0,10 s |
+| Tremor de câmera (trauma) | 0,2 | 0,3 |
+
+O tremor é multiplicado pela opção Tremor de câmera, e zero desliga. O alvo recua com uma leve inclinação de 0,2 rad (0,34 rad no golpe 3) e volta em 0,28 s.
+
+**Entrada antecipada.** Pulo, dash e rolamento apertados um pouco cedo esperam até 4 passos (0,13 s) pelo momento em que podem sair. Os três têm prioridade sobre a guarda segurada.
+
+### Regras
+
+- **Rolamento.** Cancela o dash, o golpe em andamento e a recuperação do básico. Vale também no ar. Sem vigor, não sai: o anel de vigor pisca em âmbar e toca um som curto.
+- **Dash.** Serve para reposicionar e não protege. Sai na direção do movimento, ou para a frente se não houver direção. Funciona no ar: segura a altura enquanto dura e depois o personagem cai. Sem carga, não sai e o anel pisca. Não pode começar no meio de um rolamento.
+- **Pulo.** Só sai do chão. Não sai no meio de um rolamento ou de um dash. No ar, o personagem anda na velocidade normal e não pode usar a guarda. A posição lógica continua no piso: placas, eco e alcance não mudam. A altura vai à parte, em `CharacterSim.height`.
+- **Perigos rasteiros.** Ondas do treino e anéis no chão são rasteiros. Quem estiver a 0,3 m ou mais de altura na hora do golpe passa por cima e recebe a esquiva por pulo. A regra está em `CombatantState.clears_ground_hazard()`. Cada perigo pode sair dessa regra com `"ground": false` (golpe alto, que acerta no ar).
+- **Golpe durante o dash.** É permitido. O golpe só não sai durante o rolamento, a mesma regra do combate.
+
+### Apresentação
+
+O modelo só tem os clipes Idle, Walk e Run. Os movimentos são feitos por código, girando o corpo em volta de um pivô na cintura:
+
+- **Rolamento:** cambalhota para a frente, com o corpo encolhido.
+- **Dash:** corpo inclinado e esticado.
+- **Pulo:** compressão na saída e no pouso.
+- **Golpes 1 e 2:** torção do tronco.
+- **Golpe 3:** giro inteiro com um pulinho.
+
+Uma sombra redonda no piso mostra a altura do pulo. Um brilho claro aparece enquanto a esquiva protege.
+
+**Efeitos em aquarela:**
+
+- **Rolamento:** rastro de manchas azul-água.
+- **Dash:** traços creme.
+- **Pulo e pouso:** poeira de papel.
+- **Golpes:** arco claro. O golpe 3 faz uma volta inteira dourada.
+
+**Sons macios:**
+
+- **Rolamento:** "esquiva" da forja.
+- **Dash, pulo e pouso:** gerados por código, em volume baixo.
+- **Golpes:** "basico-pulso" e "basico-final".
+- **Acerto:** "acerto".
+
+**Anel de vigor.** Fica no piso, em volta dos pés, e aparece só durante o gasto. O arco mostra o vigor, e os tracinhos marcam o custo de cada rolamento. Abaixo de um rolamento, o arco fica âmbar. Dois pontos mostram as cargas do dash.
 
 ## Câmera
 

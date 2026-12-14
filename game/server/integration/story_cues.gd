@@ -32,6 +32,9 @@ const CHAPTER_BY_MISSION := {
 
 ## Liga o prólogo ao primeiro sinal de entrada. Padrão desligado (ver o cabeçalho).
 static var prologue_on_join: bool = false
+## Fluxo do Ato I ligado (só main.tscn e o cenário ato1_sequencia). Fora dele, nenhum gatilho de história dispara:
+## nada de cartão, narração, céu ou tópico em cenário de teste. Ver também TempleSystem e CervoSystem.
+static var linked: bool = false
 
 var _session: NetSession
 var _missions: MissionSystem
@@ -45,7 +48,7 @@ func _init(session: NetSession, missions: MissionSystem) -> void:
 
 
 func _on_player_joined(player_id: String) -> void:
-	if not prologue_on_join:
+	if not linked or not prologue_on_join:
 		return
 	if _missions.state_of(player_id, MissionIds.M00) == MissionIds.STATE_COMPLETED:
 		return
@@ -54,6 +57,8 @@ func _on_player_joined(player_id: String) -> void:
 
 
 func _on_mission_moved(player_id: String, mission_id: String, state: String) -> void:
+	if not linked:
+		return
 	if state == MissionIds.STATE_AVAILABLE and CHAPTER_BY_MISSION.has(mission_id):
 		var chapter: Array = CHAPTER_BY_MISSION[mission_id]
 		_session.send_event(player_id, EV_CHAPTER, {"number": chapter[0], "title": chapter[1]})

@@ -115,6 +115,7 @@ func _sync_in(pid: String, player: SessionPlayer) -> void:
 	if not c.downed:
 		c.position = player.sim.position
 		c.facing = Vector3(sin(player.sim.yaw), 0.0, cos(player.sim.yaw))
+	c.air_height = player.sim.height   # pulo: perigos rasteiros passam por baixo (Movimento)
 	world.set_guard(pid, player.sim.guarding)
 
 
@@ -198,6 +199,7 @@ func _dispatch(events: Array[Dictionary]) -> void:
 func _retry_room() -> void:
 	for pid in _member_ids():
 		_session.reposition_player(pid, GameConst.TRAINING_SPAWN, 0.0)
+		(_session.players[pid] as SessionPlayer).sim.reset_combat()   # previsão do golpe junto do combate (Movimento)
 	_session.broadcast_event("room_retry", {"clock_continues": true})
 
 
@@ -214,6 +216,7 @@ func _end_attempt() -> void:
 			c.restore_full()
 			c.cooldowns.clear()
 		_session.reposition_player(pid, GameConst.TRAINING_SPAWN, 0.0)
+		(_session.players[pid] as SessionPlayer).sim.reset_combat()   # previsão do golpe junto do combate (Movimento)
 	_session.broadcast_event("room_retry", {"clock_continues": true})
 
 

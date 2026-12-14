@@ -20,6 +20,7 @@ const DEFAULT_SCENARIO := "treino"
 const STATE_SECONDS := 1.0
 
 var scenario: CenaCenario
+var arena: ArenaFightSystem   # chefes de arena (Garça, Guardião): só aqui, na cena de teste
 var _state_clock := 0.0
 
 
@@ -33,7 +34,20 @@ func _ready() -> void:
 func _start_server(port: int, bind_address: String) -> void:
 	super._start_server(port, bind_address)
 	if _server != null:
+		arena = MatchAssembler.install_arena_fights(_server.session, _chapter["proof"])
 		scenario.server_ready(self)
+
+
+## Luta de arena (Garça, Guardião): vida do chefe e dos personagens no servidor, uma linha por segundo.
+func _print_arena() -> void:
+	if arena == null or not arena.is_active() or arena.boss() == null:
+		return
+	var boss := arena.boss()
+	var line := "[arena] %s hp=%d/%d sineiros=%d" % [boss.id, int(boss.hp), int(boss.hp_max), arena.summon_count()]
+	line += " chefe_pos=%s" % str(boss.position)
+	for c in arena.world.players():
+		line += " %s=%d%s pos=%s face=%s" % [c.id, int(c.hp), " caido" if c.downed else "", str(c.position), str(c.facing)]
+	print(line)
 
 
 ## Mundo: a sala de prova (placa, portão e corpo do Cervo, criados pelo presenter) fica; a arte da sala
@@ -127,6 +141,7 @@ func _process(delta: float) -> void:
 
 
 func _print_state() -> void:
+	_print_arena()
 	if _server == null or _chapter.is_empty():
 		return
 	var cervo: CervoSystem = _chapter["cervo"]

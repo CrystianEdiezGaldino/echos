@@ -1,5 +1,5 @@
 extends TestCase
-## Adversários comuns com modelo animado (apresentação): Água-viva, Vigia Oco, Musgo Vivo e Siri de Sal.
+## Adversários comuns com modelo animado (apresentação): os dez do bestiário e o Siri de Sal.
 ## O clipe segue os eventos da IA e o corpo anda até a posição recebida. Usa os GLB de verdade.
 
 const STEP := 0.1
@@ -44,7 +44,7 @@ func test_every_model_has_the_common_clips() -> void:
 				MobModelView.ANIM_HURT, MobModelView.ANIM_DEATH]:
 			check(_player.has_animation(clip), "%s tem o clipe %s" % [mob_id, clip])
 		check_eq(_view.current(), MobModelView.ANIM_IDLE, "%s começa parado" % mob_id)
-	check(MobModelView.has_model("musgo_vivo") and not MobModelView.has_model("enguia"),
+	check(MobModelView.has_model("musgo_vivo") and not MobModelView.has_model("sem_modelo"),
 		"só quem tem GLB troca a cápsula")
 
 
@@ -80,6 +80,9 @@ func test_channel_uses_own_clip_or_attack() -> void:
 	_make("musgo_vivo")
 	_view.on_channel(2.0)
 	check_eq(_view.current(), MobModelView.ANIM_CHANNEL, "o musgo tem clipe de cura")
+	_make("sineiro_vazio")
+	_view.on_channel(2.0)
+	check_eq(_view.current(), MobModelView.ANIM_CHANNEL, "o sineiro toca o próprio sino (cura)")
 	_make("agua_viva")
 	_view.on_channel(2.0)
 	check_eq(_view.current(), MobModelView.ANIM_ATTACK, "sem clipe próprio, usa o de golpe")
@@ -106,3 +109,9 @@ func test_heron_landing_has_own_clip() -> void:
 	_make("garca_de_cinza")
 	_view.on_warning(1.4, "garca_de_cinza_leque")
 	check_eq(_view.current(), MobModelView.ANIM_ATTACK, "leque usa o ataque")
+
+
+func test_every_bestiary_enemy_has_a_model() -> void:
+	for mob_id in AiEnemyRoster.IDS:
+		check(MobModelView.has_model(mob_id), "%s tem modelo animado" % mob_id)
+	check(MobModelView.has_model("siri_de_sal"), "o Siri de Sal tem modelo animado")

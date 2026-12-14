@@ -3,7 +3,10 @@ extends RefCounted
 ## Roteiro de demonstração da cena de teste: uma lista de passos, cada um um Dictionary com UMA chave:
 ##   {"walk": Vector3}        anda até o ponto (no chão, xz)
 ##   {"press": "interact"}    uma intenção (interact, echo, dodge, attack, ability_q, ability_r, ability_f, ability_c)
-##   {"dodge": Vector2}       esquiva na direção (xz)
+##   {"dodge": Vector2}       esquiva (rolamento) na direção (xz)
+##   {"dash": Vector2}        dash na direção (xz); Vector2.ZERO = para a frente
+##   {"jump": Vector2}        pulo, andando na direção (xz) no mesmo passo
+##   {"until": Callable}      fica parado até a função devolver true (ex.: fim de um aviso de perigo)
 ##   {"attack": Vector3}      golpe básico com mira no ponto
 ##   {"wait": seconds}        fica parado
 ##   {"talk": true}           conversa com a Iara (o diálogo avança sozinho em LINE_SECONDS)
@@ -57,6 +60,10 @@ func next_input(pos: Vector3) -> Dictionary:
 		if _timer >= float(step["wait"]):
 			_next()
 		return _idle()
+	if step.has("until"):
+		if bool((step["until"] as Callable).call()):
+			_next()
+		return _idle()
 	if step.has("talk"):
 		return _talk_step()
 	if step.has("log"):
@@ -74,6 +81,10 @@ func _immediate_input(step: Dictionary, pos: Vector3) -> Dictionary:
 		return {"dir": Vector2.ZERO, "intent": str(step["press"])}
 	if step.has("dodge"):
 		return {"dir": step["dodge"], "intent": "dodge"}
+	if step.has("dash"):
+		return {"dir": step["dash"], "intent": "dash"}
+	if step.has("jump"):
+		return {"dir": step["jump"], "intent": "jump"}
 	if step.has("attack") or step.has("attack_at"):
 		return _attack_input(step, pos)
 	return _idle()

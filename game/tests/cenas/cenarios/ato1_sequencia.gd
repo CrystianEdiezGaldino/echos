@@ -23,6 +23,7 @@ const MISSION_TEST_TARGET := "dummy_1"
 
 func server_ready(cena: CenaTeste) -> void:
 	StoryCues.prologue_on_join = true
+	StoryCues.linked = true
 
 
 func build(cena: CenaTeste) -> void:

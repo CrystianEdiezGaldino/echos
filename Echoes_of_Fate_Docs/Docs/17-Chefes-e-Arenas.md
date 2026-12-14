@@ -152,18 +152,22 @@ Todos rodam com `game/tests/cenas/cena_teste.tscn`, com `--cenario=<nome>`:
 
 ## Limites desta blocagem
 
-- Nos cenários da Garça e do Guardião, o chefe é a IA da casa rodando no cliente de teste (`AiDemoEncounter`), sem combate no servidor. O dano que muda a fase é aplicado pelo roteiro de demonstração. Os golpes não ferem o jogador.
+- A luta da Garça e do Guardião roda no servidor da cena de teste, pelo `game/server/integration/arena_fight_system.gd`. O chefe ataca com a IA da casa, golpes acertam o jogador e o jogador acerta o chefe. Morte do jogador reinicia a sala.
+- Para a demonstração, a Garça e o Guardião começam com 55% de PV (atalho do cenário para chegar mais rápido à fase 2). Isso não é a regra de produção.
+- O acerto do jogador depende de estar na frente do chefe, dentro do alcance do golpe básico (2,5 m, cone de 120°). O roteiro não segue bem o Guardião, que se move muito, então nem todo golpe acerta. Na gravação do Guardião (0247) o chefe não perdeu PV com os golpes do roteiro; a gravação mostra os avisos, o dano no jogador e a fase 3.
+- Os sineiros são criados de verdade pelo `summon`, mas atacam só pela própria IA contra os alvos do jogador. Não há teste de combate deles na cena.
 - A arena é blocagem. Não há ligação com a ilha de produção, nem com o mundo, nem com a câmera de produção.
-- O Cervo é a exceção: a luta roda no servidor do capítulo 3, e o cenário só troca o chão provisório pela arena.
+- O Cervo é a exceção: a luta roda no servidor do capítulo 3, e o cenário só troca o chão provisório pela arena. Na cena de teste, o chefe do Cervo também é o servidor.
 
 ## O que outra frente precisa ligar
 
-1. **Combate com o servidor** para o Guardião e a Garça. Hoje só o Cervo tem combate no servidor da cena de teste. A IA já devolve o que o servidor precisa: avisos, execução, acerto, fases e chamados.
-2. **Técnicas no espelho**: o servidor manda `tecnica` (direção) no alvo do passo em que a técnica é lançada.
-3. **Chamado de sineiros**: o servidor cria os Sineiros Vazios quando recebe `summon`.
+1. **Regra de produção**: tirar o atalho de 55% de PV, levar a arena para a ilha de produção e ajustar o ritmo das fases ao capítulo 13.
+2. **Ajuste de mira**: o roteiro de teste não segue o Guardião; a produção precisa de um alvo travado ou de um cone mais largo, a decidir pelo design.
+3. **Sineiros**: testar o combate deles contra o jogador em cena.
 4. **Ligação das arenas com a ilha de produção**: o Cervo sai da arena de teste para a ilha da Arena; a Garça e o Guardião pedem a ilha do ninho e a Torre. O servidor de produção usa as posições de `GameConst`, que já batem com a arena do Cervo.
 5. **Subir a rampa** do ninho da Garça na produção (altura do chão), que a cena de teste não faz.
 
 ## Registro de mudanças
 
 - 0.1 · Primeira blocagem: três arenas, IA do Guardião do Eclipse, cenários, testes e vídeos de demonstração.
+- 0.2 · Luta real no servidor da cena de teste para a Garça e o Guardião (`arena_fight_system.gd`, instalado no `MatchAssembler` em bloco próprio). Testes em `game/tests/integration/test_arena_fights.gd`. Vídeos regravados (0252 Garça, 0247 Guardião).

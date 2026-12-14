@@ -263,10 +263,15 @@ func _both_plates_occupied(targets: Array) -> bool:
 	return _plate_occupied(plates[0], targets) and _plate_occupied(plates[1], targets)
 
 
+## Eco não é alvo de golpe, mas ocupa a placa (a placa dupla conta uma pessoa e o eco).
+func _players(targets: Array) -> Array:
+	return super._players(targets).filter(func(t: Dictionary) -> bool: return not bool(t.get("eco", false)))
+
+
 func _plate_occupied(plate: Vector3, targets: Array) -> bool:
 	var half := GameConst.PLATE_SIZE * 0.5
-	for t in _players(targets):
-		if not bool(t.get("alive", true)):
+	for t in targets:
+		if bool(t.get("ally", false)) or not bool(t.get("alive", true)):
 			continue
 		var p: Vector3 = t["pos"]
 		if absf(p.x - plate.x) <= half and absf(p.z - plate.z) <= half:

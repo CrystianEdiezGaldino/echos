@@ -1,0 +1,12 @@
+[
+  {"id": "MOB_EcoPerdido", "face_limit": 3000,
+   "prompt": "Eco Perdido, a lost construct of an old order, a thin hunched humanoid made of weathered bronze plates and torn sepia cloth wrappings, faceless smooth bronze mask with one engraved golden spiral, long thin arms, a faint violet glow leaking from a crack in its chest, standing in a relaxed A-pose, muted sepia, brass and plum colors, stylized hand-painted watercolor texture, game enemy, full body"},
+  {"id": "MOB_CaranguejoCoral", "face_limit": 3000,
+   "prompt": "Caranguejo Coral, a crab enemy whose shell is made of branching red and soft pink coral, two big claws raised in front, six jointed legs, a golden spiral painted on the shell, a thin glowing violet crack across the shell, warm coral red and cream colors, stylized hand-painted watercolor texture, game enemy, full body"},
+  {"id": "MOB_Caramujo", "face_limit": 3000,
+   "prompt": "Caramujo, a large sea snail enemy with a tall spiral shell in cream and sepia stripes and a golden spiral line, soft khaki body with two eye stalks, a thin glowing violet crack on the shell, stylized hand-painted watercolor texture, game enemy, full body"},
+  {"id": "PROP_BussolaIara", "face_limit": 600,
+   "prompt": "a small round bronze pocket compass with its hinged lid open, the needle shaped like a golden spiral, engraved rim, matte aged brass, stylized hand-painted watercolor texture, game prop"},
+  {"id": "PROP_SinoMudo", "face_limit": 600,
+   "prompt": "a small silent bronze hand bell with a short wooden handle, a foundry mark of three scratches and a dot engraved on its side, matte aged brass with soft green patina, stylized hand-painted watercolor texture, game prop"}
+]

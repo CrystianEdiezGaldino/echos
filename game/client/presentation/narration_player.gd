@@ -2,19 +2,56 @@ class_name NarrationPlayer
 extends Node
 ## Toca um tópico de anil.json como narração: uma fala por vez, na legenda de papel.
 ## Usa o DialogueRunner (mesmo formato das conversas), sem NPC na cena. Avanço igual ao diálogo:
-## E completa a letra; com a fala completa, E segue. Sem escolhas (anil.json não tem).
+## Narração não depende de E: cada fala avança sozinha pelo tempo de leitura (base + por caractere). E só
+## adianta (completa a letra ou pula a espera). Um combate ou aviso de perigo encerra a narração na hora.
+## Sem escolhas (anil.json não tem).
 
 signal finished(topic_id: String)
 
 const NPC_ID := "anil"
+const READ_BASE_SECONDS := 2.5          # tempo mínimo de cada fala na tela
+const READ_SECONDS_PER_CHAR := 0.05     # tempo extra por caractere da fala
 
 var runner := DialogueRunner.new()
 var topic_id: String = ""
 var _legend: NarrationLegend
+var _shown_for := 0.0                   # s desde que a fala atual apareceu
+var _read_limit := 0.0                  # s de leitura da fala atual
 
 
 func _ready() -> void:
 	runner.finished.connect(_on_runner_finished)
+	EventBus.combat_alert.connect(_on_combat_alert)
+	EventBus.danger_warning.connect(_on_danger_warning)
+
+
+func _exit_tree() -> void:
+	if EventBus.combat_alert.is_connected(_on_combat_alert):
+		EventBus.combat_alert.disconnect(_on_combat_alert)
+	if EventBus.danger_warning.is_connected(_on_danger_warning):
+		EventBus.danger_warning.disconnect(_on_danger_warning)
+
+
+func _process(delta: float) -> void:
+	if not runner.active or _legend.is_typing():
+		return
+	_shown_for += delta
+	if _shown_for >= _read_limit:
+		advance()
+
+
+## Interrompe a narração agora (combate ou perigo). Não mostra mais falas.
+func interrupt() -> void:
+	runner.cancel()
+
+
+func _on_combat_alert(active: bool) -> void:
+	if active:
+		interrupt()
+
+
+func _on_danger_warning(_warning_id: String, _kind: String, _area: Dictionary, _duration: float) -> void:
+	interrupt()
 
 
 func setup(legend: NarrationLegend) -> void:
@@ -56,7 +93,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _show_current() -> void:
-	_legend.show_line(String((runner.current_line() as Dictionary).get("text", "")))
+	var text := String((runner.current_line() as Dictionary).get("text", ""))
+	_legend.show_line(text)
+	_shown_for = 0.0
+	_read_limit = READ_BASE_SECONDS + READ_SECONDS_PER_CHAR * text.length()
 
 
 func _on_runner_finished(_npc_id: String, completed: bool, _intents: Array) -> void:

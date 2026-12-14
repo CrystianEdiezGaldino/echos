@@ -21,7 +21,8 @@ const SLIDERS := [
 const REMAP := [
 	["move_up", "Mover para cima"], ["move_down", "Mover para baixo"],
 	["move_left", "Mover para a esquerda"], ["move_right", "Mover para a direita"],
-	["dodge", "Esquiva"], ["interact", "Interagir"], ["echo", "Eco"],
+	["jump", "Pulo"], ["dodge", "Rolamento (esquiva)"], ["dash", "Dash"],
+	["interact", "Interagir"], ["echo", "Eco"],
 	["ability_q", "Técnica Q"], ["ability_r", "Técnica R"], ["ability_f", "Técnica F"],
 	["ability_c", "Técnica C"], ["awaken", "Despertar"], ["inventory", "Inventário"],
 	["pause", "Pausa"], ["attack", "Ataque"], ["guard", "Defesa"],

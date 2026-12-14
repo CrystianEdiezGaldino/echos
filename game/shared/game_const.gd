@@ -180,3 +180,23 @@ const ISLAND_FAROL := "farol"            # M06 · A luz do farol (capítulo 5)
 const ISLAND_IDS: Array = [ISLAND_PORTO, ISLAND_TEMPLO, ISLAND_ARENA, ISLAND_SINO, ISLAND_FAROL]
 # --- Integração do Ato I: missão que conclui cada ilha (servidor abre a barreira; cliente emite island_completed) ---
 const ISLAND_BY_MISSION := {"M02": ISLAND_PORTO, "M03": ISLAND_TEMPLO, "M04": ISLAND_ARENA, "M05": ISLAND_SINO, "M06": ISLAND_FAROL}
+
+# --- Movimento (pulo, dash, rolamento e sensação do básico; 04-Combate, "Movimento de combate") ---
+const JUMP_HEIGHT := 1.0                 # m, altura máxima do pulo (servidor e previsão)
+const JUMP_GRAVITY := 26.0               # m/s² do pulo: ~0,55 s no ar
+const GROUND_HAZARD_CLEARANCE := 0.3     # m: acima disso o pulo passa por cima de perigos rasteiros
+const DASH_DISTANCE := 3.5               # m, arrancada curta (rolamento: DODGE_DISTANCE)
+const DASH_TIME := 0.2                   # s (6 passos de 1/30 s): 17,5 m/s, mais rápido que o rolamento
+const DASH_CHARGES := 2                  # cargas do dash; sem vigor e sem invulnerabilidade
+const DASH_RECHARGE := 1.6               # s por carga, uma de cada vez
+const BASIC_SWING_TIME := 0.28           # s de golpe visível; anda mais devagar nesse tempo
+const BASIC_SWING_MOVE_FACTOR := 0.35    # fração da velocidade de andar durante o golpe
+const BASIC_LUNGE := [0.3, 0.3, 0.6]     # m de passo à frente em cada golpe da corrente (o 3º avança mais)
+const BASIC_LUNGE_TIME := 0.1            # s do passo à frente (3 passos)
+const HITSTOP_TIME := 0.06               # s de pausa no impacto (golpes 1 e 2), só na apresentação
+const HITSTOP_FINISH_TIME := 0.1         # s de pausa no impacto do 3º golpe
+const HIT_SHAKE := 0.2                   # trauma de câmera por acerto (vezes Settings camera_shake; 0 = sem tremor)
+const HIT_SHAKE_FINISH := 0.3            # trauma do 3º golpe
+const DOUBLE_TAP_WINDOW := 0.25          # s entre dois toques na mesma direção para o dash
+const ACTION_BUFFER_TICKS := 4           # passos que pulo, dash ou rolamento apertado cedo espera
+const ATTACK_BUFFER_TICKS := 8           # passos que um clique de golpe dado antes do fim da recuperação espera (0,27 s)

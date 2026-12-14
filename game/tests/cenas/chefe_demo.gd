@@ -271,3 +271,44 @@ func _capsule_at(p: Vector3, radius: float, height: float, color: Color) -> Mesh
 	node.position = p + Vector3(0.0, height * 0.5, 0.0)
 	add_child(node)
 	return node
+
+
+# --- Luta do servidor (ArenaFightSystem): a cena só mostra o que o servidor decide ---
+
+var _servidor := Callable()     # () -> Vector3: posição atual do chefe no servidor
+var _tempo := 0.0               # relógio de parede da cena (tick_hook e sineiros)
+
+
+## O corpo segue `pos_chefe` a cada quadro; os avisos chegam pelo EventBus (os mesmos que o cliente recebe
+## do servidor). Nenhuma IA roda aqui: o combate é do servidor.
+func acompanhar(pos_chefe: Callable, base_y: float, nome: String) -> void:
+	_servidor = pos_chefe
+	_base_y = base_y
+	_body = _capsule(BODY_RADIUS, BODY_HEIGHT, CHEFE_BODY_COLOR, nome)
+	EventBus.danger_warning.connect(_on_aviso_servidor)
+	EventBus.danger_cleared.connect(_on_fim_servidor)
+
+
+func _process(delta: float) -> void:
+	_tempo += delta
+	_sim_time = _tempo
+	if _servidor.is_valid() and _body != null:
+		var p: Vector3 = _servidor.call()
+		_body.position = Vector3(p.x, _base_y + BODY_HEIGHT * 0.5, p.z)
+	_expire_summons()
+	if tick_hook.is_valid():
+		tick_hook.call(_tempo)
+
+
+func _on_aviso_servidor(id: String, _kind: String, area: Dictionary, _duration: float) -> void:
+	var mesh := area_mesh(area)
+	if mesh == null or _areas.has(id):
+		return
+	add_child(mesh)
+	_areas[id] = mesh
+
+
+func _on_fim_servidor(id: String) -> void:
+	if _areas.has(id):
+		(_areas[id] as Node).queue_free()
+		_areas.erase(id)
