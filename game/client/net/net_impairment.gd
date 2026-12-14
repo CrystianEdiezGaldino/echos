@@ -34,5 +34,10 @@ func take_due(now: float) -> Array[PackedByteArray]:
 	return out
 
 
+## Descarta o que ainda estava em trânsito (usado ao reconectar: pacotes do socket antigo não valem).
+func clear() -> void:
+	_queue.clear()
+
+
 func pending_count() -> int:
 	return _queue.size()

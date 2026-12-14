@@ -1,0 +1,138 @@
+{
+  "name": "costa",
+  "mood": "calm",
+  "loop": true,
+  "seconds": 40,
+  "sampleRate": 44100,
+  "key": "D major",
+  "bpm": 96,
+  "bars": 16,
+  "beatsPerBar": 4,
+  "chords": [
+    "D",
+    "A",
+    "G",
+    "D",
+    "D",
+    "A",
+    "G",
+    "D",
+    "Bm",
+    "Em",
+    "G",
+    "A",
+    "D",
+    "A",
+    "G",
+    "D"
+  ],
+  "sections": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "layers": [
+    {
+      "name": "sino",
+      "role": "custom",
+      "instrument": "harp",
+      "enters": 1,
+      "notes": 20,
+      "file": "stems/sino.wav"
+    },
+    {
+      "name": "ondas",
+      "role": "arp",
+      "instrument": "piano",
+      "enters": 1,
+      "notes": 105,
+      "file": "stems/ondas.wav"
+    },
+    {
+      "name": "cordas",
+      "role": "pad",
+      "instrument": "strings",
+      "enters": 1,
+      "notes": 64,
+      "file": "stems/cordas.wav"
+    },
+    {
+      "name": "eco",
+      "role": "custom",
+      "instrument": "glock",
+      "enters": 2,
+      "notes": 20,
+      "file": "stems/eco.wav"
+    },
+    {
+      "name": "canto",
+      "role": "custom",
+      "instrument": "violin",
+      "enters": 2,
+      "notes": 21,
+      "file": "stems/canto.wav"
+    },
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 2,
+      "notes": 64,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "percussao",
+      "role": "custom",
+      "instrument": "kit",
+      "enters": 3,
+      "notes": 72,
+      "file": "stems/percussao.wav"
+    },
+    {
+      "name": "trompa",
+      "role": "custom",
+      "instrument": "horn",
+      "enters": 3,
+      "notes": 8,
+      "file": "stems/trompa.wav"
+    }
+  ],
+  "intensity": {
+    "1": [
+      "sino",
+      "ondas",
+      "cordas"
+    ],
+    "2": [
+      "sino",
+      "ondas",
+      "cordas",
+      "eco",
+      "canto",
+      "baixo"
+    ],
+    "3": [
+      "sino",
+      "ondas",
+      "cordas",
+      "eco",
+      "canto",
+      "baixo",
+      "percussao",
+      "trompa"
+    ]
+  }
+}

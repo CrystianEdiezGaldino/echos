@@ -13,7 +13,8 @@ var player_id := ""
 var camera: Camera3D                  # câmera ativa (fallback quando não há rig)
 var camera_rig: CameraRig             # câmera definitiva (client/camera); tem prioridade
 var demo_walk := false                # --demo-walk: anda sozinho para gravações
-var demo: DemoEchoScript              # --demo-echo: roteiro da placa, V e grade (só entradas)
+var demo: RefCounted                # roteiro de demonstração (DemoEchoScript ou DemoTrainingScript): só entradas
+var frozen := false                   # conversa em andamento: sem andar (intenções continuam)
 var _demo_ticks := 0
 var prediction := PlayerPrediction.new()
 var _net: NetClient
@@ -34,6 +35,7 @@ func setup(net: NetClient, world_parent: Node3D, active_camera: Camera3D) -> voi
 	world_parent.add_child(view)
 	_net.welcomed.connect(_on_welcomed)
 	_net.state_received.connect(_on_state)
+	EventBus.room_changed.connect(_on_room_changed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -50,13 +52,17 @@ func _physics_process(_delta: float) -> void:
 	if player_id == "":
 		return
 	_demo_ticks += 1
-	var dir := read_move_dir()
+	var dir := Vector2.ZERO if frozen else read_move_dir()
 	var intent := _next_intent()
+	var aim := read_aim()
 	if demo != null:
 		var step: Dictionary = demo.next_input(prediction.sim.position)
 		dir = step["dir"]
-		intent = step["intent"]
-	prediction.make_command(dir, read_aim(), intent)
+		if step.has("aim"):
+			aim = step["aim"]
+		if str(step["intent"]) != "":
+			intent = str(step["intent"])
+	prediction.make_command(dir, aim, intent)
 	_net.send_commands(prediction.window())
 	_update_view()
 
@@ -159,3 +165,21 @@ func _emit_target(ack: Dictionary) -> void:
 	if progress != _last_progress:
 		_last_progress = progress
 		EventBus.interact_progress.emit(str(channel.get("target_id", "")), progress)
+
+
+## Intenção que não vem da tecla (fim de conversa, pedido de interação): entra na fila de comandos.
+func queue_external_intent(intent: String) -> void:
+	_intents.append(intent)
+
+
+## Troca de sala: a previsão precisa dos mesmos limites do servidor, senão o personagem fica
+## preso na parede da sala anterior depois que o servidor já o levou para a nova.
+func _on_room_changed(room_id: String) -> void:
+	prediction.sim.bounds = room_bounds(room_id)
+
+
+## Limites (xz) de cada sala, como o servidor define em session.gd e em training_system.gd.
+static func room_bounds(room_id: String) -> Rect2:
+	if room_id == GameConst.TRAINING_ROOM_ID:
+		return GameConst.TRAINING_BOUNDS
+	return Rect2(-GameConst.PROOF_ROOM_SIZE * 0.5, GameConst.PROOF_ROOM_SIZE)

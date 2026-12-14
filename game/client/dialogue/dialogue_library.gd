@@ -24,3 +24,12 @@ static func load_npc(npc_id: String) -> Dictionary:
 
 static func clear_cache() -> void:
 	_cache.clear()
+
+
+## Registra dados em memória sob uma chave (cenas de demonstração e testes).
+static func register(key: String, data: Dictionary) -> void:
+	_cache[key] = data
+
+
+static func unregister(key: String) -> void:
+	_cache.erase(key)

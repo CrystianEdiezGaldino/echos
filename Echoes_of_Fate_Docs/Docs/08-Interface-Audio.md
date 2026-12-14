@@ -36,6 +36,50 @@ Primeira versão das telas e componentes, feita na Noct Asset Forge (projeto `ec
 | `Interface/grupo` | Cartão de membro e marcas pronto e aguardando |
 | `Interface/inventario` | Espaços de item comum, raro e relíquia, conchas e fragmentos |
 | `Interface/passe` | Medalhas bloqueada, alcançada e resgatada |
+| `Interface/hud` | Retratos, barras, relógio, chefe, minimapa e a barra de técnicas: painel, espaço, moldura, véu de recarga, placa de tecla, despertar (T) e eco (V) com cargas e pontos |
+| `Interface/icones` | As 12 técnicas: Maré (arco, corrente, lago, cúpula), Brasa (faísca, rastro, fornalha, estopim) e Vendaval (lâmina, salto, vórtice, monção), sobre placa índigo |
+
+Montagem da barra de técnicas a 1280 × 720: o canto superior esquerdo do painel fica em (210, 586). Centros dos espaços Q, R, F e C em x 342, 426, 510 e 594, todos em y 652. T em (702, 650). V em (810, 652). Cargas do eco em (858, 650) e (882, 650). Pontos do eco em x 934, 962, 990 e 1018, em y 658. Placas de tecla em y 690. Ordem em cada espaço: espaço, ícone, véu de recarga com máscara radial no sentido horário a partir das 12 h, moldura, placa de tecla com a letra e, por último, o número da recarga. O jogo escreve as letras e números em creme, com serifa: cerca de 14 px nas teclas e 26 px na recarga.
+
+No projeto Godot a barra já usa essas peças (`game/art/ui/hud` e `game/art/ui/icones`). O HUD do jogo tem 1920 × 1080, então as medidas acima são multiplicadas por 1,5. As medidas e o desenho ficam em `client/ui/hud/ui_skill_art.gd`. O eco (V) fica dentro do painel e some junto com as técnicas no modo Cena. Acima do V aparece uma legenda curta só quando há algo a dizer: o resultado do último V, ponto seguro ou falta de cargas. Os ícones de Q, R, F e C seguem a afinidade do personagem (`UiAbilityBar.set_affinity`), e Maré é o padrão.
+
+O resto do HUD seguiu o mesmo padrão: pedra azul-marinho com filete dourado e texto creme com serifa. As peças são:
+- painel do jogador, com retrato, placa de nome, vida, mana e aliados;
+- etiqueta de objetivo;
+- relógio com sino;
+- moldura e barra do chefe;
+- minimapa com zoom;
+- aviso de interação com progresso;
+- faixas de perigo e de legenda;
+- painel da legenda dos sinais;
+- seta de aliado fora da tela;
+- marca de caído.
+
+Os símbolos ficam em `Interface/simbolos` (71 ícones) e no jogo em `game/art/ui/simbolos`. As molduras com nine-slice e as barras cortadas estão em `client/ui/hud/ui_hud_art.gd`, `ui_art_meter.gd` e `ui_hud_theme.gd`. No alto contraste, as molduras viram caixas lisas.
+
+Menus, telas, abas, espaços de item, cartões, medalhas e pinos usam a mesma arte, com os nomes antigos. As abas de pedra levam texto claro.
+
+Áudio no jogo:
+- Os 113 efeitos da forja estão em `game/art/audio/sfx/<grupo>`, com variações sorteadas sem repetir a anterior.
+- As 13 músicas estão em `game/art/audio/music`, em OGG, cada uma em três camadas.
+- `client/audio/audio_director.gd` liga os sinais do EventBus aos sons.
+- Os sons da interface saem sozinhos (`client/ui/ui_sfx.gd`, ligado em cada `UiRoot`):
+  - botão: clique;
+  - passar o cursor: foco;
+  - aba: aba;
+  - alternador: liga ou desliga;
+  - deslizante: deslizante;
+  - trocar de tela: página;
+  - Esc: voltar;
+  - entrar na partida: painel fechando.
+
+  O foco fica calado logo depois de um clique, e a página não toca por cima do clique.
+
+Efeitos visuais no jogo:
+- Os 43 efeitos em aquarela estão em `game/art/vfx/flipbooks`.
+- O tocador fica em `client/render/render_vfx.gd`. Efeitos de chão vão deitados, e os outros ficam virados para a câmera, sempre em mistura normal.
+- Perigo, tempo, eco, altar, sino e golpes disparam sozinhos.
+- Técnicas, estados, inimigos e coleta têm API pronta (`RenderVfx.play_ability`, `AudioDirector.play_ability`), mas esperam sinais que o EventBus ainda não tem.
 
 Pendências • conferir contraste do texto sobre o papel, testar a escala de 150% e substituir a área de prévia da loja por imagens dos cosméticos.
 
@@ -58,3 +102,58 @@ Clima geral leve, suave e de paz, pedido pelo criador em 13/12/2026: harmonia co
 Porto em 92 BPM com cordas dedilhadas e flauta. Templo em 84 com gotas e piano. Chefe em torno de 112 com percussão macia, cordas em movimento e harpa, mais intenso que a exploração sem ficar agressivo. Gerar três camadas sincronizadas de 16 compassos por ambiente. Mudar na virada do compasso entre exploração, alerta e combate. No toque final, silenciar percussão e sustentar a nota do terceiro altar.
 
 Oferecer controles independentes de música, voz e efeitos, legendas com direção, redução de flashes, tremor zero, escala de 80 a 150%, alto contraste, alternância para segurar e remapeamento. Testar textos longos, teclado sem mouse nos menus e leitura sem áudio.
+
+## Retratos de diálogo
+
+Tela de diálogo (13/12/2026): retrato grande em busto à esquerda, cortado pela borda de baixo; placa do nome em tinta índigo, inclinada sobre a base do retrato; faixa de papel rasgado embaixo com o texto letra por letra; escolhas à direita do retrato, a escolha em foco em papel quente com borda de eco; fundo escurecido para o índigo e desfocado. Código em `game/client/dialogue/`, peças da forja em `source/ui/dialogo` (copiadas para `game/art/ui/dialogo`).
+
+Os retratos são pintados à mão pelo criador. Até chegarem, o jogo usa rascunhos (silhueta em aquarela com a inicial) já no tamanho e no caminho finais. Trocar é só substituir o PNG, sem mexer em código.
+
+**Arquivo**
+
+- 1024 × 1280 px, proporção 4:5, um personagem por arquivo.
+- PNG RGBA com fundo transparente, sRGB, 8 bits por canal, sem perfil de cor embutido.
+- Sem sombra projetada nem moldura: a tela desenha o resto. Pode ter o traço fino sépia da aquarela no contorno, nunca contorno preto.
+- Tamanho escolhido pela tela: a 1920 × 1080 o retrato aparece com 648 px de altura (60% da tela); na escala de interface de 150% chega a 810 px. O arquivo de 1280 px cobre os dois com folga e não perde nitidez. Proporção diferente é recortada pelo centro.
+
+**Enquadramento** (ver `game/art/ui/dialogo/guia_retrato.png`, no mesmo tamanho, com as zonas marcadas)
+
+```
+y    0 ┌──────────────────────────┐
+y   77 │ topo da cabeça abaixo    │  margem de 6% (adereços podem subir até 2%)
+y  384 │- - linha dos olhos - - - │  30% da altura
+       │  busto 3/4, olha para a  │  margem lateral de 6% (61 px)
+       │  direita (lado do texto) │
+y  760 ├──────────────────────────┤
+       │  placa do nome cobre     │  sem rosto, mãos ou detalhe importante
+y  950 ├──────────────────────────┤
+y 1088 ├──────────────────────────┤
+       │  fora da tela: cortado   │  o busto continua até a borda, sem fade
+y 1280 └──────────────────────────┘
+```
+
+- Busto da cintura alta para cima, corpo virado três quartos para a direita, olhar para a direita ou para o jogador. A faixa de texto passa por trás do retrato, então nada do retrato fica escondido por ela; só a placa do nome cobre a faixa entre y 760 e 950.
+- Inimigos e chefes seguem o mesmo enquadramento. Criaturas sem busto humano ocupam a mesma caixa, com a cabeça perto da linha dos olhos.
+
+**Estilo** • aquarela sobre papel conforme o capítulo 07: aguada contida, grão de papel, pigmento acumulado na borda, traço fino sépia, sombra em dois patamares com índigo diluído, sem preto puro. As cinco cores de cada pessoa vêm do capítulo 03. Fundo transparente, sem papel atrás da figura.
+
+**Pastas e nomes**
+
+| Falante | Caminho |
+|---|---|
+| NPC | `game/client/dialogue/portraits/npc/<id>.png` |
+| Inimigo ou chefe | `game/client/dialogue/portraits/mob/<id>.png` |
+| Expressão (opcional) | `…/<tipo>/<id>_<expressão>.png`, ex. `iara_feliz.png`, `iara_bravo.png` |
+
+O `<id>` é o `npc_id` do arquivo de diálogo em minúsculas, sem acento nem espaço. Cada fala pode trazer `"expression": "bravo"`; sem o arquivo da expressão, o jogo usa o neutro `<id>.png`; sem o neutro, mostra o provisório genérico com a inicial, sem erro. Uma fala dita por outro falante usa `"speaker_id"` e `"speaker_kind": "npc" | "mob"`. Nenhuma fala usa expressão hoje, então só o neutro é necessário.
+
+**Retratos necessários hoje**
+
+| Personagem | Caminho | Situação |
+|---|---|---|
+| Iara | `game/client/dialogue/portraits/npc/iara.png` | rascunho |
+| Nilo | `game/client/dialogue/portraits/npc/nilo.png` | rascunho |
+| Sálvia | `game/client/dialogue/portraits/npc/salvia.png` | rascunho |
+| Tain | `game/client/dialogue/portraits/npc/tain.png` | rascunho |
+
+Nenhum inimigo fala nos dados atuais. O primeiro que falar entra em `portraits/mob/`. Depois de soltar um PNG novo, abrir o projeto no editor (ou rodar `--import`) para a Godot importar o arquivo; numa execução de desenvolvimento o jogo também lê o PNG ainda não importado.

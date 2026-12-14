@@ -1,0 +1,22 @@
+{
+  "npc_id": "iara",
+  "display_name": "Iara",
+  "topics": [
+    {
+      "id": "demo",
+      "priority": 1,
+      "lines": [
+        {"speaker": "Iara", "text": "A maré mudou o cais outra vez. Olhe o mapa: a rota do templo sumiu da tinta."},
+        {"speaker": "Iara", "gesture": "Iara gira a bússola entre os dedos; a agulha aponta para os telhados.", "text": "Alguém da Ordem vigia a ponte. Precisamos passar sem que ele se lembre de nós."},
+        {"speaker": "Iara", "text": "Por onde você quer ir?", "choices": [
+          {"text": "Pelo cais, à luz do dia.", "next": "cais"},
+          {"text": "Pelos telhados, sem ser visto.", "next": "telhados", "check": {"skill": "Furtividade", "chance": 0.5}},
+          {"text": "Espere. Conte mais sobre a Ordem.", "next": "ordem"}
+        ]}
+      ]
+    },
+    {"id": "cais", "manual": true, "lines": [{"speaker": "Iara", "text": "Então vá devagar. Quem corre no cais chama atenção."}]},
+    {"id": "telhados", "manual": true, "lines": [{"speaker": "Iara", "text": "Cuidado com as telhas soltas. Eu marco o caminho no mapa enquanto você sobe."}]},
+    {"id": "ordem", "manual": true, "lines": [{"speaker": "Iara", "text": "Eles guardam manhãs que não deviam voltar. Depois eu conto o resto."}]}
+  ]
+}

@@ -1,18 +1,28 @@
 class_name UiTopCenter
 extends UiBusWidget
-## Topo central: tempo da expedição (anéis), sino nos últimos 30 s e vida do chefe.
+## Topo central: relógio da expedição (relogio), sino nos últimos 30 s e vida do chefe
+## (moldura chefe-moldura com a barra chefe-barra no canal).
 
 const BELL_SECONDS := 30.0
 const WARNING_CAPTION_SECONDS := 4.0
 const PULSE_HZ := 1.5
+const CLOCK_SIZE := Vector2(132, 36)
+const BELL_SIZE := Vector2(32, 32)
+const BOSS_FRAME_SIZE := Vector2(492, 62)
+const BOSS_CHANNEL := Rect2(0.12, 0.42, 0.837, 0.16)
+const BOSS_FILL := "chefe-barra"
+const CLOCK_FONT := 40
+const BOSS_NAME_FONT := 26
+const CAPTION_FONT := 22
+const ROW_GAP := 12.0
 
 var seconds_left: float = -1.0
 var time_label: Label
-var bell_icon: UiShape
+var bell_icon: TextureRect
 var bell_label: Label
 var caption_label: Label
 var boss_name: Label
-var boss_meter: UiMeter
+var boss_meter: UiArtMeter
 var boss_phase: Label
 var _boss_box: VBoxContainer
 var _bell_row: HBoxContainer
@@ -21,46 +31,68 @@ var _pulse_t: float = 0.0
 
 
 func _init() -> void:
+	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 4)
+	col.add_theme_constant_override("separation", UiHudArt.px(Vector2(0, 4)).y)
 	add_child(col)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 8)
+	row.add_theme_constant_override("separation", UiHudArt.px(Vector2(ROW_GAP, 0)).x)
 	col.add_child(row)
-	row.add_child(UiShape.new("time", GameConst.COLOR_TIME, 28.0))
-	time_label = Label.new()
-	time_label.add_theme_font_size_override("font_size", UiTheme.FONT_SIZE_TITLE)
-	row.add_child(time_label)
+	row.add_child(_make_clock())
 	_bell_row = HBoxContainer.new()
-	_bell_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	_bell_row.add_theme_constant_override("separation", 8)
 	_bell_row.visible = false
-	col.add_child(_bell_row)
-	bell_icon = UiShape.new("bell", GameConst.COLOR_TIME, 26.0)
+	row.add_child(_bell_row)
+	bell_icon = UiHudArt.icon(UiHudArt.hud("relogio-sino"), BELL_SIZE)
 	_bell_row.add_child(bell_icon)
 	bell_label = Label.new()
 	bell_label.text = "Sino · últimos 30 s"
+	bell_label.visible = false
 	_bell_row.add_child(bell_label)
 	caption_label = Label.new()
-	caption_label.theme_type_variation = "HintLabel"
 	caption_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption_label.add_theme_font_size_override("font_size", CAPTION_FONT)
 	caption_label.visible = false
 	col.add_child(caption_label)
 	_boss_box = VBoxContainer.new()
+	_boss_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	_boss_box.visible = false
 	col.add_child(_boss_box)
+	_build_boss()
+	visible = false
+
+
+func _make_clock() -> PanelContainer:
+	var plate := PanelContainer.new()
+	plate.theme_type_variation = "HudTime"
+	plate.custom_minimum_size = UiHudArt.px(CLOCK_SIZE)
+	time_label = Label.new()
+	time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	time_label.add_theme_font_size_override("font_size", CLOCK_FONT)
+	plate.add_child(time_label)
+	return plate
+
+
+func _build_boss() -> void:
 	boss_name = Label.new()
 	boss_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boss_name.add_theme_font_size_override("font_size", BOSS_NAME_FONT)
 	_boss_box.add_child(boss_name)
-	boss_meter = UiMeter.new(Color("#7A44A0"), Vector2(420, 20))
-	boss_meter.hatch = true
-	_boss_box.add_child(boss_meter)
+	var frame := Control.new()
+	frame.custom_minimum_size = UiHudArt.px(BOSS_FRAME_SIZE)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var moldura := UiHudArt.icon(UiHudArt.hud("chefe-moldura"), BOSS_FRAME_SIZE)
+	moldura.set_anchors_preset(Control.PRESET_FULL_RECT)
+	frame.add_child(moldura)
+	var canal := UiHudArt.px(BOSS_FRAME_SIZE)
+	boss_meter = UiArtMeter.new(BOSS_FILL, "", Vector2(canal.x * BOSS_CHANNEL.size.x, canal.y * BOSS_CHANNEL.size.y), Rect2(0, 0, 1, 1))
+	boss_meter.position = Vector2(canal.x * BOSS_CHANNEL.position.x, canal.y * BOSS_CHANNEL.position.y)
+	frame.add_child(boss_meter)
+	_boss_box.add_child(frame)
 	boss_phase = Label.new()
-	boss_phase.theme_type_variation = "HintLabel"
 	boss_phase.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boss_phase.add_theme_font_size_override("font_size", CAPTION_FONT)
 	_boss_box.add_child(boss_phase)
-	visible = false
 
 
 func _bind_signals() -> void:

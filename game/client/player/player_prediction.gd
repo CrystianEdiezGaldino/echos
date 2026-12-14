@@ -22,7 +22,7 @@ func make_command(dir: Vector2, aim: Vector3, intent: String) -> Dictionary:
 ## Janela de comandos não confirmados, do mais antigo para o mais novo, para reenviar.
 func window() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for i in range(mini(_pending.size(), GameConst.COMMAND_WINDOW)):
+	for i in range(mini(_pending.size(), GameConst.COMMAND_BATCH_MAX)):
 		out.append(_pending[i])
 	return out
 

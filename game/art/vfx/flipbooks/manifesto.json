@@ -1,0 +1,911 @@
+{
+  "jogo": "ECHOES OF FATE",
+  "gerado_por": "Noct Asset Forge 2.5.0, projects/echoes-of-fate/source/vfx (aquarela feita no projeto sobre o Field de @core/vfx)",
+  "mistura": "alfa normal (blend). Não usar aditiva: é pigmento, não luz.",
+  "pivo": "fração do quadro (x, y) a partir do canto superior esquerdo",
+  "efeitos": [
+    {
+      "nome": "mare-arco",
+      "imagem": "mare-arco.png",
+      "atlas": "mare-arco.json",
+      "quadros": 18,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 0.75,
+      "laco": false,
+      "tipo": "chão, visto de cima (deitar como decalque ou quad no chão); sai da esquerda para +X",
+      "pivo": [
+        0.07,
+        0.5
+      ],
+      "escala_effekseer_m": 7.1,
+      "effekseer": "../godot/effekseer/mare-arco/mare-arco.efkproj",
+      "origem": "04 Maré • Arco: cone de 6 m, 1,6x, molhado 4 s"
+    },
+    {
+      "nome": "mare-corrente",
+      "imagem": "mare-corrente.png",
+      "atlas": "mare-corrente.json",
+      "quadros": 20,
+      "quadro_px": [
+        384,
+        96
+      ],
+      "fps": 24,
+      "duracao_s": 0.833,
+      "laco": false,
+      "tipo": "chão, visto de cima (deitar como decalque ou quad no chão); sai da esquerda para +X",
+      "pivo": [
+        0.03,
+        0.5
+      ],
+      "escala_effekseer_m": 10.5,
+      "effekseer": "../godot/effekseer/mare-corrente/mare-corrente.efkproj",
+      "origem": "04 Maré • Corrente: linha de 10 m, puxa pequenos 2 m"
+    },
+    {
+      "nome": "mare-lago",
+      "imagem": "mare-lago.png",
+      "atlas": "mare-lago.json",
+      "quadros": 24,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 12,
+      "duracao_s": 2.0,
+      "laco": true,
+      "tipo": "chão, visto de cima (deitar como decalque ou quad no chão)",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 7.0,
+      "effekseer": "../godot/effekseer/mare-lago/mare-lago.efkproj",
+      "origem": "04 Maré • Lago: raio 3 m, cura 0,4x/s por 4 s"
+    },
+    {
+      "nome": "mare-cupula",
+      "imagem": "mare-cupula.png",
+      "atlas": "mare-cupula.json",
+      "quadros": 22,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 0.917,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 10.0,
+      "effekseer": "../godot/effekseer/mare-cupula/mare-cupula.efkproj",
+      "origem": "04 Maré • Cúpula: escudo 2x aos aliados em 4 m por 5 s (lançamento; o escudo em cada aliado é \"escudo\")"
+    },
+    {
+      "nome": "mare-impacto",
+      "imagem": "mare-impacto.png",
+      "atlas": "mare-impacto.json",
+      "quadros": 14,
+      "quadro_px": [
+        160,
+        160
+      ],
+      "fps": 24,
+      "duracao_s": 0.583,
+      "laco": false,
+      "tipo": "em pé, billboard centrado no alvo",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/mare-impacto/mare-impacto.efkproj",
+      "origem": "04 acerto das técnicas de Maré"
+    },
+    {
+      "nome": "brasa-faisca",
+      "imagem": "brasa-faisca.png",
+      "atlas": "brasa-faisca.json",
+      "quadros": 12,
+      "quadro_px": [
+        160,
+        80
+      ],
+      "fps": 24,
+      "duracao_s": 0.5,
+      "laco": true,
+      "tipo": "projétil, billboard; aponta para +X",
+      "pivo": [
+        0.74,
+        0.5
+      ],
+      "escala_effekseer_m": 2.0,
+      "effekseer": "../godot/effekseer/brasa-faisca/brasa-faisca.efkproj",
+      "origem": "04 Brasa • Faísca: projétil de 12 m, 1,5x"
+    },
+    {
+      "nome": "brasa-impacto",
+      "imagem": "brasa-impacto.png",
+      "atlas": "brasa-impacto.json",
+      "quadros": 14,
+      "quadro_px": [
+        160,
+        160
+      ],
+      "fps": 24,
+      "duracao_s": 0.583,
+      "laco": false,
+      "tipo": "em pé, billboard centrado no alvo",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/brasa-impacto/brasa-impacto.efkproj",
+      "origem": "04 acerto das técnicas de Brasa"
+    },
+    {
+      "nome": "brasa-rastro",
+      "imagem": "brasa-rastro.png",
+      "atlas": "brasa-rastro.json",
+      "quadros": 16,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 16,
+      "duracao_s": 1.0,
+      "laco": true,
+      "tipo": "em pé, billboard com o pivô no pé; espalhar várias ao longo do avanço",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/brasa-rastro/brasa-rastro.efkproj",
+      "origem": "04 Brasa • Rastro: avanço de 5 m, fogo 0,5x/s por 3 s"
+    },
+    {
+      "nome": "brasa-fornalha",
+      "imagem": "brasa-fornalha.png",
+      "atlas": "brasa-fornalha.json",
+      "quadros": 32,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.333,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 7.2,
+      "effekseer": "../godot/effekseer/brasa-fornalha/brasa-fornalha.efkproj",
+      "origem": "04 Brasa • Fornalha: círculo de 3 m, 2,6x após 0,8 s (erupção no quadro 19 de 32)"
+    },
+    {
+      "nome": "brasa-estopim-marca",
+      "imagem": "brasa-estopim-marca.png",
+      "atlas": "brasa-estopim-marca.json",
+      "quadros": 24,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 24,
+      "duracao_s": 1.0,
+      "laco": true,
+      "tipo": "em pé, billboard com o pivô no pé; preso ao alvo",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/brasa-estopim-marca/brasa-estopim-marca.efkproj",
+      "origem": "04 Brasa • Estopim: marca o alvo a 8 m (tocar por 3 s)"
+    },
+    {
+      "nome": "brasa-estopim-explosao",
+      "imagem": "brasa-estopim-explosao.png",
+      "atlas": "brasa-estopim-explosao.json",
+      "quadros": 28,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.167,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 5.0,
+      "effekseer": "../godot/effekseer/brasa-estopim-explosao/brasa-estopim-explosao.efkproj",
+      "origem": "04 Brasa • Estopim: explode em 3 s por 3x"
+    },
+    {
+      "nome": "vapor",
+      "imagem": "vapor.png",
+      "atlas": "vapor.json",
+      "quadros": 24,
+      "quadro_px": [
+        192,
+        192
+      ],
+      "fps": 24,
+      "duracao_s": 1.0,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 4.5,
+      "effekseer": "../godot/effekseer/vapor/vapor.efkproj",
+      "origem": "04 regra: Brasa em alvo molhado gera vapor 0,6x em raio de 2 m"
+    },
+    {
+      "nome": "vendaval-lamina",
+      "imagem": "vendaval-lamina.png",
+      "atlas": "vendaval-lamina.json",
+      "quadros": 10,
+      "quadro_px": [
+        192,
+        96
+      ],
+      "fps": 24,
+      "duracao_s": 0.417,
+      "laco": true,
+      "tipo": "projétil, billboard; aponta para +X",
+      "pivo": [
+        0.62,
+        0.5
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/vendaval-lamina/vendaval-lamina.efkproj",
+      "origem": "04 Vendaval • Lâmina: linha de 9 m, 1,4x perfurante"
+    },
+    {
+      "nome": "vendaval-impacto",
+      "imagem": "vendaval-impacto.png",
+      "atlas": "vendaval-impacto.json",
+      "quadros": 12,
+      "quadro_px": [
+        160,
+        160
+      ],
+      "fps": 24,
+      "duracao_s": 0.5,
+      "laco": false,
+      "tipo": "em pé, billboard centrado no alvo",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/vendaval-impacto/vendaval-impacto.efkproj",
+      "origem": "04 acerto das técnicas de Vendaval"
+    },
+    {
+      "nome": "vendaval-salto",
+      "imagem": "vendaval-salto.png",
+      "atlas": "vendaval-salto.json",
+      "quadros": 16,
+      "quadro_px": [
+        256,
+        160
+      ],
+      "fps": 24,
+      "duracao_s": 0.667,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé; o avanço vai para +X",
+      "pivo": [
+        0.2,
+        0.8
+      ],
+      "escala_effekseer_m": 8.0,
+      "effekseer": "../godot/effekseer/vendaval-salto/vendaval-salto.efkproj",
+      "origem": "04 Vendaval • Salto: avanço de 6 m, próxima técnica +20%"
+    },
+    {
+      "nome": "vendaval-vortice",
+      "imagem": "vendaval-vortice.png",
+      "atlas": "vendaval-vortice.json",
+      "quadros": 24,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.0,
+      "laco": true,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 7.2,
+      "effekseer": "../godot/effekseer/vendaval-vortice/vendaval-vortice.efkproj",
+      "origem": "04 Vendaval • Vórtice: raio 3 m, agrupa pequenos, 1,8x"
+    },
+    {
+      "nome": "vendaval-moncao",
+      "imagem": "vendaval-moncao.png",
+      "atlas": "vendaval-moncao.json",
+      "quadros": 36,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.5,
+      "laco": false,
+      "tipo": "chão, visto de cima (deitar como decalque ou quad no chão); sai da esquerda para +X",
+      "pivo": [
+        0.06,
+        0.5
+      ],
+      "escala_effekseer_m": 8.5,
+      "effekseer": "../godot/effekseer/vendaval-moncao/vendaval-moncao.efkproj",
+      "origem": "04 Vendaval • Monção: cone de 8 m, três ondas de 1x"
+    },
+    {
+      "nome": "despertar-mare",
+      "imagem": "despertar-mare.png",
+      "atlas": "despertar-mare.json",
+      "quadros": 28,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.167,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 5.5,
+      "effekseer": "../godot/effekseer/despertar-mare/despertar-mare.efkproj",
+      "origem": "06 Despertar da Maré: escudo de 60 aos aliados próximos (tecla T, 04)"
+    },
+    {
+      "nome": "despertar-brasa",
+      "imagem": "despertar-brasa.png",
+      "atlas": "despertar-brasa.json",
+      "quadros": 28,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.167,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 5.5,
+      "effekseer": "../godot/effekseer/despertar-brasa/despertar-brasa.efkproj",
+      "origem": "06 Despertar da Brasa: +20% de dano pessoal"
+    },
+    {
+      "nome": "despertar-vendaval",
+      "imagem": "despertar-vendaval.png",
+      "atlas": "despertar-vendaval.json",
+      "quadros": 28,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.167,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 5.5,
+      "effekseer": "../godot/effekseer/despertar-vendaval/despertar-vendaval.efkproj",
+      "origem": "06 Despertar do Vendaval: +25% movimento, +50% vigor"
+    },
+    {
+      "nome": "golpe-acerto",
+      "imagem": "golpe-acerto.png",
+      "atlas": "golpe-acerto.json",
+      "quadros": 10,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 24,
+      "duracao_s": 0.417,
+      "laco": false,
+      "tipo": "em pé, billboard centrado no alvo",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 2.0,
+      "effekseer": "../godot/effekseer/golpe-acerto/golpe-acerto.efkproj",
+      "origem": "04 clique esquerdo: pulsos 1 e 2 (0,8x e 0,9x)"
+    },
+    {
+      "nome": "golpe-acerto-forte",
+      "imagem": "golpe-acerto-forte.png",
+      "atlas": "golpe-acerto-forte.json",
+      "quadros": 14,
+      "quadro_px": [
+        160,
+        160
+      ],
+      "fps": 24,
+      "duracao_s": 0.583,
+      "laco": false,
+      "tipo": "em pé, billboard centrado no alvo",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/golpe-acerto-forte/golpe-acerto-forte.efkproj",
+      "origem": "04 clique esquerdo: terceiro pulso (1,3x)"
+    },
+    {
+      "nome": "cura",
+      "imagem": "cura.png",
+      "atlas": "cura.json",
+      "quadros": 20,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 24,
+      "duracao_s": 0.833,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/cura/cura.efkproj",
+      "origem": "04 Lago (cura por segundo); 05 Musgo Vivo cura aliado"
+    },
+    {
+      "nome": "escudo",
+      "imagem": "escudo.png",
+      "atlas": "escudo.json",
+      "quadros": 20,
+      "quadro_px": [
+        192,
+        192
+      ],
+      "fps": 16,
+      "duracao_s": 1.25,
+      "laco": true,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.9
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/escudo/escudo.efkproj",
+      "origem": "04 Cúpula (5 s); 06 despertar da Maré"
+    },
+    {
+      "nome": "estado-queimando",
+      "imagem": "estado-queimando.png",
+      "atlas": "estado-queimando.json",
+      "quadros": 16,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 12,
+      "duracao_s": 1.333,
+      "laco": true,
+      "tipo": "em pé, billboard com o pivô no pé; preso ao personagem",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/estado-queimando/estado-queimando.efkproj",
+      "origem": "04 Rastro: fogo 0,5x/s"
+    },
+    {
+      "nome": "estado-molhado",
+      "imagem": "estado-molhado.png",
+      "atlas": "estado-molhado.json",
+      "quadros": 16,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 12,
+      "duracao_s": 1.333,
+      "laco": true,
+      "tipo": "em pé, billboard com o pivô no pé; preso ao personagem",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/estado-molhado/estado-molhado.efkproj",
+      "origem": "04 Arco: molhado por 4 s"
+    },
+    {
+      "nome": "estado-lento",
+      "imagem": "estado-lento.png",
+      "atlas": "estado-lento.json",
+      "quadros": 16,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 12,
+      "duracao_s": 1.333,
+      "laco": true,
+      "tipo": "em pé, billboard com o pivô no pé; preso ao personagem",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/estado-lento/estado-lento.efkproj",
+      "origem": "05 Caramujo: deixa trilha lenta"
+    },
+    {
+      "nome": "estado-atordoado",
+      "imagem": "estado-atordoado.png",
+      "atlas": "estado-atordoado.json",
+      "quadros": 16,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 16,
+      "duracao_s": 1.0,
+      "laco": true,
+      "tipo": "em pé, billboard com o pivô no pé; preso ao personagem (espirais sobre a cabeça)",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/estado-atordoado/estado-atordoado.efkproj",
+      "origem": "05 Cervo: placa interrompe o anel e atordoa 3 s"
+    },
+    {
+      "nome": "estado-corrupcao",
+      "imagem": "estado-corrupcao.png",
+      "atlas": "estado-corrupcao.json",
+      "quadros": 16,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 12,
+      "duracao_s": 1.333,
+      "laco": true,
+      "tipo": "em pé, billboard centrado no corpo",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 2.5,
+      "effekseer": "../godot/effekseer/estado-corrupcao/estado-corrupcao.efkproj",
+      "origem": "05 corrupção como fissura brilhante; 07 Corrupção #673E83"
+    },
+    {
+      "nome": "inimigo-surgir",
+      "imagem": "inimigo-surgir.png",
+      "atlas": "inimigo-surgir.json",
+      "quadros": 24,
+      "quadro_px": [
+        192,
+        192
+      ],
+      "fps": 24,
+      "duracao_s": 1.0,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 3.5,
+      "effekseer": "../godot/effekseer/inimigo-surgir/inimigo-surgir.efkproj",
+      "origem": "05 Sineiro Vazio canaliza reforços (aparecimento de inimigo)"
+    },
+    {
+      "nome": "inimigo-dissolver",
+      "imagem": "inimigo-dissolver.png",
+      "atlas": "inimigo-dissolver.json",
+      "quadros": 28,
+      "quadro_px": [
+        192,
+        192
+      ],
+      "fps": 24,
+      "duracao_s": 1.167,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 3.5,
+      "effekseer": "../godot/effekseer/inimigo-dissolver/inimigo-dissolver.efkproj",
+      "origem": "05 espiral dourada em toda criatura e corrupção; 08 dissolver sombra"
+    },
+    {
+      "nome": "altar-ativar",
+      "imagem": "altar-ativar.png",
+      "atlas": "altar-ativar.json",
+      "quadros": 30,
+      "quadro_px": [
+        192,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.25,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.86
+      ],
+      "escala_effekseer_m": 3.5,
+      "effekseer": "../godot/effekseer/altar-ativar/altar-ativar.efkproj",
+      "origem": "05 Cisterna: três altares; 08 Altar ligado: coluna de água e espiral"
+    },
+    {
+      "nome": "altar-aceso",
+      "imagem": "altar-aceso.png",
+      "atlas": "altar-aceso.json",
+      "quadros": 24,
+      "quadro_px": [
+        192,
+        192
+      ],
+      "fps": 12,
+      "duracao_s": 2.0,
+      "laco": true,
+      "tipo": "em pé, billboard com o pivô no pé (a espiral está deitada no chão)",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 3.5,
+      "effekseer": "../godot/effekseer/altar-aceso/altar-aceso.efkproj",
+      "origem": "05 \"cada altar permanece aceso\"; 08 espiral permanente"
+    },
+    {
+      "nome": "coletar-concha",
+      "imagem": "coletar-concha.png",
+      "atlas": "coletar-concha.json",
+      "quadros": 16,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 24,
+      "duracao_s": 0.667,
+      "laco": false,
+      "tipo": "em pé, billboard",
+      "pivo": [
+        0.5,
+        0.66
+      ],
+      "escala_effekseer_m": 1.5,
+      "effekseer": "../godot/effekseer/coletar-concha/coletar-concha.efkproj",
+      "origem": "06 economia: conchas"
+    },
+    {
+      "nome": "coletar-fragmento",
+      "imagem": "coletar-fragmento.png",
+      "atlas": "coletar-fragmento.json",
+      "quadros": 16,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 24,
+      "duracao_s": 0.667,
+      "laco": false,
+      "tipo": "em pé, billboard",
+      "pivo": [
+        0.5,
+        0.55
+      ],
+      "escala_effekseer_m": 1.5,
+      "effekseer": "../godot/effekseer/coletar-fragmento/coletar-fragmento.efkproj",
+      "origem": "06 economia: fragmentos"
+    },
+    {
+      "nome": "nivel-subir",
+      "imagem": "nivel-subir.png",
+      "atlas": "nivel-subir.json",
+      "quadros": 32,
+      "quadro_px": [
+        192,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.333,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.86
+      ],
+      "escala_effekseer_m": 3.5,
+      "effekseer": "../godot/effekseer/nivel-subir/nivel-subir.efkproj",
+      "origem": "06 nível do personagem"
+    },
+    {
+      "nome": "perigo-circulo",
+      "imagem": "perigo-circulo.png",
+      "atlas": "perigo-circulo.json",
+      "quadros": 24,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.0,
+      "laco": false,
+      "tipo": "chão, visto de cima (deitar como decalque ou quad no chão)",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 6.5,
+      "effekseer": "../godot/effekseer/perigo-circulo/perigo-circulo.efkproj",
+      "origem": "05 Água-viva (pulso), Gaivota (pouso), Garça (pouso 3 m); 07 Perigo"
+    },
+    {
+      "nome": "perigo-faixa",
+      "imagem": "perigo-faixa.png",
+      "atlas": "perigo-faixa.json",
+      "quadros": 24,
+      "quadro_px": [
+        512,
+        128
+      ],
+      "fps": 24,
+      "duracao_s": 1.0,
+      "laco": false,
+      "tipo": "chão, visto de cima (deitar como decalque ou quad no chão); enche de -X para +X",
+      "pivo": [
+        0.0,
+        0.5
+      ],
+      "escala_effekseer_m": 12.5,
+      "effekseer": "../godot/effekseer/perigo-faixa/perigo-faixa.efkproj",
+      "origem": "05 Cervo: corrida em faixa de 3 x 12 m; 08 Corrida do Cervo"
+    },
+    {
+      "nome": "perigo-anel",
+      "imagem": "perigo-anel.png",
+      "atlas": "perigo-anel.json",
+      "quadros": 36,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.5,
+      "laco": false,
+      "tipo": "chão, visto de cima (deitar como decalque ou quad no chão)",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 6.5,
+      "effekseer": "../godot/effekseer/perigo-anel/perigo-anel.efkproj",
+      "origem": "05 Cervo fase 2: anel crescente, centro livre"
+    },
+    {
+      "nome": "tempo-aviso",
+      "imagem": "tempo-aviso.png",
+      "atlas": "tempo-aviso.json",
+      "quadros": 30,
+      "quadro_px": [
+        192,
+        192
+      ],
+      "fps": 24,
+      "duracao_s": 1.25,
+      "laco": false,
+      "tipo": "chão, visto de cima (deitar como decalque ou quad no chão)",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 3.0,
+      "effekseer": "../godot/effekseer/tempo-aviso/tempo-aviso.efkproj",
+      "origem": "05 avisos aos 5, 2 e 0,5 min; 07 Tempo: anéis concêntricos"
+    },
+    {
+      "nome": "sino-toque",
+      "imagem": "sino-toque.png",
+      "atlas": "sino-toque.json",
+      "quadros": 40,
+      "quadro_px": [
+        256,
+        256
+      ],
+      "fps": 24,
+      "duracao_s": 1.667,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé (o sino fica a 28% da altura)",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 6.0,
+      "effekseer": "../godot/effekseer/sino-toque/sino-toque.efkproj",
+      "origem": "05 Farol: sino tocado; 08 Vitória: dissolver sombra, abrir luz quente"
+    },
+    {
+      "nome": "eco-ativar",
+      "imagem": "eco-ativar.png",
+      "atlas": "eco-ativar.json",
+      "quadros": 22,
+      "quadro_px": [
+        192,
+        192
+      ],
+      "fps": 24,
+      "duracao_s": 0.917,
+      "laco": false,
+      "tipo": "em pé, billboard com o pivô no pé",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 3.5,
+      "effekseer": "../godot/effekseer/eco-ativar/eco-ativar.efkproj",
+      "origem": "04 Eco pessoal (V); 07 Eco: contorno duplo; 08 Eco usado"
+    },
+    {
+      "nome": "eco-rastro",
+      "imagem": "eco-rastro.png",
+      "atlas": "eco-rastro.json",
+      "quadros": 16,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 16,
+      "duracao_s": 1.0,
+      "laco": true,
+      "tipo": "em pé, billboard com o pivô no pé; emitir ao longo do trajeto da silhueta",
+      "pivo": [
+        0.5,
+        0.8
+      ],
+      "escala_effekseer_m": 2.0,
+      "effekseer": "../godot/effekseer/eco-rastro/eco-rastro.efkproj",
+      "origem": "07 Eco: rastro descontínuo; 08 trilha de pontos"
+    }
+  ]
+}

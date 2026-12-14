@@ -6,6 +6,7 @@ signal navigate(state: String)
 signal action(action_name: String, data: Dictionary)
 
 const BUTTON_SIZE := Vector2(300, 52)
+const RIBBON_WIDTH := 430.0
 
 var panel: PanelContainer
 var body: VBoxContainer
@@ -31,7 +32,7 @@ func _init(title_text: String = "", min_size: Vector2 = Vector2(640, 0)) -> void
 static func make_ribbon(text: String) -> Control:
 	var holder := CenterContainer.new()
 	var ribbon := Control.new()
-	ribbon.custom_minimum_size = Vector2(360, 64)
+	ribbon.custom_minimum_size = Vector2(RIBBON_WIDTH, 64)
 	holder.add_child(ribbon)
 	var tex := TextureRect.new()
 	tex.texture = UiTheme.half_texture("menu/faixa-titulo.png")

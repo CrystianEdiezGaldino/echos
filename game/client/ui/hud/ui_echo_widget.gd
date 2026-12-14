@@ -1,5 +1,9 @@
 class_name UiEchoWidget
 extends UiBusWidget
+## ⚠ BARRA DE TÉCNICAS TRANCADA. O criador aprovou este visual e pediu, em 13/12/2026, que ele
+## não seja mexido em hipótese nenhuma. Não altere este arquivo, as medidas, a ordem de desenho
+## nem as peças de art/ui/hud e art/ui/icones que ele usa, sem pedido explícito do criador.
+## O teste tests/ui/test_skillbar_lock.gd falha se algo mudar (regra 8 do CONTRATOS.md).
 ## Eco (V) com a arte da forja: ícone com placa da tecla, duas cargas e quatro pontos de
 ## histórico (um por segundo). Acima dele, uma legenda curta aparece só quando há algo a
 ## dizer: resultado do último V, ponto seguro ou falta de cargas, cada um com texto e forma próprios.

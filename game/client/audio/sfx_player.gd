@@ -16,7 +16,8 @@ func _ready() -> void:
 		_players.append(p)
 
 
-func play(cue: String, pitch: float = 1.0, volume_db: float = 0.0) -> void:
+## Toca uma variação (0 = _01) de um efeito do catálogo.
+func play(cue: String, variant: int = 0, pitch: float = 1.0, volume_db: float = 0.0) -> void:
 	if _players.is_empty():
 		return
 	var chosen: AudioStreamPlayer = null
@@ -27,7 +28,7 @@ func play(cue: String, pitch: float = 1.0, volume_db: float = 0.0) -> void:
 	if chosen == null:
 		chosen = _players[_next]
 		_next = (_next + 1) % _players.size()
-	chosen.stream = AudioLibrary.load_sfx(cue)
+	chosen.stream = AudioLibrary.load_sfx(cue, variant)
 	chosen.pitch_scale = pitch
 	chosen.volume_db = volume_db
 	chosen.play()

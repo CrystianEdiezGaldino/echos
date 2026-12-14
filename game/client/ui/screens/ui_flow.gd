@@ -54,15 +54,20 @@ func _ready() -> void:
 func go(new_state: String) -> void:
 	visible = new_state != "playing"
 	state = new_state
+	var had_screen := screen != null
 	if screen != null:
 		screen.queue_free()
 		screen = null
 	if new_state == "playing":
+		if had_screen:
+			UiSfx.play("painel-fechar")
 		expedition_started.emit(current_expedition.get("expedition_id", ""), current_expedition.get("mode", "solo"))
 		state_changed.emit(state)
 		return
 	screen = _build(new_state)
 	_stage.add_child(screen)
+	if had_screen:
+		UiSfx.play("pagina")
 	screen.navigate.connect(go)
 	screen.action.connect(_on_action)
 	screen.focus_first.call_deferred()
@@ -92,6 +97,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var back := _back_target()
 	if back != "":
 		get_viewport().set_input_as_handled()
+		UiSfx.play("voltar")
 		go(back)
 
 

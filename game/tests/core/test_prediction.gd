@@ -40,10 +40,10 @@ func test_matching_server_keeps_prediction_stable() -> void:
 
 func test_window_sends_oldest_unacknowledged_first() -> void:
 	var prediction := PlayerPrediction.new()
-	for i in 25:
+	for i in GameConst.COMMAND_BATCH_MAX + 10:
 		prediction.make_command(Vector2.ZERO, Vector3.ZERO, "")
 	var window := prediction.window()
-	check_eq(window.size(), GameConst.COMMAND_WINDOW, "janela limitada")
+	check_eq(window.size(), GameConst.COMMAND_BATCH_MAX, "janela limitada")
 	check_eq(window[0]["seq"], 1, "começa pelo mais antigo")
 
 

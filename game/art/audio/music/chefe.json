@@ -1,30 +1,30 @@
 {
   "name": "chefe",
-  "mood": "battle",
+  "mood": "calm",
   "loop": true,
-  "seconds": 27.4286,
+  "seconds": 34.2857,
   "sampleRate": 44100,
-  "key": "E harmonicMinor",
-  "bpm": 140,
+  "key": "E dorian",
+  "bpm": 112,
   "bars": 16,
   "beatsPerBar": 4,
   "chords": [
     "Em",
-    "Am",
-    "C",
-    "B",
+    "Bm",
+    "A",
     "Em",
-    "Am",
-    "C",
-    "B",
-    "C",
-    "Am",
     "Em",
-    "B",
+    "Bm",
+    "A",
     "Em",
-    "Am",
-    "C",
-    "B"
+    "G",
+    "D",
+    "A",
+    "Bm",
+    "Em",
+    "Bm",
+    "A",
+    "Em"
   ],
   "sections": [
     "A",
@@ -46,20 +46,20 @@
   ],
   "layers": [
     {
-      "name": "baixo",
-      "role": "bass",
-      "instrument": "bass",
+      "name": "harpa",
+      "role": "arp",
+      "instrument": "harp",
       "enters": 1,
-      "notes": 128,
-      "file": "stems/baixo.wav"
+      "notes": 123,
+      "file": "stems/harpa.wav"
     },
     {
-      "name": "percussao",
-      "role": "drums",
-      "instrument": "kit",
-      "enters": 2,
-      "notes": 191,
-      "file": "stems/percussao.wav"
+      "name": "sino",
+      "role": "custom",
+      "instrument": "piano",
+      "enters": 1,
+      "notes": 24,
+      "file": "stems/sino.wav"
     },
     {
       "name": "cordas",
@@ -70,39 +70,78 @@
       "file": "stems/cordas.wav"
     },
     {
-      "name": "ostinato",
+      "name": "cordas-movimento",
       "role": "arp",
-      "instrument": "harp",
+      "instrument": "strings",
       "enters": 2,
-      "notes": 256,
-      "file": "stems/ostinato.wav"
+      "notes": 115,
+      "file": "stems/cordas-movimento.wav"
     },
     {
-      "name": "metais",
-      "role": "melody",
+      "name": "percussao",
+      "role": "custom",
+      "instrument": "kit",
+      "enters": 2,
+      "notes": 72,
+      "file": "stems/percussao.wav"
+    },
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 2,
+      "notes": 64,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "trompa",
+      "role": "custom",
       "instrument": "horn",
       "enters": 3,
-      "notes": 65,
-      "file": "stems/metais.wav"
+      "notes": 16,
+      "file": "stems/trompa.wav"
+    },
+    {
+      "name": "movimento",
+      "role": "custom",
+      "instrument": "kit",
+      "enters": 3,
+      "notes": 64,
+      "file": "stems/movimento.wav"
+    },
+    {
+      "name": "eco",
+      "role": "custom",
+      "instrument": "glock",
+      "enters": 3,
+      "notes": 24,
+      "file": "stems/eco.wav"
     }
   ],
   "intensity": {
     "1": [
-      "baixo",
+      "harpa",
+      "sino",
       "cordas"
     ],
     "2": [
-      "baixo",
-      "percussao",
+      "harpa",
+      "sino",
       "cordas",
-      "ostinato"
+      "cordas-movimento",
+      "percussao",
+      "baixo"
     ],
     "3": [
-      "baixo",
-      "percussao",
+      "harpa",
+      "sino",
       "cordas",
-      "ostinato",
-      "metais"
+      "cordas-movimento",
+      "percussao",
+      "baixo",
+      "trompa",
+      "movimento",
+      "eco"
     ]
   }
 }

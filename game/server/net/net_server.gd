@@ -102,6 +102,8 @@ func _handle_packet(peer: ENetPacketPeer, packet: PackedByteArray) -> void:
 			_on_hello(peer, data)
 		"cmds":
 			_on_commands(peer, data)
+		"party":
+			_on_party(peer, data)
 		_:
 			push_error("NetServer: tipo desconhecido %s" % str(data.get("t", "")))
 
@@ -109,22 +111,42 @@ func _handle_packet(peer: ENetPacketPeer, packet: PackedByteArray) -> void:
 func _on_hello(peer: ENetPacketPeer, data: Dictionary) -> void:
 	if _player_by_peer.has(peer):
 		return
-	var result := session.hello(str(data.get("v", "")), str(data.get("name", "")))
+	var resume: Dictionary = data.get("resume", {})
+	var result := session.hello(str(data.get("v", "")), str(data.get("name", "")), resume)
 	if not result["ok"]:
 		_send(peer, {"t": "reject", "reason": result["reason"], "expected": result.get("expected", "")}, true)
 		peer.peer_disconnect_later()
 		return
 	var player_id: String = result["player_id"]
+	_retire_previous_peer(player_id, peer)
 	_player_by_peer[peer] = player_id
 	_peer_by_player[player_id] = peer
 	_send(peer, {"t": "welcome", "data": result["welcome"]}, true)
+
+
+## Retomada: a conexão nova assume a vaga; a antiga (se ainda aberta) é encerrada sem sair da partida.
+func _retire_previous_peer(player_id: String, peer: ENetPacketPeer) -> void:
+	var previous = _peer_by_player.get(player_id, null)
+	if previous == null or previous == peer:
+		return
+	_player_by_peer.erase(previous)
+	(previous as ENetPacketPeer).peer_disconnect_later()
+
+
+func _on_party(peer: ENetPacketPeer, data: Dictionary) -> void:
+	if not _player_by_peer.has(peer):
+		return
+	var action := str(data.get("action", ""))
+	var payload: Dictionary = data.get("data", {})
+	var result := session.party_action(_player_by_peer[peer], action, payload)
+	_send(peer, {"t": "party_result", "action": action, "result": result}, true)
 
 
 func _on_commands(peer: ENetPacketPeer, data: Dictionary) -> void:
 	if not _player_by_peer.has(peer):
 		return
 	var cmds: Array = data.get("cmds", [])
-	var window: Array = cmds.slice(0, GameConst.COMMAND_WINDOW)
+	var window: Array = cmds.slice(0, GameConst.COMMAND_BATCH_MAX)
 	session.submit_commands(_player_by_peer[peer], window)
 
 
@@ -133,8 +155,10 @@ func _drop_peer(peer: ENetPacketPeer) -> void:
 		return
 	var player_id: String = _player_by_peer[peer]
 	_player_by_peer.erase(peer)
+	if _peer_by_player.get(player_id, null) != peer:
+		return   # a vaga já foi retomada por outra conexão; esta queda não afeta a sessão
 	_peer_by_player.erase(player_id)
-	session.leave(player_id)
+	session.on_peer_lost(player_id)
 
 
 func _on_session_player_left(player_id: String) -> void:

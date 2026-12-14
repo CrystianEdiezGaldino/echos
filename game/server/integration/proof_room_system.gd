@@ -214,3 +214,18 @@ static func _sorted_keys(dict: Dictionary) -> Array:
 	var keys := dict.keys()
 	keys.sort()
 	return keys
+
+
+## Jogador voltou depois de cair (reconnect): reenvia o estado da sala, o do eco e o trecho restante do eco ativo.
+func on_player_resumed(player_id: String) -> void:
+	_dispatch(_objectives.describe(), player_id)
+	_send_echo_state(player_id, true)
+	var snap := _echo.get_snapshot(player_id)
+	if snap.is_empty() or float(snap.get("duration", 0.0)) <= 0.0:
+		return
+	_session.send_event(player_id, "echo_spawned", {
+		"echo_id": snap["echo_id"],
+		"owner_id": snap["owner_id"],
+		"path": snap["path"],
+		"start_time": snap["start_time"],
+	})

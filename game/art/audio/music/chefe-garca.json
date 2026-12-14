@@ -1,0 +1,138 @@
+{
+  "name": "chefe-garca",
+  "mood": "calm",
+  "loop": true,
+  "seconds": 36.9231,
+  "sampleRate": 44100,
+  "key": "G dorian",
+  "bpm": 104,
+  "bars": 16,
+  "beatsPerBar": 4,
+  "chords": [
+    "Gm",
+    "Dm",
+    "C",
+    "Gm",
+    "Gm",
+    "Dm",
+    "C",
+    "Gm",
+    "Bb",
+    "F",
+    "C",
+    "Dm",
+    "Gm",
+    "Dm",
+    "C",
+    "Gm"
+  ],
+  "sections": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "layers": [
+    {
+      "name": "ostinato",
+      "role": "arp",
+      "instrument": "piano",
+      "enters": 1,
+      "notes": 113,
+      "file": "stems/ostinato.wav"
+    },
+    {
+      "name": "sino",
+      "role": "custom",
+      "instrument": "violin",
+      "enters": 1,
+      "notes": 24,
+      "file": "stems/sino.wav"
+    },
+    {
+      "name": "cordas",
+      "role": "pad",
+      "instrument": "strings",
+      "enters": 1,
+      "notes": 64,
+      "file": "stems/cordas.wav"
+    },
+    {
+      "name": "harpa",
+      "role": "arp",
+      "instrument": "harp",
+      "enters": 2,
+      "notes": 121,
+      "file": "stems/harpa.wav"
+    },
+    {
+      "name": "percussao",
+      "role": "custom",
+      "instrument": "kit",
+      "enters": 2,
+      "notes": 72,
+      "file": "stems/percussao.wav"
+    },
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 2,
+      "notes": 64,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "trompa",
+      "role": "custom",
+      "instrument": "horn",
+      "enters": 3,
+      "notes": 8,
+      "file": "stems/trompa.wav"
+    },
+    {
+      "name": "movimento",
+      "role": "custom",
+      "instrument": "kit",
+      "enters": 3,
+      "notes": 64,
+      "file": "stems/movimento.wav"
+    }
+  ],
+  "intensity": {
+    "1": [
+      "ostinato",
+      "sino",
+      "cordas"
+    ],
+    "2": [
+      "ostinato",
+      "sino",
+      "cordas",
+      "harpa",
+      "percussao",
+      "baixo"
+    ],
+    "3": [
+      "ostinato",
+      "sino",
+      "cordas",
+      "harpa",
+      "percussao",
+      "baixo",
+      "trompa",
+      "movimento"
+    ]
+  }
+}

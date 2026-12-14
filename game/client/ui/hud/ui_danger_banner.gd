@@ -1,16 +1,19 @@
 class_name UiDangerBanner
 extends UiBusWidget
-## Aviso de perigo ativo: hachura coral + texto, sempre visível enquanto houver aviso.
+## Aviso de perigo ativo (faixa-perigo, com o símbolo de perigo): sempre visível enquanto houver aviso.
+
+const ICON_SIZE := Vector2(26, 26)
 
 var label: Label
 var _warnings: Dictionary = {}   # id -> {"kind": String, "left": float}
 
 
 func _init() -> void:
+	theme_type_variation = "HudDanger"
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", UiHudArt.px(Vector2(10, 0)).x)
 	add_child(row)
-	row.add_child(UiShape.new("danger", GameConst.COLOR_DANGER, 34.0))
+	row.add_child(UiHudArt.icon(UiHudArt.symbol("perigo"), ICON_SIZE))
 	label = Label.new()
 	row.add_child(label)
 	visible = false

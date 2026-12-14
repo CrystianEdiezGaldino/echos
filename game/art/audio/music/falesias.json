@@ -1,0 +1,138 @@
+{
+  "name": "falesias",
+  "mood": "calm",
+  "loop": true,
+  "seconds": 43.6364,
+  "sampleRate": 44100,
+  "key": "Bb major",
+  "bpm": 88,
+  "bars": 16,
+  "beatsPerBar": 4,
+  "chords": [
+    "Bb",
+    "F",
+    "Eb",
+    "Bb",
+    "Bb",
+    "F",
+    "Eb",
+    "Bb",
+    "Cm",
+    "Gm",
+    "Eb",
+    "F",
+    "Bb",
+    "F",
+    "Eb",
+    "Bb"
+  ],
+  "sections": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "layers": [
+    {
+      "name": "sino",
+      "role": "custom",
+      "instrument": "horn",
+      "enters": 1,
+      "notes": 20,
+      "file": "stems/sino.wav"
+    },
+    {
+      "name": "cordas",
+      "role": "pad",
+      "instrument": "strings",
+      "enters": 1,
+      "notes": 64,
+      "file": "stems/cordas.wav"
+    },
+    {
+      "name": "harpa",
+      "role": "arp",
+      "instrument": "harp",
+      "enters": 1,
+      "notes": 91,
+      "file": "stems/harpa.wav"
+    },
+    {
+      "name": "canto",
+      "role": "custom",
+      "instrument": "piano",
+      "enters": 2,
+      "notes": 16,
+      "file": "stems/canto.wav"
+    },
+    {
+      "name": "eco",
+      "role": "custom",
+      "instrument": "glock",
+      "enters": 2,
+      "notes": 20,
+      "file": "stems/eco.wav"
+    },
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 2,
+      "notes": 22,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "percussao",
+      "role": "custom",
+      "instrument": "kit",
+      "enters": 3,
+      "notes": 72,
+      "file": "stems/percussao.wav"
+    },
+    {
+      "name": "piano",
+      "role": "arp",
+      "instrument": "piano",
+      "enters": 3,
+      "notes": 84,
+      "file": "stems/piano.wav"
+    }
+  ],
+  "intensity": {
+    "1": [
+      "sino",
+      "cordas",
+      "harpa"
+    ],
+    "2": [
+      "sino",
+      "cordas",
+      "harpa",
+      "canto",
+      "eco",
+      "baixo"
+    ],
+    "3": [
+      "sino",
+      "cordas",
+      "harpa",
+      "canto",
+      "eco",
+      "baixo",
+      "percussao",
+      "piano"
+    ]
+  }
+}

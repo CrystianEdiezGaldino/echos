@@ -1,8 +1,9 @@
 class_name UiSubtitles
 extends UiBusWidget
-## Legendas com direção do som (<< esquerda, >> direita, ^ à frente, v atrás).
+## Legendas com direção do som (<< esquerda, >> direita, ^ à frente, v atrás), na faixa-legenda.
 
 const DIRECTION_THRESHOLD := 0.35
+const LABEL_MIN_WIDTH := 600.0
 
 var label: Label
 var left: float = 0.0
@@ -11,10 +12,11 @@ var view_forward: Vector3 = Vector3.FORWARD
 
 
 func _init() -> void:
+	theme_type_variation = "HudLegend"
 	label = Label.new()
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.custom_minimum_size = Vector2(640, 0)
+	label.custom_minimum_size = UiHudArt.px(Vector2(LABEL_MIN_WIDTH, 0))
 	add_child(label)
 	visible = false
 

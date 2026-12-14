@@ -1,0 +1,30 @@
+{
+  "npc_id": "iara",
+  "display_name": "Iara",
+  "topics": [
+    {
+      "id": "inicio",
+      "priority": 10,
+      "lines": [
+        {"speaker": "Iara", "text": "Linha um."},
+        {"id": "pergunta", "speaker": "Iara", "text": "Por onde?", "choices": [
+          {"text": "Pelo cais.", "next": "cais"},
+          {"text": "Pelos telhados.", "next": "telhados", "check": {"skill": "Furtividade", "chance": 0.5}},
+          {"text": "Só com a bússola.", "conditions": [{"flag": "tem_bussola"}]},
+          {"text": "Agora não.", "next": "_fim"}
+        ]},
+        {"speaker": "Iara", "text": "Depois da pergunta."},
+        {"id": "cais", "speaker": "Iara", "text": "O cais, então."}
+      ],
+      "intents": [{"type": "talk_npc", "npc": "iara"}]
+    },
+    {
+      "id": "telhados",
+      "manual": true,
+      "lines": [
+        {"speaker": "Vigia", "speaker_id": "vigia_ordem", "speaker_kind": "mob", "expression": "bravo", "text": "Quem está aí em cima?"}
+      ],
+      "intents": [{"type": "teste_extra"}]
+    }
+  ]
+}

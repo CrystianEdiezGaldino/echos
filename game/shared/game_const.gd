@@ -107,3 +107,27 @@ const DEMO_HOLD_SECONDS := 4.0          # s parado na placa na demonstração --
 const PROOF_ROOM_ID := "proof_room"
 const PROOF_PLATE_ID := "proof_room/plate"
 const PROOF_GATE_ID := "proof_room/gate"
+
+# --- Multiplayer ---
+const RESERVE_SECONDS := 90.0           # s de vaga reservada para quem cai da conexão (tempo de simulação)
+const RESUME_TOKEN_BYTES := 16          # bytes do token de retomada entregue no welcome
+const LOCAL_GROUP_MAX := 4              # participantes do grupo local
+const LOCAL_GROUP_OFFER_SECONDS := 45.0 # s de espera antes de oferecer iniciar com os presentes
+const LOCAL_GROUP_CONFIRM_SECONDS := 20.0 # s da confirmação antes de consumir a entrada
+const TRAINING_ROOM_ID := "training_room"
+const TRAINING_BOUNDS := Rect2(16.0, -8.0, 16.0, 16.0)
+const TRAINING_DUMMY_POS := Vector3(26.0, 0.0, 0.0)
+const TRAINING_WAVE_CENTER := Vector3(22.0, 0.0, 0.0)
+const TRAINING_WAVE_RESTART := 3.0      # s entre o fim de uma onda e a próxima
+const TRAINING_DOOR_IN := Vector3(11.0, 0.0, 0.0)    # porta na sala de prova
+const TRAINING_DOOR_OUT := Vector3(17.0, 0.0, 0.0)   # porta de volta, no treino
+const TRAINING_SPAWN := Vector3(19.0, 0.0, 0.0)
+const PROOF_SPAWN_BACK := Vector3(9.0, 0.0, 0.0)
+const IARA_POS := Vector3(-3.0, 0.0, -4.5)
+const TALK_RANGE := 4.0                 # m; conversa concluída só conta perto da Iara
+const COMMAND_BATCH_MAX := 30             # comandos não confirmados enviados por pacote (cobre RTT de ~1 s a 30 Hz)
+const CHAT_MAX_LENGTH := 120              # caracteres por mensagem de chat
+const CHAT_REPEAT_LIMIT := 2              # mensagens iguais permitidas dentro da janela de repetição
+const CHAT_REPEAT_WINDOW := 10.0          # s da janela de repetição (tempo de simulação)
+const PING_COOLDOWN := 3.0                # s entre dois pings do mesmo tipo do mesmo jogador
+const SILENCE_SECONDS := 60.0             # s de silêncio aplicado pelo líder

@@ -62,3 +62,15 @@ signal memory_whistle(whistle_id: String, direction: Vector3)  # assobio da mem�
 signal purchase_state_changed(purchase_key: String, state: String)  # "verifying", "delivered", "cancelled", "refunded"
 signal entitlement_changed(account_id: String, item_id: String, active: bool)  # licença entregue ou revogada
 signal equipped_visual_changed(account_id: String, slot: String, item_id: String)  # item_id "" = visual padrão
+
+# --- Integração ---
+signal ability_used(caster_id: String, ability_id: String, origin: Vector3, direction: Vector3)
+signal ability_impact(ability_id: String, pos: Vector3, direction: Vector3)
+signal combat_result(result: String, target_id: String, source_id: String)
+signal combat_status(target_id: String, status: String, seconds: float)
+signal training_dummy_changed(dummy_id: String, pos: Vector3, hp: int, hp_max: int)
+signal mission_context_changed(context: Dictionary)
+
+# --- Diálogo ---
+signal dialogue_line_meta(meta: Dictionary)  # logo antes de dialogue_line: speaker_id, speaker_kind ("npc"|"mob"), expression, portrait, choices
+signal dialogue_choice_picked(index: int)  # caixa → roteiro: índice entre as escolhas visíveis da fala atual

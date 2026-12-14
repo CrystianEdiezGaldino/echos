@@ -1,0 +1,101 @@
+{
+  "name": "derrota",
+  "mood": "calm",
+  "loop": true,
+  "seconds": 29.0909,
+  "sampleRate": 44100,
+  "key": "A dorian",
+  "bpm": 66,
+  "bars": 8,
+  "beatsPerBar": 4,
+  "chords": [
+    "Am",
+    "Em",
+    "D",
+    "Am",
+    "Am",
+    "Em",
+    "D",
+    "Am"
+  ],
+  "sections": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "layers": [
+    {
+      "name": "sino",
+      "role": "custom",
+      "instrument": "piano",
+      "enters": 1,
+      "notes": 8,
+      "file": "stems/sino.wav"
+    },
+    {
+      "name": "cordas",
+      "role": "pad",
+      "instrument": "strings",
+      "enters": 1,
+      "notes": 32,
+      "file": "stems/cordas.wav"
+    },
+    {
+      "name": "eco",
+      "role": "custom",
+      "instrument": "violin",
+      "enters": 2,
+      "notes": 8,
+      "file": "stems/eco.wav"
+    },
+    {
+      "name": "harpa",
+      "role": "arp",
+      "instrument": "harp",
+      "enters": 2,
+      "notes": 43,
+      "file": "stems/harpa.wav"
+    },
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 3,
+      "notes": 12,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "gotas",
+      "role": "arp",
+      "instrument": "glock",
+      "enters": 3,
+      "notes": 32,
+      "file": "stems/gotas.wav"
+    }
+  ],
+  "intensity": {
+    "1": [
+      "sino",
+      "cordas"
+    ],
+    "2": [
+      "sino",
+      "cordas",
+      "eco",
+      "harpa"
+    ],
+    "3": [
+      "sino",
+      "cordas",
+      "eco",
+      "harpa",
+      "baixo",
+      "gotas"
+    ]
+  }
+}

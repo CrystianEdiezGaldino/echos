@@ -1,0 +1,114 @@
+{
+  "name": "vitoria",
+  "mood": "calm",
+  "loop": false,
+  "seconds": 30.6667,
+  "sampleRate": 44100,
+  "key": "C major",
+  "bpm": 72,
+  "bars": 8,
+  "beatsPerBar": 4,
+  "chords": [
+    "C",
+    "G",
+    "F",
+    "C",
+    "C",
+    "G",
+    "F",
+    "C"
+  ],
+  "sections": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "layers": [
+    {
+      "name": "sino",
+      "role": "custom",
+      "instrument": "glock",
+      "enters": 1,
+      "notes": 16,
+      "file": "stems/sino.wav"
+    },
+    {
+      "name": "altar",
+      "role": "custom",
+      "instrument": "violin",
+      "enters": 1,
+      "notes": 1,
+      "file": "stems/altar.wav"
+    },
+    {
+      "name": "harpa",
+      "role": "arp",
+      "instrument": "harp",
+      "enters": 1,
+      "notes": 47,
+      "file": "stems/harpa.wav"
+    },
+    {
+      "name": "cordas",
+      "role": "pad",
+      "instrument": "strings",
+      "enters": 1,
+      "notes": 32,
+      "file": "stems/cordas.wav"
+    },
+    {
+      "name": "trompa",
+      "role": "custom",
+      "instrument": "horn",
+      "enters": 2,
+      "notes": 8,
+      "file": "stems/trompa.wav"
+    },
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 2,
+      "notes": 8,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "piano",
+      "role": "arp",
+      "instrument": "piano",
+      "enters": 3,
+      "notes": 46,
+      "file": "stems/piano.wav"
+    }
+  ],
+  "intensity": {
+    "1": [
+      "sino",
+      "altar",
+      "harpa",
+      "cordas"
+    ],
+    "2": [
+      "sino",
+      "altar",
+      "harpa",
+      "cordas",
+      "trompa",
+      "baixo"
+    ],
+    "3": [
+      "sino",
+      "altar",
+      "harpa",
+      "cordas",
+      "trompa",
+      "baixo",
+      "piano"
+    ]
+  }
+}

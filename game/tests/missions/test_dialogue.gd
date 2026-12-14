@@ -170,5 +170,6 @@ func test_dialogue_box_follows_event_bus() -> void:
 	r.start("iara", _ctx(MissionProfile.new()))
 	check(box.visible, "visível durante a fala")
 	r.cancel()
+	box.finish_animations()  # a tela fecha com fusão curta
 	check(not box.visible, "oculta ao terminar")
 	box.queue_free()

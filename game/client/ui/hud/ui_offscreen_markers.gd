@@ -1,6 +1,6 @@
 class_name UiOffscreenMarkers
 extends Control
-## Setas nas bordas da tela apontando aliados fora de vista.
+## Marcadores de aliados fora de vista (marcador-aliado) nas bordas da tela, girados para o aliado.
 ## API: `update_markers(entradas, camera, escala)` com entradas [{id, name, pos: Vector3}].
 
 const EDGE_MARGIN := 28.0
@@ -46,15 +46,14 @@ func update_markers(entries: Array, camera: Camera3D, ui_scale: float = 1.0) -> 
 
 
 func _draw() -> void:
-	var font := get_theme_default_font()
+	var tex := UiHudArt.hud("marcador-aliado")
+	var half := UiHudArt.px(UiHudArt.MARKER_SIZE) * 0.5
 	for m in markers:
 		var p: Vector2 = m["pos"]
 		var a: float = m["angle"]
-		var tip := p + Vector2.from_angle(a) * 16.0
-		var l := p + Vector2.from_angle(a + 2.5) * 14.0
-		var r := p + Vector2.from_angle(a - 2.5) * 14.0
-		draw_colored_polygon(PackedVector2Array([tip, l, r]), UiTheme.TURQUOISE)
-		draw_polyline(PackedVector2Array([tip, l, r, tip]), UiTheme.INDIGO, 2.0)
-		var label := str(m["name"]).substr(0, 1).to_upper()
-		draw_string_outline(font, p + Vector2(-6, 6), label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.FONT_SIZE_SMALL, 4, UiTheme.INDIGO)
-		draw_string(font, p + Vector2(-6, 6), label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.FONT_SIZE_SMALL, Color.WHITE)
+		if tex != null:
+			draw_set_transform(p, a, Vector2.ONE)
+			draw_texture_rect(tex, Rect2(-half, half * 2.0), false)
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		var letter := str(m["name"]).substr(0, 1).to_upper()
+		UiSkillArt.draw_label(self, p, letter, UiHudArt.MARKER_FONT)

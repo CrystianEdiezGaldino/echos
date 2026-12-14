@@ -34,11 +34,15 @@ func _cues() -> Array[String]:
 	return out
 
 
+func _last_cue() -> String:
+	return director.cue_log[director.cue_log.size() - 1]["cue"]
+
+
 func test_eco_pronto_toca_so_quando_a_carga_sobe() -> void:
 	bus.echo_state_changed.emit("p1", 0, 0.0, false)
 	check_eq(_cues().size(), 0, "primeira leitura só memoriza")
 	bus.echo_state_changed.emit("p1", 1, 2.0, false)
-	check_eq(_cues(), ["eco_pronto"] as Array[String], "carga subiu")
+	check_eq(_cues(), ["eco-pronto"] as Array[String], "carga subiu")
 	bus.echo_state_changed.emit("p1", 1, 3.0, false)
 	check_eq(_cues().size(), 1, "mesmo estado de novo não repete")
 	bus.echo_state_changed.emit("p1", 0, 0.0, false)
@@ -53,14 +57,14 @@ func test_eco_pronto_nao_repete_evento_identico_na_janela() -> void:
 	check_eq(_cues().size(), 1, "janela de dedupe")
 
 
-func test_eco_usado_toca_arpejo_e_legenda() -> void:
+func test_eco_ativo_toca_e_legenda() -> void:
 	bus.echo_spawned.emit("eco:1", "p1", PackedVector3Array(), 0.0)
-	check_eq(_cues(), ["eco_usado"] as Array[String], "arpejo invertido")
+	check_eq(_cues(), ["eco-ativar"] as Array[String], "uso do eco")
 	check_eq(subtitles.size(), 1, "uma legenda")
 	check_eq(subtitles[0]["text"], "Eco ativo", "texto")
 
 
-func test_eco_usado_recebido_de_novo_nao_duplica() -> void:
+func test_eco_ativo_recebido_de_novo_nao_duplica() -> void:
 	bus.echo_spawned.emit("eco:1", "p1", PackedVector3Array(), 0.0)
 	bus.echo_spawned.emit("eco:1", "p1", PackedVector3Array(), 0.0)
 	bus.echo_result.emit("p1", "confirmed")  # resultado do mesmo uso
@@ -68,11 +72,13 @@ func test_eco_usado_recebido_de_novo_nao_duplica() -> void:
 	check_eq(subtitles.size(), 1, "uma legenda")
 
 
-func test_eco_usado_pelo_resultado_sozinho() -> void:
+func test_eco_ativo_pelo_resultado_sozinho_e_recusa_toca_negado() -> void:
 	bus.echo_result.emit("p1", "confirmed")
-	check_eq(_cues(), ["eco_usado"] as Array[String], "toca")
+	check_eq(_cues(), ["eco-ativar"] as Array[String], "toca")
 	bus.echo_result.emit("p1", "no_history")
-	check_eq(_cues().size(), 1, "falhas não tocam o arpejo")
+	check_eq(_last_cue(), "eco-negado", "recusa toca o som de negado")
+	bus.echo_result.emit("p1", "no_charges")
+	check_eq(_cues().size(), 2, "recusa seguida dentro da janela não repete")
 
 
 func test_eco_de_aliado_sem_legenda() -> void:
@@ -82,11 +88,10 @@ func test_eco_de_aliado_sem_legenda() -> void:
 	check_eq(subtitles.size(), 0, "legenda só do jogador local")
 
 
-func test_investida_do_cervo_toca_casco_e_legenda_direcional() -> void:
+func test_investida_do_cervo_toca_aviso_e_legenda_direcional() -> void:
 	var area := {"shape": "rect", "origin": Vector3(0, 0, 0), "dir": Vector3(1, 0, 0), "length": 12.0}
 	bus.danger_warning.emit("cervo:1:3", "cervo_investida", area, 1.2)
-	check_eq(_cues().size(), 1, "um som")
-	check(String(_cues()[0]).begins_with("cervo_casco"), "casco")
+	check_eq(_cues(), ["cervo-aviso-corrida"] as Array[String], "aviso de investida")
 	check_eq(subtitles[0]["text"], "Investida", "legenda")
 	check_eq(subtitles[0]["dir"], Vector3(1, 0, 0), "direção do golpe")
 
@@ -99,9 +104,9 @@ func test_aviso_repetido_nao_duplica() -> void:
 	check_eq(_cues().size(), 2, "outro aviso toca")
 
 
-func test_aviso_generico_usa_alerta_e_legenda() -> void:
+func test_aviso_generico_usa_ping_e_legenda() -> void:
 	bus.danger_warning.emit("sal:1", "siri_pinca", {}, 0.9)
-	check_eq(_cues(), ["perigo_aviso"] as Array[String], "alerta genérico")
+	check_eq(_cues(), ["ping-perigo"] as Array[String], "ping genérico")
 	check_eq(subtitles[0]["text"], "Perigo", "legenda genérica")
 
 
@@ -111,14 +116,11 @@ func test_aviso_toca_imediatamente_com_duck_de_musica() -> void:
 	check(director.last_duck_seconds > 0.0, "música abaixa para o aviso ficar legível")
 
 
-func test_altar_confirmado_sobe_a_nota_a_cada_altar() -> void:
+func test_altar_confirmado_toca_primeiro_segundo_terceiro() -> void:
 	bus.altar_state_changed.emit("a1", true)
 	bus.altar_state_changed.emit("a2", true)
 	bus.altar_state_changed.emit("a3", true)
-	check_eq(director.cue_log.size(), 3, "três notas")
-	check_near(director.cue_log[0]["pitch"], 1.0, 0.001, "1º altar")
-	check_near(director.cue_log[1]["pitch"], 1.25, 0.001, "2º altar")
-	check_near(director.cue_log[2]["pitch"], 1.5, 0.001, "3º altar")
+	check_eq(_cues(), ["altar-primeiro", "altar-segundo", "altar-terceiro"] as Array[String], "dó, mi, sol")
 
 
 func test_altar_ja_aceso_nao_repete() -> void:
@@ -128,12 +130,12 @@ func test_altar_ja_aceso_nao_repete() -> void:
 	bus.altar_state_changed.emit("a1", false)
 	bus.altar_state_changed.emit("a1", true)
 	check_eq(director.cue_log.size(), 2, "apagou e reacendeu")
-	check_near(director.cue_log[1]["pitch"], 1.0, 0.001, "volta a ser o 1º")
+	check_eq(_last_cue(), "altar-primeiro", "volta a ser o primeiro")
 
 
 func test_assobio_da_memoria_com_legenda_direcional() -> void:
 	bus.memory_whistle.emit("w1", Vector3(-1, 0, 0))
-	check_eq(_cues(), ["memoria_assobio"] as Array[String], "assobio")
+	check_eq(_cues(), ["memoria-assobio"] as Array[String], "assobio")
 	check_eq(subtitles[0]["dir"], Vector3(-1, 0, 0), "direção")
 	bus.memory_whistle.emit("w1", Vector3(-1, 0, 0))
 	check_eq(_cues().size(), 1, "mesmo id não repete")
@@ -141,19 +143,89 @@ func test_assobio_da_memoria_com_legenda_direcional() -> void:
 	check_eq(_cues().size(), 2, "repetição com outro id toca")
 
 
-func test_sino_sustenta_nota_e_silencia_percussao() -> void:
+func test_sino_libera_motivo_uma_vez_e_toca_ao_soar() -> void:
 	bus.bell_state_changed.emit("bell", true, false)
-	check_eq(director.cue_log.size(), 0, "só habilitado não soa")
+	check_eq(_cues(), ["sino-motivo"] as Array[String], "Cervo liberado soa o motivo")
+	bus.bell_state_changed.emit("bell", true, false)
+	check_eq(_cues().size(), 1, "motivo não repete")
 	bus.bell_state_changed.emit("bell", true, true)
-	check_eq(_cues(), ["sino_sustentada"] as Array[String], "nota sustentada")
+	check_eq(_last_cue(), "sino-toque", "toque do sino")
 	check(director.bell_mode, "percussão silenciada")
 	bus.bell_state_changed.emit("bell", true, true)
-	check_eq(director.cue_log.size(), 1, "sino repetido não soa de novo")
+	check_eq(director.cue_log.size(), 2, "sino repetido não soa de novo")
+
+
+func test_tempo_aviso_escolhe_variacao_pelos_segundos() -> void:
+	bus.expedition_timer_warning.emit(299.0)
+	check_eq(director.cue_log[0]["variant"], 0, "5 min")
+	bus.expedition_timer_warning.emit(119.0)
+	check_eq(director.cue_log[1]["variant"], 1, "2 min")
+	bus.expedition_timer_warning.emit(29.0)
+	check_eq(director.cue_log[2]["variant"], 2, "30 s")
+	check_eq(_cues(), ["tempo-aviso", "tempo-aviso", "tempo-aviso"] as Array[String], "mesmo cue")
+
+
+func test_tempo_pulsa_a_cada_segundo_nos_ultimos_30() -> void:
+	bus.expedition_timer_changed.emit(45.0)
+	check_eq(director.cue_log.size(), 0, "fora da janela não pulsa")
+	bus.expedition_timer_changed.emit(29.6)
+	bus.expedition_timer_changed.emit(29.2)
+	check_eq(director.cue_log.size(), 1, "mesmo segundo não repete")
+	bus.expedition_timer_changed.emit(28.9)
+	check_eq(director.cue_log.size(), 2, "próximo segundo pulsa")
+	bus.expedition_timer_changed.emit(0.0)
+	check_eq(_last_cue(), "tempo-esgotado", "chegou a zero")
 
 
 func test_pedido_de_musica_chega_ao_condutor() -> void:
 	bus.music_state_requested.emit("boss", "combat")
 	check_eq(director.last_music_request, {"area": "boss", "intensity": "combat"}, "pedido registrado")
+
+
+func test_chefe_com_vida_pede_musica_da_fase() -> void:
+	bus.boss_state_changed.emit("cervo_da_mare", "Cervo", 2400, 2400, 1)
+	check_eq(director.last_music_request, {"area": "boss", "intensity": "explore"}, "fase 1 explora")
+	bus.boss_state_changed.emit("cervo_da_mare", "Cervo", 900, 2400, 2)
+	check_eq(director.last_music_request["intensity"], "alert", "fase 2 alerta")
+
+
+func test_chefe_derrotado_nao_troca_musica() -> void:
+	bus.boss_state_changed.emit("cervo_da_mare", "Cervo", 2400, 2400, 1)
+	bus.boss_state_changed.emit("cervo_da_mare", "Cervo", 0, 2400, 3)
+	check_eq(director.last_music_request["intensity"], "explore", "sem troca com vida zero")
+
+
+func test_objetivo_recompensa_compra_e_missao_tocam_seus_sons() -> void:
+	bus.objective_changed.emit("Acenda os altares")
+	check_eq(_last_cue(), "objetivo", "objetivo")
+	bus.reward_summary.emit({"grants": [{"kind": "item", "id": "bussola"}]})
+	check_eq(_last_cue(), "item-comum", "item")
+	bus.purchase_state_changed.emit("k1", "delivered")
+	check_eq(_last_cue(), "compra-entregue", "compra entregue")
+	bus.purchase_state_changed.emit("k1", "delivered")
+	bus.mission_state_changed.emit("m1", "completed")
+	check_eq(_last_cue(), "sino-vitoria", "missão concluída")
+	bus.mission_state_changed.emit("m1", "completed")
+	check_eq(director.cue_log.size(), 4, "repetições não tocam")
+
+
+func test_sons_de_interface_pela_ponte_estatica() -> void:
+	AudioDirector.ui_sound("clique")  # setup() deixa esta instância como a ativa
+	check_eq(_cues(), ["clique"] as Array[String], "ui_sound chega à instância ligada")
+	director.play_ui("cue_que_nao_existe")
+	check_eq(_cues().size(), 1, "som de interface desconhecido não toca")
+	director.shutdown()
+	AudioDirector.ui_sound("clique")
+	check_eq(_cues().size(), 1, "sem instância ativa, ui_sound não faz nada")
+
+
+func test_tecnica_toca_lancar_e_impacto() -> void:
+	director.play_ability("mare_arco", "lancar")
+	check_eq(_last_cue(), "mare-arco-lancar", "lançamento")
+	director.play_ability("mare_arco", "impacto")
+	check_eq(_last_cue(), "mare-arco-impacto", "impacto")
+	director.play_ability("mare_arco", "nada")
+	check_eq(_cues().size(), 2, "fase inválida não toca")
 
 
 func test_legendas_e_efeitos_silenciados_sao_independentes() -> void:

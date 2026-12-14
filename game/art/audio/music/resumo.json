@@ -1,0 +1,128 @@
+{
+  "name": "resumo",
+  "mood": "calm",
+  "loop": true,
+  "seconds": 45.7143,
+  "sampleRate": 44100,
+  "key": "F major",
+  "bpm": 84,
+  "bars": 16,
+  "beatsPerBar": 4,
+  "chords": [
+    "F",
+    "C",
+    "Bb",
+    "F",
+    "F",
+    "C",
+    "Bb",
+    "F",
+    "Dm",
+    "Bb",
+    "Gm",
+    "C",
+    "F",
+    "C",
+    "Bb",
+    "F"
+  ],
+  "sections": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "layers": [
+    {
+      "name": "sino",
+      "role": "custom",
+      "instrument": "piano",
+      "enters": 1,
+      "notes": 20,
+      "file": "stems/sino.wav"
+    },
+    {
+      "name": "harpa",
+      "role": "arp",
+      "instrument": "harp",
+      "enters": 1,
+      "notes": 73,
+      "file": "stems/harpa.wav"
+    },
+    {
+      "name": "cordas",
+      "role": "pad",
+      "instrument": "strings",
+      "enters": 1,
+      "notes": 64,
+      "file": "stems/cordas.wav"
+    },
+    {
+      "name": "canto",
+      "role": "custom",
+      "instrument": "violin",
+      "enters": 2,
+      "notes": 16,
+      "file": "stems/canto.wav"
+    },
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 2,
+      "notes": 21,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "eco",
+      "role": "custom",
+      "instrument": "glock",
+      "enters": 3,
+      "notes": 20,
+      "file": "stems/eco.wav"
+    },
+    {
+      "name": "trompa",
+      "role": "custom",
+      "instrument": "horn",
+      "enters": 3,
+      "notes": 8,
+      "file": "stems/trompa.wav"
+    }
+  ],
+  "intensity": {
+    "1": [
+      "sino",
+      "harpa",
+      "cordas"
+    ],
+    "2": [
+      "sino",
+      "harpa",
+      "cordas",
+      "canto",
+      "baixo"
+    ],
+    "3": [
+      "sino",
+      "harpa",
+      "cordas",
+      "canto",
+      "baixo",
+      "eco",
+      "trompa"
+    ]
+  }
+}

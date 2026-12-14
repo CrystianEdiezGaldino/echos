@@ -9,6 +9,7 @@ const MAX_BACKLOG := 5.0   # passos acumulados sem enviar (evita rajada depois d
 
 var server: NetServer
 var system: ProofRoomSystem
+var chapter: Dictionary = {}   # training e missions, quando instalados (install_chapter)
 var clients: Array[RoomClient] = []
 var _tree: SceneTree
 
@@ -20,6 +21,7 @@ func open(tree: SceneTree, match_seed: int) -> Error:
 	var err := server.start(0, "127.0.0.1", match_seed)
 	if err == OK:
 		system = MatchAssembler.install_proof_room(server.session)
+		chapter = MatchAssembler.install_chapter(server.session)
 	return err
 
 
@@ -63,6 +65,16 @@ func run(max_seconds: float, drive: Callable) -> float:
 				client.step_once()
 			step += 1
 	return elapsed
+
+
+
+## Só bombeia servidor e clientes por `seconds` (sem roteiro): usado para deixar um cliente caído um tempo.
+func pump_for(seconds: float) -> void:
+	var last := Time.get_ticks_usec()
+	var elapsed := 0.0
+	while elapsed < seconds:
+		elapsed += await _frame(last)
+		last = Time.get_ticks_usec()
 
 
 func close() -> void:

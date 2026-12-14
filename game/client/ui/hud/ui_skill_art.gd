@@ -1,5 +1,9 @@
 class_name UiSkillArt
 extends RefCounted
+## ⚠ BARRA DE TÉCNICAS TRANCADA. O criador aprovou este visual e pediu, em 13/12/2026, que ele
+## não seja mexido em hipótese nenhuma. Não altere este arquivo, as medidas, a ordem de desenho
+## nem as peças de art/ui/hud e art/ui/icones que ele usa, sem pedido explícito do criador.
+## O teste tests/ui/test_skillbar_lock.gd falha se algo mudar (regra 8 do CONTRATOS.md).
 ## Medidas e desenho da barra de técnicas feita na forja (Interface/hud e Interface/icones,
 ## padrão aprovado em 13/12/2026, ver 08-Interface-Audio). As medidas vêm da forja em
 ## unidades de uma tela de 1280 × 720; o HUD tem 1920 × 1080, então tudo é multiplicado por SCALE.

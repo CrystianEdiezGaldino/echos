@@ -1,27 +1,37 @@
 class_name UiSignalLegend
 extends UiBusWidget
-## Legenda fixa dos três sinais: eco (contorno duplo), tempo (anéis), perigo (hachura).
+## Legenda fixa dos três sinais nos soquetes da arte (painel-legenda-sinais): eco, tempo, perigo.
 
+## [sinal, texto, símbolo]
 const ENTRIES := [
-	["echo", "Eco · contorno duplo"],
-	["time", "Tempo · anéis"],
-	["danger", "Perigo · hachura"],
+	["echo", "Eco", "placa-espiral"],
+	["time", "Tempo", "ampulheta"],
+	["danger", "Perigo", "perigo"],
 ]
+const ICON_SIZE := Vector2(26, 26)
+const ROW_HEIGHT := 32.0
+const ICON_GAP := 8.0
+const PANEL_SIZE := Vector2(200, 128)
 
 
 func _init() -> void:
+	theme_type_variation = "HudSignals"
+	# Tamanho da peça: sem isto o nine-slice encolhe e os soquetes saem de baixo dos ícones.
+	custom_minimum_size = UiHudArt.px(PANEL_SIZE)
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 4)
+	col.add_theme_constant_override("separation", 0)
 	add_child(col)
-	var colors := {"echo": GameConst.COLOR_ECHO, "time": GameConst.COLOR_TIME, "danger": GameConst.COLOR_DANGER}
 	for entry in ENTRIES:
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
+		row.custom_minimum_size = UiHudArt.px(Vector2(0, ROW_HEIGHT))
+		row.add_theme_constant_override("separation", UiHudArt.px(Vector2(ICON_GAP, 0)).x)
 		col.add_child(row)
-		row.add_child(UiShape.new(entry[0], colors[entry[0]], 22.0))
+		var icon := UiHudArt.icon(UiHudArt.symbol(entry[2]), ICON_SIZE)
+		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(icon)
 		var label := Label.new()
-		label.theme_type_variation = "HintLabel"
 		label.text = entry[1]
+		label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(label)
 
 

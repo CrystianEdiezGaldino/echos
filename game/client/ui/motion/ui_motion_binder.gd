@@ -125,7 +125,7 @@ static func role_of(c: Control) -> String:
 
 
 func _wants_ghost_meter(c: Control) -> bool:
-	if global_class_of(c) != "UiMeter" and not c.has_meta(META_GHOST_METER):
+	if not (c is UiMeter) and not c.has_meta(META_GHOST_METER):
 		return false
 	if c.has_meta(META_GHOST_METER):
 		return bool(c.get_meta(META_GHOST_METER))

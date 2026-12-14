@@ -149,3 +149,5 @@ Usar 1 unidade por metro. Avatar com 1,75 m, porta livre de 2,4 m e via principa
 Usar os dois humanoides Mixamo apenas para testar movimento. Corrigir a escala das bases de cerca de 0,83 m na importação e validar o pé no chão. Reaproveitar corrida, salto, conjuração e reação. Criar esquiva, toque do sino e rig quadrúpede separadamente. Gerar materiais no estilo `watercolor` e relevo por semente, testar navegação com navcheck, gerar LOD e conferir importação na Godot. Registrar fonte, licença, versão, semente e parâmetros de cada exportação. Manter substituto simples para efeitos que dependam de extensão.
 
 Primeiro kit • piso, degrau, parede, telhado, arco, ponte inteira e quebrada, três barracas, caixa, bandeira, sino, placa, altar e pinheiro. Montar uma esquina com dois avatares, um eco e uma faixa de perigo. Aprovar se a faixa continuar legível em movimento e em escala de cinza, e se a esquina parecer pintada na mesma folha de papel que a ficha de Ari.
+
+Retratos de diálogo • busto em aquarela, 1024 × 1280 px, PNG com fundo transparente, olhando para a direita. Especificação, enquadramento e caminhos no capítulo 08, seção "Retratos de diálogo".

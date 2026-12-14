@@ -7,6 +7,10 @@ signal closed
 
 const TAB_STORE := "store"
 const TAB_PASS := "pass"
+const TAB_ART := "menu/aba.png"
+const TAB_ACTIVE_ART := "menu/aba-ativa.png"
+const TAB_MARGIN := Vector2i(30, 12)   # margens da nine-slice da aba, em lógico
+const TAB_PAD := Vector2i(16, 4)
 const BG := Color("#2F6A86")
 
 var session: StoreSession
@@ -76,11 +80,25 @@ func _tab_button(parent: Control, text: String, callback: Callable) -> Button:
 	b.custom_minimum_size = Vector2(260, 52)
 	b.pressed.connect(callback)
 	parent.add_child(b)
+	_style_tab(b, false)
 	return b
+
+
+## Aba de pedra azul-marinho (menu/aba.png); a ativa usa a versão acesa e texto dourado.
+func _style_tab(b: Button, active: bool) -> void:
+	var box := UiTheme.nine(TAB_ACTIVE_ART if active else TAB_ART, TAB_MARGIN.x, TAB_MARGIN.y, TAB_PAD.x, TAB_PAD.y)
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		b.add_theme_stylebox_override(state, box)
+	var color := UiTheme.BRASS if active else UiTheme.CREAM
+	for col in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(col, color)
 
 
 func show_tab(tab: String) -> void:
 	_tab = tab
+	if tab_store != null and tab_pass != null:
+		_style_tab(tab_store, tab == TAB_STORE)
+		_style_tab(tab_pass, tab == TAB_PASS)
 	store_page.visible = tab == TAB_STORE
 	pass_page.visible = tab == TAB_PASS
 	for child in _ribbon_slot.get_children():

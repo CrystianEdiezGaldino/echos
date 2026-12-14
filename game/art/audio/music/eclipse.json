@@ -1,0 +1,128 @@
+{
+  "name": "eclipse",
+  "mood": "dark",
+  "loop": true,
+  "seconds": 38.4,
+  "sampleRate": 44100,
+  "key": "A minor",
+  "bpm": 100,
+  "bars": 16,
+  "beatsPerBar": 4,
+  "chords": [
+    "Am",
+    "Am",
+    "Em",
+    "Em",
+    "Am",
+    "Am",
+    "Em",
+    "Em",
+    "F",
+    "C",
+    "G",
+    "Em",
+    "Am",
+    "Am",
+    "Em",
+    "Em"
+  ],
+  "sections": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "layers": [
+    {
+      "name": "sino",
+      "role": "custom",
+      "instrument": "violin",
+      "enters": 1,
+      "notes": 16,
+      "file": "stems/sino.wav"
+    },
+    {
+      "name": "relogio",
+      "role": "arp",
+      "instrument": "piano",
+      "enters": 1,
+      "notes": 92,
+      "file": "stems/relogio.wav"
+    },
+    {
+      "name": "cordas",
+      "role": "pad",
+      "instrument": "strings",
+      "enters": 1,
+      "notes": 64,
+      "file": "stems/cordas.wav"
+    },
+    {
+      "name": "harpa",
+      "role": "arp",
+      "instrument": "harp",
+      "enters": 2,
+      "notes": 99,
+      "file": "stems/harpa.wav"
+    },
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 2,
+      "notes": 21,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "sino-pulsante",
+      "role": "custom",
+      "instrument": "glock",
+      "enters": 3,
+      "notes": 32,
+      "file": "stems/sino-pulsante.wav"
+    },
+    {
+      "name": "coracao",
+      "role": "custom",
+      "instrument": "kit",
+      "enters": 3,
+      "notes": 36,
+      "file": "stems/coracao.wav"
+    }
+  ],
+  "intensity": {
+    "1": [
+      "sino",
+      "relogio",
+      "cordas"
+    ],
+    "2": [
+      "sino",
+      "relogio",
+      "cordas",
+      "harpa",
+      "baixo"
+    ],
+    "3": [
+      "sino",
+      "relogio",
+      "cordas",
+      "harpa",
+      "baixo",
+      "sino-pulsante",
+      "coracao"
+    ]
+  }
+}

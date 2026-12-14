@@ -36,3 +36,9 @@ Arquivos compartilhados — `shared/event_bus.gd` e `shared/game_const.gd`: só 
 5. Comentários e textos de interface em português.
 6. Nada de banco real nem rede externa. Persistência local em `user://` com chaves únicas.
 7. Arquivos de arte originais ficam onde estão; copiar o necessário para `game/art/`.
+8. **A barra de técnicas está trancada.** O criador aprovou a barra (Q, R, F, C, despertar T, eco V) e os 12 ícones de técnica, e pediu que não sejam mexidos em hipótese nenhuma. Nenhuma frente altera, sem pedido explícito do criador:
+   - os arquivos `client/ui/hud/ui_skill_art.gd`, `ui_ability_bar.gd`, `ui_ability_slot.gd` e `ui_echo_widget.gd`;
+   - as peças da barra em `art/ui/hud` e `art/ui/icones`;
+   - as fontes `_skillbar.ts` e `_tecnicas.ts` na forja.
+
+   Mudanças no resto do HUD se ajustam em volta da barra. O teste `tests/ui/test_skillbar_lock.gd` falha se algo da barra mudar.

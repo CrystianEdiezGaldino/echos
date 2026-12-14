@@ -33,5 +33,43 @@ func on_event(kind: String, data: Dictionary) -> void:
 				bool(data.get("locked", false)))
 		"room_changed":
 			EventBus.room_changed.emit(str(data.get("room_id", "")))
+		"danger_warning":
+			EventBus.danger_warning.emit(str(data.get("warning_id", "")), str(data.get("kind", "")),
+				data.get("area", {}), float(data.get("duration", 0.0)))
+		"danger_cleared":
+			EventBus.danger_cleared.emit(str(data.get("warning_id", "")))
+		"combat_alert":
+			EventBus.combat_alert.emit(bool(data.get("active", false)))
+		"player_damaged":
+			EventBus.player_damaged.emit(str(data.get("player_id", "")), int(data.get("amount", 0)),
+				str(data.get("source_id", "")))
+		"player_downed":
+			EventBus.player_downed.emit(str(data.get("player_id", "")), float(data.get("seconds_left", 0.0)))
+		"player_revived":
+			EventBus.player_revived.emit(str(data.get("player_id", "")))
+		"training_dummy":
+			EventBus.training_dummy_changed.emit(str(data.get("dummy_id", "")), data.get("pos", Vector3.ZERO),
+				int(data.get("hp", 0)), int(data.get("hp_max", 0)))
+		"mission_state_changed":
+			EventBus.mission_state_changed.emit(str(data.get("mission_id", "")), str(data.get("state", "")))
+		"mission_context":
+			EventBus.mission_context_changed.emit(data.get("context", {}))
+		"reward_summary":
+			EventBus.reward_summary.emit(data)
+		"ability_used":
+			EventBus.ability_used.emit(str(data.get("caster_id", "")), str(data.get("ability_id", "")),
+				data.get("origin", Vector3.ZERO), data.get("direction", Vector3.ZERO))
+		"ability_impact":
+			EventBus.ability_impact.emit(str(data.get("ability_id", "")), data.get("pos", Vector3.ZERO),
+				data.get("direction", Vector3.ZERO))
+		"combat_result":
+			EventBus.combat_result.emit(str(data.get("result", "")), str(data.get("target_id", "")),
+				str(data.get("source_id", "")))
+		"combat_status":
+			EventBus.combat_status.emit(str(data.get("target_id", "")), str(data.get("status", "")),
+				float(data.get("seconds", 0.0)))
+		"boss_state_changed":
+			EventBus.boss_state_changed.emit(str(data.get("boss_id", "")), str(data.get("display_name", "")),
+				int(data.get("hp", 0)), int(data.get("hp_max", 0)), int(data.get("phase", 0)))
 		_:
 			pass

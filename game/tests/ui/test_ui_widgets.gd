@@ -74,9 +74,9 @@ func test_echo_widget_ignores_other_players() -> void:
 func test_signal_legend_lists_three_signals() -> void:
 	var l: UiSignalLegend = add(UiSignalLegend.new())
 	check_eq(l.entry_texts().size(), 3, "três entradas")
-	check(l.entry_texts()[0].contains("contorno duplo"), "eco")
-	check(l.entry_texts()[1].contains("anéis"), "tempo")
-	check(l.entry_texts()[2].contains("hachura"), "perigo")
+	check_eq(l.entry_texts()[0], "Eco", "eco")
+	check_eq(l.entry_texts()[1], "Tempo", "tempo")
+	check_eq(l.entry_texts()[2], "Perigo", "perigo")
 
 
 func test_status_panel_local_team_and_downed() -> void:
@@ -223,3 +223,48 @@ func test_minimap_orientation_rotates_offsets() -> void:
 	m.set_orientation(Vector2(0, -1), Vector2(1, 0))  # câmera olhando para +X
 	var east := m.to_map(Vector2(10, 0))
 	check(east.y < 0.0, "leste fica à frente quando a câmera olha para leste")
+
+
+func test_ui_sfx_buttons_toggles_tabs_and_sliders_play_the_right_sound() -> void:
+	var heard: Array[String] = []
+	UiSfx.reset()
+	UiSfx.sink = func(cue: String) -> void: heard.append(cue)
+	var root := UiRoot.new()
+	add(root)
+	var button := Button.new()
+	var toggle := CheckButton.new()
+	var group := ButtonGroup.new()
+	var tab := Button.new()
+	tab.toggle_mode = true
+	tab.button_group = group
+	var slider := HSlider.new()
+	for c in [button, toggle, tab, slider]:
+		root.add_child(c)
+	button.pressed.emit()
+	UiSfx.reset()
+	toggle.button_pressed = true
+	UiSfx.reset()
+	tab.pressed.emit()
+	UiSfx.reset()
+	slider.value = 30.0
+	UiSfx.sink = Callable()
+	check_eq(heard, ["clique", "alternador-liga", "aba", "deslizante"] as Array[String], "sons na ordem")
+
+
+func test_ui_sfx_quiets_hover_right_after_a_click_and_never_wires_twice() -> void:
+	var heard: Array[String] = []
+	UiSfx.reset()
+	UiSfx.sink = func(cue: String) -> void: heard.append(cue)
+	var root := UiRoot.new()
+	add(root)
+	var button := Button.new()
+	root.add_child(button)
+	UiSfx.watch(root)
+	button.pressed.emit()
+	button.mouse_entered.emit()
+	UiSfx.play("pagina")
+	UiSfx.sink = Callable()
+	check_eq(heard, ["clique"] as Array[String], "um clique só, sem foco nem página logo depois")
+	for cue in ["clique", "foco", "aba", "pagina", "voltar", "painel-fechar",
+			"alternador-liga", "alternador-desliga", "deslizante"]:
+		check(AudioCues.UI_CUES.has(cue), "som de interface %s existe no áudio" % cue)

@@ -1,17 +1,19 @@
 class_name UiStaminaBar
 extends UiBusWidget
-## Vigor perto do avatar: só aparece durante gasto e some um instante depois de encher.
+## Vigor perto do avatar (trilho e preenchimento da arte, em meia escala): só aparece durante
+## o gasto e some um instante depois de encher.
 
 const HIDE_DELAY := 1.0
+const METER_SIZE := Vector2(120, 9)
 
-var meter: UiMeter
+var meter: UiArtMeter
 var stamina: float = 1.0
 var stamina_max: float = 1.0
 var _full_for: float = 0.0
 
 
 func _init() -> void:
-	meter = UiMeter.new(UiTheme.BRASS, Vector2(96, 10))
+	meter = UiArtMeter.new("barra-vigor", "barra-trilho", UiHudArt.px(METER_SIZE))
 	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	add_child(meter)
 	visible = false

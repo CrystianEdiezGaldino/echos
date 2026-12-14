@@ -3,7 +3,6 @@ extends RefCounted
 ## Decide qual ambiente e intensidade tocam. Troca de ambiente é imediata; troca de
 ## intensidade espera a virada de compasso (incluindo a volta do loop). Sem nós, testável.
 
-const AREAS: Array[String] = ["port", "temple", "boss"]
 const INTENSITIES: Array[String] = ["explore", "alert", "combat"]
 const BELL_INTENSITY := "explore"  # camada sem percussão
 
@@ -16,7 +15,7 @@ var _last_bar := -1
 
 ## Devolve "area_changed", "queued", "none" ou "invalid".
 func request(new_area: String, new_intensity: String) -> String:
-	if not AREAS.has(new_area) or not INTENSITIES.has(new_intensity):
+	if not AudioLibrary.has_area(new_area) or not INTENSITIES.has(new_intensity):
 		push_error("MusicState: pedido inválido %s/%s" % [new_area, new_intensity])
 		return "invalid"
 	if new_area != area:

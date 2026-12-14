@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "project": "echoes-of-fate",
+    "mode": "strip",
+    "frameCount": 10,
+    "frameWidth": 192,
+    "frameHeight": 96,
+    "fps": 24,
+    "width": 1920,
+    "height": 96,
+    "scale": 1,
+    "format": "png",
+    "image": "vendaval-lamina.png",
+    "animations": {
+      "loop": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  },
+  "frames": {
+    "frame_0": {
+      "x": 0,
+      "y": 0,
+      "width": 192,
+      "height": 96,
+      "logical": {
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 96
+      }
+    },
+    "frame_1": {
+      "x": 192,
+      "y": 0,
+      "width": 192,
+      "height": 96,
+      "logical": {
+        "x": 192,
+        "y": 0,
+        "width": 192,
+        "height": 96
+      }
+    },
+    "frame_2": {
+      "x": 384,
+      "y": 0,
+      "width": 192,
+      "height": 96,
+      "logical": {
+        "x": 384,
+        "y": 0,
+        "width": 192,
+        "height": 96
+      }
+    },
+    "frame_3": {
+      "x": 576,
+      "y": 0,
+      "width": 192,
+      "height": 96,
+      "logical": {
+        "x": 576,
+        "y": 0,
+        "width": 192,
+        "height": 96
+      }
+    },
+    "frame_4": {
+      "x": 768,
+      "y": 0,
+      "width": 192,
+      "height": 96,
+      "logical": {
+        "x": 768,
+        "y": 0,
+        "width": 192,
+        "height": 96
+      }
+    },
+    "frame_5": {
+      "x": 960,
+      "y": 0,
+      "width": 192,
+      "height": 96,
+      "logical": {
+        "x": 960,
+        "y": 0,
+        "width": 192,
+        "height": 96
+      }
+    },
+    "frame_6": {
+      "x": 1152,
+      "y": 0,
+      "width": 192,
+      "height": 96,
+      "logical": {
+        "x": 1152,
+        "y": 0,
+        "width": 192,
+        "height": 96
+      }
+    },
+    "frame_7": {
+      "x": 1344,
+      "y": 0,
+      "width": 192,
+      "height": 96,
+      "logical": {
+        "x": 1344,
+        "y": 0,
+        "width": 192,
+        "height": 96
+      }
+    },
+    "frame_8": {
+      "x": 1536,
+      "y": 0,
+      "width": 192,
+      "height": 96,
+      "logical": {
+        "x": 1536,
+        "y": 0,
+        "width": 192,
+        "height": 96
+      }
+    },
+    "frame_9": {
+      "x": 1728,
+      "y": 0,
+      "width": 192,
+      "height": 96,
+      "logical": {
+        "x": 1728,
+        "y": 0,
+        "width": 192,
+        "height": 96
+      }
+    }
+  }
+}

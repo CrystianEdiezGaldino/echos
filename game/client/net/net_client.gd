@@ -4,6 +4,7 @@ extends Node
 ## Entrega ao jogo: welcomed, rejected, state_received, event_received, disconnected.
 ## Não decide regra: só transporta comandos para o servidor e confirmações de volta.
 ## Em modo solo o mesmo cliente conecta em 127.0.0.1 ao servidor do próprio processo.
+## Queda: reconnect() volta à mesma vaga com o token recebido no welcome (dentro da reserva do servidor).
 
 signal welcomed(welcome: Dictionary)
 signal rejected(reason: String)
@@ -13,10 +14,12 @@ signal disconnected
 
 const CHANNEL_RELIABLE := 0
 const CHANNEL_UNRELIABLE := 1
+const PEER_CHANNELS := 2
 
 var player_id := ""
 var welcome: Dictionary = {}
 var connected := false
+var resume_token := ""                  # token de retomada (vazio até o primeiro welcome)
 var outbound := NetImpairment.new(11)   # lag/perda do envio
 var inbound := NetImpairment.new(23)    # lag/perda da recepção
 var _host := ENetConnection.new()
@@ -24,7 +27,10 @@ var _peer: ENetPacketPeer
 var _elapsed := 0.0
 var _display_name := ""
 var _version := GameConst.PROTOCOL_VERSION
+var _address := ""
+var _port := 0
 var _open := false
+var _host_created := false   # só destrói um host que já foi criado (destroy em host novo gera erro)
 
 
 func configure_impairment(lag_ms: float, loss: float) -> void:
@@ -33,23 +39,45 @@ func configure_impairment(lag_ms: float, loss: float) -> void:
 
 
 func connect_to(address: String, port: int, display_name: String, version: String = GameConst.PROTOCOL_VERSION) -> Error:
-	var err := _host.create_host(1, 2)
-	if err != OK:
-		push_error("NetClient: não criou o host ENet (%d)" % err)
-		return err
 	_display_name = display_name
 	_version = version
-	_peer = _host.connect_to_host(address, port, 2)
-	_open = true
-	return OK
+	_address = address
+	_port = port
+	resume_token = ""
+	player_id = ""
+	return _open_connection()
 
 
-func disconnect_from_server() -> void:
+## Volta à mesma vaga depois de uma queda. Precisa de um welcome anterior (resume_token).
+func reconnect() -> Error:
+	if resume_token == "" or player_id == "":
+		return ERR_UNAVAILABLE
+	outbound.clear()
+	inbound.clear()
+	return _open_connection()
+
+
+## Queda de rede (não é saída): mantém o token para reconnect().
+func drop_connection() -> void:
 	if _peer != null and connected:
 		_peer.peer_disconnect()
 	_host.flush()
 	_open = false
 	connected = false
+
+
+## Saída definitiva: apaga o token, então o servidor não espera retorno.
+func disconnect_from_server() -> void:
+	drop_connection()
+	resume_token = ""
+	player_id = ""
+
+
+## Ação de grupo (voto de reinício, expulsão). Confiável; a resposta chega como party_result.
+func send_party_action(action: String, data: Dictionary = {}) -> void:
+	if not connected:
+		return
+	_transmit(var_to_bytes({"t": "party", "action": action, "data": data}), true)
 
 
 func _process(delta: float) -> void:
@@ -81,6 +109,21 @@ func is_ready() -> bool:
 	return connected and player_id != ""
 
 
+func _open_connection() -> Error:
+	if _host_created:
+		_host.destroy()
+	_host = ENetConnection.new()
+	_host_created = true
+	var err := _host.create_host(1, PEER_CHANNELS)
+	if err != OK:
+		push_error("NetClient: não criou o host ENet (%d)" % err)
+		return err
+	_peer = _host.connect_to_host(_address, _port, PEER_CHANNELS)
+	_open = true
+	connected = false
+	return OK
+
+
 func _service_events() -> void:
 	var event := _host.service(0)
 	while event[0] != ENetConnection.EVENT_NONE:
@@ -104,6 +147,8 @@ func _handle_event(event: Array) -> void:
 
 func _send_hello() -> void:
 	var msg := {"t": "hello", "v": _version, "name": _display_name}
+	if resume_token != "" and player_id != "":
+		msg["resume"] = {"player_id": player_id, "token": resume_token}
 	_transmit(var_to_bytes(msg), true)
 
 
@@ -117,11 +162,14 @@ func _handle_packet(payload: PackedByteArray) -> void:
 		"welcome":
 			_on_welcome(data.get("data", {}))
 		"reject":
+			resume_token = ""   # recusa (inclusive retomada negada): não tenta de novo com o mesmo token
 			rejected.emit(str(data.get("reason", "")))
 		"state":
 			state_received.emit(data)
 		"event":
 			event_received.emit(str(data.get("kind", "")), data.get("data", {}))
+		"party_result":
+			event_received.emit("party_result", data.get("result", {}))
 		_:
 			push_error("NetClient: tipo desconhecido %s" % str(data.get("t", "")))
 
@@ -129,6 +177,7 @@ func _handle_packet(payload: PackedByteArray) -> void:
 func _on_welcome(data: Dictionary) -> void:
 	welcome = data
 	player_id = str(data.get("player_id", ""))
+	resume_token = str(data.get("resume_token", resume_token))
 	welcomed.emit(welcome)
 
 

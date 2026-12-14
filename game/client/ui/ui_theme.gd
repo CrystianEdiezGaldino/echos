@@ -17,6 +17,8 @@ const HC_BG := Color("#05080F")
 const HC_TEXT := Color("#FFFFFF")
 const HC_FOCUS := Color("#FFE066")
 const FONT_SIZE := 20
+## Respiro horizontal dos botões de papel: afasta o texto dos ornamentos das pontas.
+const BUTTON_PAD_H := 40
 const FONT_SIZE_SMALL := 16
 const FONT_SIZE_TITLE := 30
 
@@ -130,6 +132,8 @@ static func build(kind: String = "hud", high_contrast: bool = false) -> Theme:
 	_setup_panels(t, menu, high_contrast)
 	_setup_buttons(t, high_contrast)
 	_setup_toggles_sliders(t, high_contrast, text)
+	if not menu:
+		UiHudTheme.apply(t, high_contrast)
 	return t
 
 
@@ -164,8 +168,8 @@ static func _setup_buttons(t: Theme, hc: bool) -> void:
 		normal = flat(HC_BG, HC_TEXT, 2, 2, 8)
 		active = flat(HC_BG, HC_FOCUS, 4, 2, 8)
 	else:
-		normal = nine("menu/botao.png", 28, 14, 26, 6)
-		active = nine("menu/botao-ativo.png", 28, 14, 26, 6)
+		normal = nine("menu/botao.png", 28, 14, BUTTON_PAD_H, 6)
+		active = nine("menu/botao-ativo.png", 28, 14, BUTTON_PAD_H, 6)
 	t.set_stylebox("normal", "Button", normal)
 	t.set_stylebox("hover", "Button", active)
 	t.set_stylebox("pressed", "Button", active)

@@ -14,6 +14,7 @@ func _ready() -> void:
 		settings.changed.connect(_on_setting_changed)
 	get_viewport().size_changed.connect(refresh_layout)
 	refresh_layout()
+	UiSfx.watch(self)
 
 
 func refresh_layout() -> void:

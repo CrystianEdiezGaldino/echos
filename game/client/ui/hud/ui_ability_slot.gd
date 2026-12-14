@@ -1,5 +1,9 @@
 class_name UiAbilitySlot
 extends Control
+## ⚠ BARRA DE TÉCNICAS TRANCADA. O criador aprovou este visual e pediu, em 13/12/2026, que ele
+## não seja mexido em hipótese nenhuma. Não altere este arquivo, as medidas, a ordem de desenho
+## nem as peças de art/ui/hud e art/ui/icones que ele usa, sem pedido explícito do criador.
+## O teste tests/ui/test_skillbar_lock.gd falha se algo mudar (regra 8 do CONTRATOS.md).
 ## Um espaço de técnica com a arte da forja: espaço, ícone, véu de recarga radial,
 ## moldura, placa da tecla e número da recarga, nessa ordem. O T troca entre
 ## despertar carregando e pronto.

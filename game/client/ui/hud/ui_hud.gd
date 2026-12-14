@@ -9,6 +9,10 @@ extends UiRoot
 const STAMINA_OFFSET := Vector2(-48, 40)
 const MARGIN := 16
 const SUBTITLE_GAP := 24   # legenda fica acima do painel de técnicas
+const LEFT_GAP := 12.0     # entre o painel de status e o objetivo (lógico da forja)
+const LEGEND_TOP := 266.0  # lógico da forja: abaixo do minimapa e dos botões de zoom
+const LEGEND_RIGHT := 62.0
+const PROMPT_TOP := 388.0  # lógico da forja: aviso de interação no terço de baixo
 const INVENTORY_ACTION := "inventory"
 
 var bus: Node
@@ -70,7 +74,7 @@ func _build() -> void:
 	status = _bus_widget(UiStatusPanel.new())
 	objective = _bus_widget(UiObjectivePanel.new())
 	var left := VBoxContainer.new()
-	left.add_theme_constant_override("separation", 6)
+	left.add_theme_constant_override("separation", roundi(UiHudArt.px(Vector2(0, LEFT_GAP)).y))
 	left.add_child(status)
 	left.add_child(objective)
 	_slot(left, Control.SIZE_SHRINK_BEGIN, Control.SIZE_SHRINK_BEGIN, Vector4i(MARGIN, MARGIN, 0, 0))
@@ -86,7 +90,8 @@ func _build() -> void:
 	minimap = UiMinimap.new()
 	_slot(minimap, Control.SIZE_SHRINK_END, Control.SIZE_SHRINK_BEGIN, Vector4i(0, MARGIN, MARGIN, 0))
 	legend = _bus_widget(UiSignalLegend.new())
-	_slot(legend, Control.SIZE_SHRINK_BEGIN, Control.SIZE_SHRINK_END, Vector4i(MARGIN, 0, 0, MARGIN))
+	_slot(legend, Control.SIZE_SHRINK_END, Control.SIZE_SHRINK_BEGIN,
+			Vector4i(0, roundi(UiHudArt.px(Vector2(0, LEGEND_TOP)).y), roundi(UiHudArt.px(Vector2(LEGEND_RIGHT, 0)).x), 0))
 	echo = _bus_widget(UiEchoWidget.new())
 	abilities = _bus_widget(UiAbilityBar.new())
 	abilities.attach_echo(echo)   # o V fica dentro do painel da barra de técnicas
@@ -95,7 +100,7 @@ func _build() -> void:
 	var above_bar := roundi(UiSkillArt.PANEL.y * UiSkillArt.SCALE) + MARGIN + SUBTITLE_GAP
 	_slot(subtitles, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, above_bar))
 	prompt = _bus_widget(UiInteractPrompt.new())
-	_slot(prompt, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_CENTER, Vector4i(0, 200, 0, 0))
+	_slot(prompt, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_BEGIN, Vector4i(0, roundi(UiHudArt.px(Vector2(0, PROMPT_TOP)).y), 0, 0))
 	stamina = _bus_widget(UiStaminaBar.new())
 	add_child(stamina)
 	inventory = UiInventoryPanel.new()

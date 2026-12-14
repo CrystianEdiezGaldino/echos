@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "project": "echoes-of-fate",
+    "mode": "strip",
+    "frameCount": 12,
+    "frameWidth": 160,
+    "frameHeight": 160,
+    "fps": 24,
+    "width": 1920,
+    "height": 160,
+    "scale": 1,
+    "format": "png",
+    "image": "vendaval-impacto.png",
+    "animations": {
+      "play": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  "frames": {
+    "frame_0": {
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 0,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_1": {
+      "x": 160,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 160,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_2": {
+      "x": 320,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 320,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_3": {
+      "x": 480,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 480,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_4": {
+      "x": 640,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 640,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_5": {
+      "x": 800,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 800,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_6": {
+      "x": 960,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 960,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_7": {
+      "x": 1120,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 1120,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_8": {
+      "x": 1280,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 1280,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_9": {
+      "x": 1440,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 1440,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_10": {
+      "x": 1600,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 1600,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    },
+    "frame_11": {
+      "x": 1760,
+      "y": 0,
+      "width": 160,
+      "height": 160,
+      "logical": {
+        "x": 1760,
+        "y": 0,
+        "width": 160,
+        "height": 160
+      }
+    }
+  }
+}
