@@ -11,7 +11,9 @@ func _svc_at_level(level: int) -> ProgressionService:
 func _give(svc: ProgressionService, piece_id: String, slot: String, grade: String) -> void:
 	var loadout := svc.repo.get_record(PersistRepository.LOADOUT, "c1")
 	var inv: Array = loadout["inventory"]
-	inv.append(EquipmentRules.make_piece(piece_id, slot, grade))
+	var piece := EquipmentRules.make_piece(piece_id, slot, grade)
+	inv.append(piece)
+	LoadoutService._note_best_grade(loadout, piece)
 	svc.repo.commit([PersistRepository.upsert_op(PersistRepository.LOADOUT, "c1", loadout)])
 
 
@@ -128,7 +130,7 @@ func test_levelup_fills_new_techniques_from_deliveries() -> void:
 	check_eq(c["level"], 4, "nível 4")
 	check_eq(c["loadout"]["techniques"].size(), 3, "3ª técnica entrou no nível 3")
 	check(not c["bench"], "bancada só no 5")
-	var res: Dictionary = svc.deliver_stage(ProgTestUtil.stage("r2", "templo"))
+	var res: Dictionary = svc.deliver_stage(ProgTestUtil.stage("r2", "ponte"))
 	check_eq(res["result"]["level"], 5, "nível 5")
 	check("bancada" in res["result"]["unlocked"], "avisa bancada")
 	check_eq(svc.summary("c1")["character"]["loadout"]["techniques"].size(), 4, "4ª técnica")

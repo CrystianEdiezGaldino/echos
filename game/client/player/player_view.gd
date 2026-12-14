@@ -54,7 +54,7 @@ func _build_model() -> void:
 	if _player == null or _skeleton == null:
 		push_error("PlayerView: modelo sem AnimationPlayer ou Skeleton3D")
 		return
-	_player.process_callback = AnimationPlayer.ANIMATION_PROCESS_MANUAL
+	_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	for clip in [CLIP_IDLE, CLIP_WALK, CLIP_RUN]:
 		if _player.has_animation(clip):
 			_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR

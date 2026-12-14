@@ -2,7 +2,24 @@ extends SceneTree
 ## Executor de testes headless. Descobre res://tests/**/test_*.gd.
 ## Argumentos depois de "--": --filter=<trecho do caminho>  (ex.: --filter=combat)
 
+## Captura erros de script durante cada teste: um teste que quebra no meio conta como falha.
+class ScriptErrorLogger extends Logger:
+	var script_errors: Array[String] = []
+
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String,
+			_editor_notify: bool, error_type: int, _backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type == ERROR_TYPE_SCRIPT:
+			script_errors.append("%s (%s:%d %s)" % [rationale if rationale != "" else code, file, line, function])
+
+	func _log_message(_message: String, _error: bool) -> void:
+		pass
+
+
+var _errors := ScriptErrorLogger.new()
+
+
 func _initialize() -> void:
+	OS.add_logger(_errors)
 	call_deferred("_run")
 
 
@@ -30,9 +47,12 @@ func _run() -> void:
 				continue
 			var t: TestCase = script.new()
 			t.tree = self
+			_errors.script_errors.clear()
 			t.before_each()
 			await t.call(name)
 			t.after_each()
+			for e in _errors.script_errors:
+				t.failures.append("SCRIPT ERROR: %s" % e)
 			if t.failures.is_empty():
 				passed += 1
 				print("ok      %s::%s" % [path.get_file(), name])

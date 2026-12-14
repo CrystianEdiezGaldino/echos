@@ -5,11 +5,15 @@ extends Node
 ## prevê o movimento e envia a janela de comandos. Ao chegar confirmação do servidor,
 ## reconcilia. Nunca concede dano, recurso ou objetivo: só mostra o que o servidor disse.
 
+const DEMO_LEG_SECONDS := 2.0
 const INTENT_ACTIONS := ["dodge", "interact", "echo", "ability_q", "ability_r", "ability_f", "ability_c", "awaken"]
 
 var view: PlayerView
 var player_id := ""
-var camera: Camera3D                  # câmera ativa; WASD é relativo à base dela
+var camera: Camera3D                  # câmera ativa (fallback quando não há rig)
+var camera_rig: CameraRig             # câmera definitiva (client/camera); tem prioridade
+var demo_walk := false                # --demo-walk: anda sozinho para gravações
+var _demo_ticks := 0
 var prediction := PlayerPrediction.new()
 var _net: NetClient
 var _intents: Array[String] = []
@@ -44,26 +48,34 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(_delta: float) -> void:
 	if player_id == "":
 		return
+	_demo_ticks += 1
 	var intent := _next_intent()
 	prediction.make_command(read_move_dir(), read_aim(), intent)
 	_net.send_commands(prediction.window())
 	_update_view()
 
 
-## WASD em coordenadas do mundo, relativo à tela: frente e direita da câmera projetadas no piso.
+## WASD em coordenadas do mundo, relativo à tela. Com CameraRig usa a direção dele;
+## sem rig, projeta a base da Camera3D no piso. Demonstração (--demo-walk) troca a entrada.
 func read_move_dir() -> Vector2:
-	var screen := Input.get_vector("move_left", "move_right", "move_down", "move_up")
-	if screen == Vector2.ZERO:
+	var raw := _demo_input() if demo_walk else Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if raw == Vector2.ZERO:
 		return Vector2.ZERO
+	if camera_rig != null:
+		var rig_dir := camera_rig.screen_relative_direction(raw)
+		return Vector2(rig_dir.x, rig_dir.z).limit_length(1.0)
 	var cam_basis := camera.global_transform.basis if camera != null else Basis.IDENTITY
-	var forward := Vector2(-cam_basis.z.x, -cam_basis.z.z)
-	var right := Vector2(cam_basis.x.x, cam_basis.x.z)
-	if forward.length() > 0.0001:
-		forward = forward.normalized()
-	if right.length() > 0.0001:
-		right = right.normalized()
-	var world := right * screen.x + forward * screen.y
-	return world.limit_length(1.0)
+	var forward := Vector2(-cam_basis.z.x, -cam_basis.z.z).normalized()
+	var right := Vector2(cam_basis.x.x, cam_basis.x.z).normalized()
+	return (right * raw.x - forward * raw.y).limit_length(1.0)
+
+
+## Trajetória de demonstração: quatro pernas de DEMO_LEG_SECONDS (frente, direita, trás, esquerda),
+## na mesma convenção de Input.get_vector (y positivo = para baixo na tela).
+func _demo_input() -> Vector2:
+	var legs := [Vector2(0.0, -1.0), Vector2(1.0, 0.0), Vector2(0.0, 1.0), Vector2(-1.0, 0.0)]
+	var leg := int(float(_demo_ticks) * GameConst.SIM_DT / DEMO_LEG_SECONDS) % legs.size()
+	return legs[leg]
 
 
 ## Ponto de mira: raio da câmera até o plano do piso (y = 0). Sem câmera ou sem interseção,

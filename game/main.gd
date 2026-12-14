@@ -5,27 +5,29 @@ extends Node3D
 ##   (sem modo)                        solo: servidor e cliente no mesmo processo, pelo mesmo caminho de rede
 ## Opções: --port=24680 --name=Jogador --lag=100 (ms por sentido) --loss=0.02 (perda não confiável)
 ##         --capture=caminho.png (salva uma captura após alguns segundos e sai)
+##         --demo-walk (o personagem anda sozinho em quadrado, para gravações do histórico)
 
 const ROOM_SCENE := "res://world/rooms/proof_room.tscn"
 const LOCAL_HOST := "127.0.0.1"
 const DEFAULT_NAME := "Jogador"
 const CAPTURE_AFTER_SECONDS := 3.0
-# TROCA: a câmera definitiva vem de client/camera/. Até lá, esta vista de cima é provisória.
-const PROVISIONAL_CAMERA_NAME := "CameraProvisoria"
 
 var _server: NetServer
 var _client: NetClient
 var _local: LocalPlayer
 var _remote: RemotePlayers
+var _rig: CameraRig
 var _camera: Camera3D
 var _capture_path := ""
 var _elapsed := 0.0
+var _demo_walk := false
 
 
 func _ready() -> void:
 	InputSetup.ensure_actions()
 	var opts := parse_options(OS.get_cmdline_user_args())
 	_capture_path = opts["capture"]
+	_demo_walk = opts["demo_walk"]
 	if opts["mode"] == "server":
 		_start_server(opts["port"], "*")
 		return
@@ -38,8 +40,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_elapsed += delta
-	if _local != null and _local.view != null and _camera != null:
-		_place_camera(_local.view.global_position)
 	if _capture_path != "" and _elapsed >= CAPTURE_AFTER_SECONDS:
 		_save_capture()
 
@@ -54,6 +54,7 @@ static func parse_options(args: PackedStringArray) -> Dictionary:
 		"lag": 0.0,
 		"loss": 0.0,
 		"capture": "",
+		"demo_walk": false,
 	}
 	for arg in args:
 		if arg == "--server":
@@ -72,6 +73,8 @@ static func parse_options(args: PackedStringArray) -> Dictionary:
 			opts["loss"] = float(arg.substr(7))
 		elif arg.begins_with("--capture="):
 			opts["capture"] = arg.substr(10)
+		elif arg == "--demo-walk":
+			opts["demo_walk"] = true
 	return opts
 
 
@@ -91,12 +94,12 @@ func _build_world() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55.0, 30.0, 0.0)
 	add_child(sun)
-	_camera = Camera3D.new()
-	_camera.name = PROVISIONAL_CAMERA_NAME
-	add_child(_camera)
-	_camera.current = true
-	_place_camera(Vector3.ZERO)
+	_rig = CameraRig.new()
+	add_child(_rig)
+	_camera = _rig.camera
 	_local = LocalPlayer.new()
+	_local.camera_rig = _rig
+	_local.demo_walk = _demo_walk
 	add_child(_local)
 	_remote = RemotePlayers.new()
 	add_child(_remote)
@@ -128,14 +131,6 @@ func _on_rejected(reason: String) -> void:
 func _on_event(kind: String, data: Dictionary) -> void:
 	if kind == "room_changed":
 		EventBus.room_changed.emit(str(data.get("room_id", "")))
-
-
-## Vista de cima provisória: inclinação e distância de GameConst, centrada no alvo.
-func _place_camera(target: Vector3) -> void:
-	var pitch := deg_to_rad(GameConst.TOP_CAMERA_PITCH_DEG)
-	var offset := Vector3(0.0, sin(pitch), cos(pitch)) * GameConst.TOP_CAMERA_DISTANCE
-	_camera.global_position = target + offset
-	_camera.look_at(target, Vector3.UP)
 
 
 func _save_capture() -> void:

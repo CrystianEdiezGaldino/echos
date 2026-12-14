@@ -5,7 +5,7 @@
 Proposta para alinhar com o capítulo 07, a validar na primeira tela.
 
 - Painéis como papel quente com moldura fina dourada e espiral nos cantos, como nas fichas de personagens e do bestiário. Texto em tinta índigo ou sépia, nunca preto puro.
-- Todo papel da interface é pergaminho: creme claro no centro, fibra fina, manchas de umidade, pintas de idade e borda envelhecida e manchada que escurece em direção ao corte, com o recorte levemente irregular. Vale para painéis, cartões, espaços de item e abas ativas.
+- Todo papel da interface é pergaminho claro, feito à mão: centro quase branco, fibra fina, aguadas leves de ocre, rosa e azul, pintas de idade e borda que escurece pouco em direção ao corte. Painéis grandes têm a borda rasgada, mostrando uma base escura dentro da moldura dourada, e um canto dobrado. Cartões, abas e espaços de item têm o corte levemente irregular, nunca reto.
 - Ícones de técnica pintados como aguada sobre fundo índigo, com a cor da afinidade em área pequena.
 - Efeitos como tinta na água: mancha que se abre, borda mais escura e miolo claro. Sem partícula fotográfica.
 - As cores de sinalização do capítulo 07 continuam saturadas e chapadas. Perigo, eco e tempo precisam se destacar da aquarela, e não se misturar a ela.

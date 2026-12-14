@@ -95,13 +95,14 @@ func _build() -> void:
 	bottom.add_child(abilities)
 	_slot(bottom, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, MARGIN))
 	subtitles = _bus_widget(UiSubtitles.new())
-	_slot(subtitles, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, 150))
+	_slot(subtitles, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, 100))
 	prompt = _bus_widget(UiInteractPrompt.new())
-	_slot(prompt, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_CENTER, Vector4i(0, 260, 0, 0))
+	_slot(prompt, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_CENTER, Vector4i(0, 200, 0, 0))
 	stamina = _bus_widget(UiStaminaBar.new())
 	add_child(stamina)
 	inventory = UiInventoryPanel.new()
 	_slot(inventory, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_CENTER, Vector4i.ZERO)
+	move_child(markers, get_child_count() - 2)  # acima dos painéis, abaixo do inventário
 
 
 func _bus_widget(w: UiBusWidget) -> Variant:

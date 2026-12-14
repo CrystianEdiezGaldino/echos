@@ -61,8 +61,7 @@ func reset_defaults() -> void:
 ## Associa `event` à `action`. Se outra ação já usa o botão, as duas trocam.
 func rebind(action: String, event: InputEvent) -> bool:
 	if not InputSetup.DEFAULTS.has(action):
-		push_error("Settings: ação desconhecida %s" % action)
-		return false
+		return false  # ação fora de InputSetup: recusa sem ruído
 	InputSetup.ensure_actions()
 	var entry := _event_to_entry(event)
 	if entry.is_empty():

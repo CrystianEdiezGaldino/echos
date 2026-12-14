@@ -19,7 +19,7 @@ var _row: HBoxContainer
 
 func _init() -> void:
 	var col := VBoxContainer.new()
-	_add_child(col)
+	add_child(col)
 	var row := HBoxContainer.new()
 	_row = row
 	row.add_theme_constant_override("separation", 12)

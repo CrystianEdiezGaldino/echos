@@ -164,7 +164,7 @@ static func _setup_toggles_sliders(t: Theme, hc: bool, text: Color) -> void:
 		t.set_stylebox("focus", type_name, ring)
 	for st in ["normal", "pressed", "hover", "hover_pressed", "disabled"]:
 		t.set_stylebox(st, "CheckButton", StyleBoxEmpty.new())
-	var track: StyleBox = flat(HC_BG, HC_TEXT, 2, 2, 0) if hc else nine("menu/deslizante-trilho.png", 14, 8, 0, 0)
+	var track: StyleBox = flat(HC_BG, HC_TEXT, 2, 2, 0) if hc else _track_box()
 	t.set_stylebox("slider", "HSlider", track)
 	t.set_stylebox("grabber_area", "HSlider", StyleBoxEmpty.new())
 	t.set_stylebox("grabber_area_highlight", "HSlider", StyleBoxEmpty.new())
@@ -172,3 +172,10 @@ static func _setup_toggles_sliders(t: Theme, hc: bool, text: Color) -> void:
 	t.set_icon("grabber", "HSlider", knob)
 	t.set_icon("grabber_highlight", "HSlider", knob)
 	t.set_icon("grabber_disabled", "HSlider", knob)
+
+
+static func _track_box() -> StyleBoxFlat:
+	var sb := flat(Color(INK, 0.35), INK, 2, 5, 0)
+	sb.content_margin_top = 5
+	sb.content_margin_bottom = 5
+	return sb
