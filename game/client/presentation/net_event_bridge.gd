@@ -56,7 +56,8 @@ func on_event(kind: String, data: Dictionary) -> void:
 			var mission_id := str(data.get("mission_id", ""))
 			var state := str(data.get("state", ""))
 			EventBus.mission_state_changed.emit(mission_id, state)
-			if state == MISSAO_CONCLUIDA and GameConst.ISLAND_BY_MISSION.has(mission_id):
+			if state == MISSAO_CONCLUIDA and GameConst.ISLAND_BY_MISSION.has(mission_id) \
+					and not IslandCompletion.claimed(GameConst.ISLAND_BY_MISSION[mission_id]):
 				EventBus.island_completed.emit(GameConst.ISLAND_BY_MISSION[mission_id])
 		"mission_context":
 			EventBus.mission_context_changed.emit(data.get("context", {}))

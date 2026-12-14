@@ -13,6 +13,7 @@ extends Node3D
 const ROOM_SCENE := "res://world/rooms/proof_room.tscn"
 const ARI_SCENE := "res://art/models/ari/Ari.glb"
 const LOCAL_HOST := "127.0.0.1"
+const SOLO_FREE_PORT := 0          # solo sem --port: o sistema escolhe uma porta livre
 const DEFAULT_NAME := "Jogador"
 const CAPTURE_AFTER_SECONDS := 3.0
 const CLOCK_LAYER := 6   # CanvasLayer do relógio do eclipse (acima do HUD)
@@ -57,12 +58,25 @@ func _ready() -> void:
 	_demo_temple = opts["demo_temple"]
 	if opts["mode"] == "server":
 		_start_server(opts["port"], "*")
+		if _server == null:
+			get_tree().quit(1)
 		return
 	var host: String = opts["host"] if opts["mode"] == "client" else LOCAL_HOST
 	if opts["mode"] == "solo":
-		_start_server(opts["port"], LOCAL_HOST)
+		# Solo: porta livre do sistema, salvo --port explícito. Assim outra janela ou frente na porta padrão
+		# não vira o servidor desta partida (o cliente entraria num servidor sem o roteiro montado).
+		_start_server(_solo_port(opts), LOCAL_HOST)
+		if _server == null:
+			get_tree().quit(1)
+			return
+		opts["port"] = _server.bound_port
 	_build_world()
 	_start_client(host, opts)
+
+
+## Porta do servidor solo: a pedida com --port, ou 0 (porta livre escolhida pelo sistema).
+static func _solo_port(opts: Dictionary) -> int:
+	return int(opts["port"]) if bool(opts["port_given"]) else SOLO_FREE_PORT
 
 
 func _process(delta: float) -> void:
@@ -78,6 +92,7 @@ static func parse_options(args: PackedStringArray) -> Dictionary:
 		"mode": "solo",
 		"host": LOCAL_HOST,
 		"port": GameConst.DEFAULT_PORT,
+		"port_given": false,
 		"name": DEFAULT_NAME,
 		"lag": 0.0,
 		"loss": 0.0,
@@ -98,6 +113,7 @@ static func parse_options(args: PackedStringArray) -> Dictionary:
 			opts["host"] = arg.substr(7)
 		elif arg.begins_with("--port="):
 			opts["port"] = int(arg.substr(7))
+			opts["port_given"] = true
 		elif arg.begins_with("--name="):
 			opts["name"] = arg.substr(7)
 		elif arg.begins_with("--lag="):
@@ -126,13 +142,16 @@ static func calm_clock_from_settings() -> bool:
 	return bool(Settings.get_value(GameConst.SETTING_CALM_CLOCK))
 
 
+## Sobe o servidor. Sem sucesso, _server fica null (quem chama decide: solo e --server encerram).
 func _start_server(port: int, bind_address: String) -> void:
-	_server = NetServer.new()
-	add_child(_server)
-	var err := _server.start(port, bind_address, 1)
+	var server := NetServer.new()
+	add_child(server)
+	var err := server.start(port, bind_address, 1)
 	if err != OK:
 		push_error("Servidor não iniciou na porta %d" % port)
+		server.queue_free()
 		return
+	_server = server
 	var proof := MatchAssembler.install_proof_room(_server.session)
 	TempleSystem.calm_clock = calm_clock_from_settings()
 	StoryCues.prologue_on_join = scene_file_path == "res://main.tscn"

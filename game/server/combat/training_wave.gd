@@ -92,12 +92,15 @@ func _open_warning(w: CombatWorld, entry: Dictionary) -> void:
 			"duration": float(entry["warn"])})
 
 
+## Forma do aviso no formato que a ponte de render lê (RenderAreaMapper, ai_geometry.gd):
+## anel com inner/outer (o círculo do treino é cheio: inner 0), cone com radius/angle_deg.
 func _area_of(e: Dictionary) -> Dictionary:
 	match str(e["shape"]):
 		"circle":
-			return {"shape": "ring", "center": e["origin"], "radius": e["radius"]}
+			return {"shape": "ring", "center": e["origin"], "inner_radius": 0.0, "outer_radius": e["radius"]}
 		"cone":
-			return {"shape": "cone", "origin": e["origin"], "dir": e["dir"], "range": e["range"], "arc": e["arc"]}
+			return {"shape": "cone", "origin": e["origin"], "dir": e["dir"], "radius": e["range"],
+				"angle_deg": e["arc"]}
 	return {"shape": "rect", "origin": e["origin"], "dir": e["dir"], "length": e["length"], "width": e["width"]}
 
 

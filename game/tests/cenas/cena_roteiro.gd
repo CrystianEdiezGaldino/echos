@@ -2,8 +2,10 @@ class_name CenaRoteiro
 extends RefCounted
 ## Roteiro de demonstração da cena de teste: uma lista de passos, cada um um Dictionary com UMA chave:
 ##   {"walk": Vector3}        anda até o ponto (no chão, xz)
+##   {"follow": Callable, "reach": float}  anda até ficar a `reach` m do ponto que a função devolve neste quadro (alvo que se move)
 ##   {"press": "interact"}    uma intenção (interact, echo, dodge, attack, ability_q, ability_r, ability_f, ability_c)
 ##   {"dodge": Vector2}       esquiva (rolamento) na direção (xz)
+##   {"dodge_from": Callable} esquiva para longe do ponto que a função devolve neste quadro (xz)
 ##   {"dash": Vector2}        dash na direção (xz); Vector2.ZERO = para a frente
 ##   {"jump": Vector2}        pulo, andando na direção (xz) no mesmo passo
 ##   {"until": Callable}      fica parado até a função devolver true (ex.: fim de um aviso de perigo)
@@ -56,6 +58,8 @@ func next_input(pos: Vector3) -> Dictionary:
 	var step: Dictionary = _steps[_index]
 	if step.has("walk"):
 		return _walk_step(pos, step["walk"])
+	if step.has("follow"):
+		return _follow_step(pos, step)
 	if step.has("wait"):
 		if _timer >= float(step["wait"]):
 			_next()
@@ -81,6 +85,10 @@ func _immediate_input(step: Dictionary, pos: Vector3) -> Dictionary:
 		return {"dir": Vector2.ZERO, "intent": str(step["press"])}
 	if step.has("dodge"):
 		return {"dir": step["dodge"], "intent": "dodge"}
+	if step.has("dodge_from"):
+		var origin: Vector3 = (step["dodge_from"] as Callable).call()
+		var away := Vector2(pos.x - origin.x, pos.z - origin.z)
+		return {"dir": away.normalized() if away.length() > 0.001 else Vector2.RIGHT, "intent": "dodge"}
 	if step.has("dash"):
 		return {"dir": step["dash"], "intent": "dash"}
 	if step.has("jump"):
@@ -98,6 +106,16 @@ func _attack_input(step: Dictionary, pos: Vector3) -> Dictionary:
 	var flat := Vector2(aim.x - pos.x, aim.z - pos.z)
 	var dir := flat.normalized() if flat.length() > 0.001 else Vector2.ZERO
 	return {"dir": dir, "intent": "attack", "aim": aim}
+
+
+## Anda na direção de um ponto que pode mudar a cada quadro, até ficar a `reach` metros dele.
+func _follow_step(pos: Vector3, step: Dictionary) -> Dictionary:
+	var target: Vector3 = (step["follow"] as Callable).call()
+	var flat := Vector2(target.x - pos.x, target.z - pos.z)
+	if flat.length() <= float(step["reach"]):
+		_next()
+		return _idle()
+	return {"dir": flat.normalized(), "intent": ""}
 
 
 func _walk_step(pos: Vector3, target: Vector3) -> Dictionary:

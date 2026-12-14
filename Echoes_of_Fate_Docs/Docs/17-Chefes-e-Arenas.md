@@ -1,6 +1,6 @@
 # Chefes e arenas • blocagem da luta
 
-Versão 0.1 · 14/12/2026 · Blocagem na cena de teste (`game/tests/cenas`). A ligação com a ilha de produção fica para outra frente. Regra: combate só na cena de teste (CONTRATOS, regra 10).
+Versão 0.3 · 14/12/2026 · Blocagem na cena de teste (`game/tests/cenas`). A ligação com a ilha de produção fica para outra frente. Regra: combate só na cena de teste (CONTRATOS, regra 10).
 
 A história e as falas estão nos capítulos [13](13-Historia.md) e [15](15-Dialogos-Narracao.md). Este capítulo trata da luta: onde acontece, o que muda e como se termina.
 
@@ -131,6 +131,24 @@ Vida: 4.800 solo, com escala de grupo de 65% por participante extra (4 pessoas: 
 
 **Ao acalmar.** Chega a zero, se desfaz em ecos e fica a silhueta azul do prólogo, segurando a corda. O toque final depende da escolha A ou B do capítulo 13.
 
+## Pulo contra os chefes
+
+O pulo passa por cima de golpe rasteiro enquanto o personagem estiver a 0,3 m ou mais do chão (`GameConst.GROUND_HAZARD_CLEARANCE`, regra em [04 · Combate](04-Combate.md#movimento-de-combate)). Golpe alto ou corporal acerta quem pula. A lista de golpes rasteiros fica em `game/server/combat/ground_strikes.gd` (`GroundStrikes.KINDS`), porque a IA é de outra frente. Quem decidiu o que é rasteiro foi a blocagem deste capítulo.
+
+| Chefe | Golpe | Pula? | Motivo |
+|---|---|---|---|
+| Cervo da Maré | Investida (faixa de 12 m) | Não | Atropela na altura do peito |
+| Cervo da Maré | Chifrada (cone de 90°, 5 m) | Não | Galhada na altura do tronco |
+| Cervo da Maré | Anel (fase 2 em diante) | Sim | Anel de sal no chão |
+| Garça de Cinza | Leque de cinzas (cone de 70°, 6 m) | Não | Sopro do alto do ninho, na altura do peito |
+| Garça de Cinza | Pouso (círculo de 3 m) | Sim | Onda de impacto no chão |
+| Guardião do Eclipse | Espelho (faixa de 8 × 2 m) | Sim | Faixa no chão que repete o avanço |
+| Guardião do Eclipse | Chifre de sombra (cone de 90°, 5 m) | Não | Golpe alto, de chifre |
+| Guardião do Eclipse | Avanço duplo (faixa de 8 × 2,5 m) | Não | Investida do corpo |
+| Guardião do Eclipse | Anel com placa dupla | Sim | Anel no chão |
+
+**Ligação.** A altura do pulo vai da simulação do jogador ao combate a cada passo (`air_height`). Quando a sala reinicia, a previsão do jogador volta ao começo (`reset_combat`), como no treino.
+
 ## Cenários de teste
 
 Todos rodam com `game/tests/cenas/cena_teste.tscn`, com `--cenario=<nome>`:
@@ -139,7 +157,7 @@ Todos rodam com `game/tests/cenas/cena_teste.tscn`, com `--cenario=<nome>`:
 |---|---|---|
 | `chefe_cervo` | `cervo_da_mare.tscn` | travessia com eco, luta e fases do Cervo na arena blocada |
 | `chefe_garca` | `garca_de_cinza.tscn` | eco nas válvulas, fumaça que bloqueia e se dissipa, leque e pouso |
-| `chefe_guardiao` | `guardiao_eclipse.tscn` | espelho depois de um avanço, anel interrompido pelas duas placas, fase 3 com chamado |
+| `chefe_guardiao` | `guardiao_eclipse.tscn` | espelho depois de um avanço, anel interrompido pelas duas placas, dois golpes a cada rodada com a mira no chefe e recuo |
 
 **Os vídeos** estão em `Historico/` (um por chefe, com linha no `Historico/README.md`). Descrições e resultados estão na seção de vídeos abaixo.
 
@@ -148,13 +166,15 @@ Todos rodam com `game/tests/cenas/cena_teste.tscn`, com `--cenario=<nome>`:
 - `game/tests/chefes/test_guardiao_eclipse.gd`: fases, espelho, anel com placa dupla, sineiros, avanço duplo e derrota.
 - `game/tests/chefes/test_arenas.gd`: marcadores, consistência do Cervo com o servidor, rampa da Garça chegando ao topo do ninho, válvulas no chão e área de jogo.
 - `game/tests/chefes/test_cenarios.gd`: cenários carregam, arenas existem, forma de aviso desenhada.
+- `game/tests/chefes/test_chefes_pulo.gd`: tabela de golpes rasteiros (ligada às fichas), pulo que passa por cima, altura copiada ao combate e reinício que zera a previsão.
+- `game/tests/combat/test_training_areas.gd`: avisos da onda de treino com dados reais, aceitos pelo mapeador de áreas (anel e cone com a forma certa).
 - A IA da Garça (`game/tests/ai/`) segue como estava.
 
 ## Limites desta blocagem
 
 - A luta da Garça e do Guardião roda no servidor da cena de teste, pelo `game/server/integration/arena_fight_system.gd`. O chefe ataca com a IA da casa, golpes acertam o jogador e o jogador acerta o chefe. Morte do jogador reinicia a sala.
 - Para a demonstração, a Garça e o Guardião começam com 55% de PV (atalho do cenário para chegar mais rápido à fase 2). Isso não é a regra de produção.
-- O acerto do jogador depende de estar na frente do chefe, dentro do alcance do golpe básico (2,5 m, cone de 120°). O roteiro não segue bem o Guardião, que se move muito, então nem todo golpe acerta. Na gravação do Guardião (0247) o chefe não perdeu PV com os golpes do roteiro; a gravação mostra os avisos, o dano no jogador e a fase 3.
+- O acerto do jogador depende de estar na frente do chefe, dentro do alcance do golpe básico (2,5 m, cone de 120°). O roteiro segue o Guardião ao vivo (passo `follow`, até 1,8 m dele) e mira no chefe a cada golpe. Na gravação nova do Guardião (`Historico/2026-12-14_0348_chefes_cena_teste.mp4`, 23 s) o chefe vai de 2640 a 2465 PV e o jogador de 300 a 5 PV. O vídeo termina antes da queda. Um jogador comum não aguenta a luta inteira de 55% sem guarda nem cura; o ritmo e o dano ficam para o criador decidir.
 - Os sineiros são criados de verdade pelo `summon`, mas atacam só pela própria IA contra os alvos do jogador. Não há teste de combate deles na cena.
 - A arena é blocagem. Não há ligação com a ilha de produção, nem com o mundo, nem com a câmera de produção.
 - O Cervo é a exceção: a luta roda no servidor do capítulo 3, e o cenário só troca o chão provisório pela arena. Na cena de teste, o chefe do Cervo também é o servidor.
@@ -171,3 +191,4 @@ Todos rodam com `game/tests/cenas/cena_teste.tscn`, com `--cenario=<nome>`:
 
 - 0.1 · Primeira blocagem: três arenas, IA do Guardião do Eclipse, cenários, testes e vídeos de demonstração.
 - 0.2 · Luta real no servidor da cena de teste para a Garça e o Guardião (`arena_fight_system.gd`, instalado no `MatchAssembler` em bloco próprio). Testes em `game/tests/integration/test_arena_fights.gd`. Vídeos regravados (0252 Garça, 0247 Guardião).
+- 0.3 · Pulo contra os chefes (tabela acima; `ground_strikes.gd`). Cervo, Garça e Guardião copiam a altura do pulo e reiniciam a previsão do jogador ao reiniciar a sala. Cenário do Guardião: mira ao vivo, recuo e vídeo novo (0348). A onda de treino manda anel e cone no formato que o mapeador de áreas lê (antes saíam sem forma).

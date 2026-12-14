@@ -4,18 +4,15 @@ extends RefCounted
 ## que o cliente recebe pela rede e repassa ao EventBus:
 ##   - entrar com M00 pendente: prologue_requested e chapter_started(1) (o cliente toca o prólogo e
 ##     depois a abertura do capítulo 1);
-##   - M03, M04, M05 e M06 disponíveis: chapter_started(2..5), com título (cartão e abertura no cliente);
-##   - M06 concluída: narration_requested("cap5_conversa").
+##   - M03, M04, M05 e M06 disponíveis: chapter_started(2..5), com título (cartão e abertura no cliente).
+##     A fala de Anil de M06 é a própria conversa no farol (tópico cap5_conversa), não narração extra.
 ## Só envia pedidos de apresentação; nenhuma regra de missão mora aqui.
-## PONTOS EM ABERTO: M06 só conclui com EV_LIGHT_LIT (farol, sem interagível no servidor) e falar_anil (Anil não é
-## NPC da partida, só a Iara conversa com talk_npc). Até lá, cap5_conversa não sai por este caminho.
+## O farol e Anil são pontos da sala de prova (MissionSystem), até o farol ter sala própria.
 ## prologue_on_join é desligado por padrão (testes e cenas de demonstração não abrem o prólogo);
 ## a produção (main.tscn) e o cenário ato1_sequencia ligam.
 
 const EV_CHAPTER := "chapter_started"
 const EV_PROLOGUE := "prologue_requested"
-const EV_NARRATION := "narration_requested"
-const TOPIC_CHAPTER_FIVE_TALK := "cap5_conversa"
 const EV_DIALOGUE_TOPIC := "dialogue_topic_requested"
 const SALVIA_ID := "salvia"
 const SALVIA_TOPIC_AFTER_TOLL := "primeiro_toque"   # tópico de Sálvia depois do primeiro toque (M05 concluída)
@@ -64,5 +61,3 @@ func _on_mission_moved(player_id: String, mission_id: String, state: String) -> 
 		_session.send_event(player_id, EV_CHAPTER, {"number": chapter[0], "title": chapter[1]})
 	if mission_id == MissionIds.M05 and state == MissionIds.STATE_COMPLETED:
 		_session.send_event(player_id, EV_DIALOGUE_TOPIC, {"npc_id": SALVIA_ID, "topic_id": SALVIA_TOPIC_AFTER_TOLL})
-	if mission_id == MissionIds.M06 and state == MissionIds.STATE_COMPLETED:
-		_session.send_event(player_id, EV_NARRATION, {"topic_id": TOPIC_CHAPTER_FIVE_TALK})

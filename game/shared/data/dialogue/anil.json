@@ -73,7 +73,7 @@
       "lines": [
         {"speaker": "Anil", "speaker_id": "anil", "text": "O diário é meu. Você pode escrever nele, se não borrar."}
       ],
-      "intents": []
+      "intents": [{"type": "talk_npc", "npc": "anil"}]
     }
   ]
 }

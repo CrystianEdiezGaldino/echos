@@ -4,8 +4,10 @@ extends CenaCenario
 ## dupla, sineiros na fase 3, dano no jogador e no chefe, derrota e reinício. A cena só mostra o que o servidor
 ## decide, na arena blocada (world/arenas/guardiao_eclipse.tscn).
 ## Roteiro: o jogador vai à placa B e segura; o eco copia essa espera e fica na placa B; o jogador vai à placa A.
-## Com as duas placas ocupadas (pessoa e eco), o anel é interrompido. Depois o jogador golpeia o chefe, esquivando.
-## Demonstração: o chefe começa com 55% da vida, na fase 2, para o anel aparecer cedo.
+## Com as duas placas ocupadas (pessoa e eco), o anel é interrompido. Depois o jogador segue o chefe ao vivo
+## (passo "follow"), dá dois golpes com a mira no chefe (passo "attack_at") e recua para longe (passo "dodge_from").
+## Demonstração: o chefe começa com 55% da vida, na fase 2, para o anel aparecer cedo. O jogador comum não aguenta
+## a luta inteira: o vídeo termina antes da queda (ver Historico/README.md).
 
 const ARENA := "res://world/arenas/guardiao_eclipse.tscn"
 const SEED := 2026
@@ -15,9 +17,11 @@ const PLATE_A := Vector3(-5.0, 0.0, 2.5)
 const PLATE_B := Vector3(5.0, 0.0, 2.5)
 const ECHO_WAIT := 4.5            # o eco copia os 4 s de espera do jogador na placa B
 const PLATE_WAIT := 8.0           # tempo com as duas placas ocupadas (a interrupção do anel acontece aqui)
-const FIGHT_STAND := Vector3(0.0, 0.0, 1.2)
-const ROUNDS := 20
-const ROUND_SECONDS := 1.2
+const FIGHT_REACH := 1.8           # m: a corrente do básico alcança 2,5 m; o jogador segue o chefe até ficar aqui
+const SWING_SECONDS := 0.4        # um golpe da corrente a cada 0,4 s
+const SWINGS_PER_ROUND := 2       # dois golpes, depois recua para fora do alcance dos golpes de perto
+const ROUNDS := 3
+const ROUND_SECONDS := 1.0
 const TILE_PREFIX := "Azulejo_"
 const TINT := {1: Color("#C9CBD6"), 2: Color("#E6D9A8"), 3: Color("#5C6EA8")}
 
@@ -59,15 +63,15 @@ func _steps() -> Array:
 		{"walk": PLATE_A},
 		{"log": "guardiao: as duas placas ocupadas (pessoa e eco) interrompem o anel"},
 		{"wait": PLATE_WAIT},
-		{"walk": FIGHT_STAND},
+		{"log": "guardiao: demonstração, o chefe começa com 55% de PV (atalho do cenário; não é a regra)"},
 	]
-	var side := 1.0
 	for i in ROUNDS:
-		steps.append({"attack_at": Callable(self, "_pos_chefe")})
+		steps.append({"follow": Callable(self, "_pos_chefe"), "reach": FIGHT_REACH})
+		for swing in SWINGS_PER_ROUND:
+			steps.append({"attack_at": Callable(self, "_pos_chefe")})
+			steps.append({"wait": SWING_SECONDS})
+		steps.append({"dodge_from": Callable(self, "_pos_chefe")})
 		steps.append({"wait": ROUND_SECONDS})
-		steps.append({"dodge": Vector2(side, 0.0)})
-		steps.append({"wait": ROUND_SECONDS})
-		side = -side
 	return steps
 
 

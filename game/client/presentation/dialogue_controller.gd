@@ -1,11 +1,15 @@
 class_name DialogueController
 extends Node
 ## Conversa com a Iara no cliente. E com o alvo "npc_iara" inicia; E de novo avança.
-## O roteiro (DialogueRunner) escolhe a fala pelo contexto que o servidor enviou. Ao terminar,
-## pede o que a conversa oferece (intent talk_npc); quem confirma é o servidor (distância e regra).
+## Anil (farol, M06) abre o tópico cap5_conversa pelo alvo "npc_anil". O roteiro (DialogueRunner) escolhe a
+## fala pelo contexto que o servidor enviou. Ao terminar, pede o que a conversa oferece (intent talk_npc,
+## com o NPC quando não é a Iara); quem confirma é o servidor (distância e regra).
 
 const NPC_TARGET := "npc_iara"
 const NPC_ID := "iara"
+const NPC_ANIL_TARGET := GameConst.ANIL_ID
+const NPC_ANIL_ID := GameConst.ANIL_NPC
+const ANIL_TOPIC := "cap5_conversa"
 
 var local: LocalPlayer
 var runner := DialogueRunner.new()
@@ -28,6 +32,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		advance()
 	elif target_id == NPC_TARGET:
 		begin()
+	elif target_id == NPC_ANIL_TARGET:
+		begin_anil()
 
 
 ## Inicia a conversa com a Iara. Falso se não há contexto de missão ainda ou sem fala para ela.
@@ -35,6 +41,15 @@ func begin() -> bool:
 	if runner.active or context.is_empty():
 		return false
 	var started := runner.start(NPC_ID, context)
+	_freeze()
+	return started
+
+
+## Conversa com Anil (farol): o tópico da M06 ("cap5_conversa"), sem depender de o contexto ter a fala.
+func begin_anil() -> bool:
+	if runner.active or context.is_empty():
+		return false
+	var started := runner.start(NPC_ANIL_ID, context, ANIL_TOPIC)
 	_freeze()
 	return started
 
@@ -48,6 +63,8 @@ func _physics_process(_delta: float) -> void:
 	if runner.active and local != null:
 		if runner.npc_id == NPC_ID:
 			runner.check_range(local.prediction.sim.position, GameConst.IARA_POS)
+		elif runner.npc_id == NPC_ANIL_ID:
+			runner.check_range(local.prediction.sim.position, GameConst.ANIL_POS)
 		_freeze()
 
 
@@ -85,13 +102,21 @@ func _on_context_changed(ctx: Dictionary) -> void:
 	context = ctx
 
 
-func _on_finished(_npc: String, _completed: bool, intents: Array) -> void:
+func _on_finished(npc: String, _completed: bool, intents: Array) -> void:
 	_freeze()
 	if local == null:
 		return
 	for item in intents:
-		if str((item as Dictionary).get("type", "")) == "talk_npc":
-			local.queue_external_intent(MissionIds.EV_TALK_NPC)
+		var intent := item as Dictionary
+		if str(intent.get("type", "")) == "talk_npc":
+			local.queue_external_intent(talk_intent(str(intent.get("npc", npc))))
+
+
+## Intent de conversa: "talk_npc" é a Iara (como sempre); os outros levam o NPC, "talk_npc:<npc>".
+static func talk_intent(npc: String) -> String:
+	if npc == "" or npc == NPC_ID:
+		return MissionIds.EV_TALK_NPC
+	return MissionIds.EV_TALK_NPC + ":" + npc
 
 
 func _freeze() -> void:

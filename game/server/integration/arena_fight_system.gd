@@ -110,6 +110,7 @@ func restart() -> void:
 			c.restore_full()
 			c.cooldowns.clear()
 		_session.reposition_player(pid, SPAWN, 0.0)
+		(_session.players[pid] as SessionPlayer).sim.reset_combat()   # previsão do golpe junto do combate (Movimento)
 	_broadcast_boss_state()
 	_session.broadcast_event(EV_RETRY, {"clock_continues": true})
 
@@ -203,7 +204,7 @@ func _dispatch_ai(events: Array[Dictionary], owner: AiEnemyBase) -> void:
 			"warning_cleared":
 				_session.broadcast_event("danger_cleared", {"warning_id": e["id"]})
 			"hit":
-				_hit(e, owner.position)
+				GroundStrikes.apply_hit(world, e, owner.position)
 			"phase_changed":
 				_broadcast_boss_state()
 			"summon":
@@ -215,14 +216,6 @@ func _dispatch_ai(events: Array[Dictionary], owner: AiEnemyBase) -> void:
 						{"boss_id": _ai.id, "type": str(e["type"])})
 			"defeated":
 				_on_defeated(owner)
-
-
-func _hit(e: Dictionary, from: Vector3) -> void:
-	var target := world.get_combatant(str(e["alvo"]))
-	if target == null:
-		return
-	world.apply_damage(str(e["alvo"]), float(e["base"]), 1.0, from, str(e["source"]),
-		{"kind": str(e["kind"])})
 
 
 func _on_defeated(owner: AiEnemyBase) -> void:
@@ -318,6 +311,7 @@ func _sync_in(pid: String, player: SessionPlayer) -> void:
 	if not c.downed:
 		c.position = player.sim.position
 		c.facing = Vector3(sin(player.sim.yaw), 0.0, cos(player.sim.yaw))
+	c.air_height = player.sim.height   # pulo: golpes rasteiros passam por baixo (Movimento)
 	world.set_guard(pid, player.sim.guarding)
 
 

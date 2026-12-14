@@ -248,11 +248,7 @@ func _dispatch_ai(events: Array[Dictionary]) -> void:
 
 ## O golpe chega ao CombatWorld com a base; a defesa do alvo entra lá (sem contar duas vezes).
 func _boss_hit(e: Dictionary) -> void:
-	var target := world.get_combatant(str(e["alvo"]))
-	if target == null:
-		return
-	world.apply_damage(str(e["alvo"]), float(e["base"]), 1.0, _ai.position, BOSS_ID,
-		{"kind": str(e["kind"])})
+	GroundStrikes.apply_hit(world, e, _ai.position)
 
 
 func _on_liberated(e: Dictionary) -> void:
@@ -325,6 +321,7 @@ func _sync_in(pid: String, player: SessionPlayer) -> void:
 	if not c.downed:
 		c.position = player.sim.position
 		c.facing = Vector3(sin(player.sim.yaw), 0.0, cos(player.sim.yaw))
+	c.air_height = player.sim.height   # pulo: o anel rasteiro passa por baixo (Movimento)
 	world.set_guard(pid, player.sim.guarding)
 
 
@@ -389,7 +386,14 @@ func _on_room_retry() -> void:
 	_reset_boss()
 	for pid in _member_ids():
 		_session.reposition_player(pid, GameConst.CERVO_SPAWN, 0.0)
+	_reset_sims()
 	_session.broadcast_event(EV_RETRY, {"clock_continues": true})
+
+
+## Previsão do golpe dos personagens volta ao começo junto do combate (Movimento).
+func _reset_sims() -> void:
+	for pid in _member_ids():
+		(_session.players[pid] as SessionPlayer).sim.reset_combat()
 
 
 ## Campanha: cair sem chance de volta recomeça a sala, sem limite. Sem tela de derrota e sem voltar
@@ -422,4 +426,5 @@ func _restart_arena() -> void:
 			c.restore_full()
 			c.cooldowns.clear()
 		_session.reposition_player(pid, GameConst.CERVO_SPAWN, 0.0)
+	_reset_sims()
 	_reset_boss()

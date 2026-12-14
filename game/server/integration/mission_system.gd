@@ -1,8 +1,9 @@
 class_name MissionSystem
 extends RefCounted
 ## Missões da partida (Integração). Um MissionRun com um participante por jogador.
-## Entradas: intent "talk_npc" (só conta perto da Iara) e eventos empurrados pelo treino
-## (push_event). Saídas: mission_state_changed, mission_context (contexto de diálogo do cliente),
+## Entradas: intent "talk_npc" (Iara) ou "talk_npc:<npc>" (ex.: Anil, perto do seu ponto), e eventos
+## empurrados pelo treino e pelos pontos do Ato I (sino mudo, lente do farol). Saídas: mission_state_changed,
+## mission_context (contexto de diálogo do cliente),
 ## reward_summary, item_collected e, quando há Progressão, as entregas gravadas no PersistStore.
 ## O cliente nunca conclui missão: só pede (intent).
 
@@ -10,6 +11,7 @@ const NPC_ID := "iara"
 const IARA_ID := "npc_iara"
 const START_ID := "start_expedition"
 const INTENT_TALK := "talk_npc"
+const INTENT_TALK_PREFIX := "talk_npc:"
 const CONTEXT_LEVEL := 1
 const DEFAULT_RUN_ID := "cais"
 const BOSS_ID := "cervo_da_mare"
@@ -45,6 +47,16 @@ func _init(session: NetSession, progression: ProgressionService = null, run_id: 
 	_run_id = run_id
 	session.register_interactable({"id": IARA_ID, "type": "npc", "room": GameConst.PROOF_ROOM_ID,
 		"position": GameConst.IARA_POS, "name": "Iara", "label": "Conversar"})
+	# Ato I: sino mudo (M00, prólogo), lente do farol (M06, acender) e Anil (M06, conversa).
+	session.register_interactable({"id": GameConst.PROOF_MUTE_BELL_ID, "type": "objective",
+		"room": GameConst.PROOF_ROOM_ID, "position": GameConst.PROOF_MUTE_BELL_POS, "name": "Sino mudo",
+		"label": "Tocar o sino", "on_complete": Callable(self, "_on_mute_bell")})
+	session.register_interactable({"id": GameConst.PROOF_LIGHT_ID, "type": "objective",
+		"room": GameConst.PROOF_ROOM_ID, "position": GameConst.PROOF_LIGHT_POS, "name": "Lente do farol",
+		"label": "Acender a lente", "duration": GameConst.LIGHT_HOLD_SECONDS,
+		"on_complete": Callable(self, "_on_light_lit")})
+	session.register_interactable({"id": GameConst.ANIL_ID, "type": "npc", "room": GameConst.PROOF_ROOM_ID,
+		"position": GameConst.ANIL_POS, "name": "Anil", "label": "Conversar"})
 
 
 func on_player_joined(player_id: String) -> void:
@@ -82,8 +94,9 @@ func step(_dt: float, ctx: Dictionary) -> void:
 	for item in ctx["intents"]:
 		var pid: String = item["player_id"]
 		var intent := str(item["intent"])
-		if intent == INTENT_TALK and players.has(pid) and _near_iara(players[pid]):
-			push_event({"type": MissionIds.EV_TALK_NPC, "actor": pid, "npc": NPC_ID})
+		var npc := _talk_npc_of(intent)
+		if npc != "" and players.has(pid) and _near_npc(players[pid], npc):
+			push_event({"type": MissionIds.EV_TALK_NPC, "actor": pid, "npc": npc})
 		elif intent.begins_with(MissionIds.STORY_CHOICE_PREFIX):
 			_on_story_choice(pid, intent.trim_prefix(MissionIds.STORY_CHOICE_PREFIX))
 	var events := _queue.duplicate()
@@ -135,10 +148,41 @@ func has_story_flag(player_id: String, flag: String) -> bool:
 	return t != null and t.profile.has_flag(flag)
 
 
-func _near_iara(player: SessionPlayer) -> bool:
+## NPC de um intent de conversa: "talk_npc" é a Iara (como sempre); "talk_npc:anil" é o NPC pedido. Outro: "".
+static func _talk_npc_of(intent: String) -> String:
+	if intent == INTENT_TALK:
+		return NPC_ID
+	if intent.begins_with(INTENT_TALK_PREFIX):
+		return intent.trim_prefix(INTENT_TALK_PREFIX)
+	return ""
+
+
+## Conversa só conta perto do NPC (distância plana, TALK_RANGE). NPC desconhecido: nunca conta.
+static func _npc_position(npc: String) -> Vector3:
+	if npc == NPC_ID:
+		return GameConst.IARA_POS
+	if npc == GameConst.ANIL_NPC:
+		return GameConst.ANIL_POS
+	return Vector3.INF
+
+
+func _near_npc(player: SessionPlayer, npc: String) -> bool:
+	var at := _npc_position(npc)
+	if at == Vector3.INF:
+		return false
 	var p := player.sim.position
-	var flat := Vector2(p.x - GameConst.IARA_POS.x, p.z - GameConst.IARA_POS.z)
+	var flat := Vector2(p.x - at.x, p.z - at.z)
 	return flat.length() <= GameConst.TALK_RANGE
+
+
+## Sino mudo (M00): o toque conclui o prólogo. Não repete: a missão é uma vez por personagem.
+func _on_mute_bell(player_id: String, _target_id: String) -> void:
+	push_event({"type": MissionIds.EV_BELL_MUTE, "actor": player_id})
+
+
+## Lente do farol (M06): segurar E acende. Só conta depois de M05 (a regra é da missão).
+func _on_light_lit(player_id: String, _target_id: String) -> void:
+	push_event({"type": MissionIds.EV_LIGHT_LIT, "actor": player_id})
 
 
 func _apply(event: Dictionary) -> void:

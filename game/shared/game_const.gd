@@ -107,6 +107,16 @@ const DEMO_HOLD_SECONDS := 4.0          # s parado na placa na demonstração --
 const PROOF_ROOM_ID := "proof_room"
 const PROOF_PLATE_ID := "proof_room/plate"
 const PROOF_GATE_ID := "proof_room/gate"
+# --- Integração do Ato I na sala de prova (até o farol e o cais terem sala própria) ---
+const PROOF_MUTE_BELL_ID := "proof_room/mute_bell"        # sino mudo do prólogo (M00, tocar o sino)
+const PROOF_MUTE_BELL_POS := Vector3(2.0, 0.0, -6.0)   # lado da entrada: a grade (x 6) fica fechada no começo
+const PROOF_LIGHT_ID := "proof_room/farol_lente"          # lente do farol (M06, acender)
+const PROOF_LIGHT_POS := Vector3(-10.0, 0.0, 3.0)
+const LIGHT_HOLD_SECONDS := 1.5                           # s segurando E para acender a lente
+const ANIL_ID := "npc_anil"                               # Anil no farol (M06, conversa)
+const ANIL_POS := Vector3(-8.5, 0.0, 6.0)
+const ANIL_NPC := "anil"
+const IARA_NPC := "iara"
 
 # --- Multiplayer ---
 const RESERVE_SECONDS := 90.0           # s de vaga reservada para quem cai da conexão (tempo de simulação)

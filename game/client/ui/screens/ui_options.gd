@@ -10,6 +10,7 @@ const TOGGLES := [
 	["reduce_camera_motion", "Menos movimento de câmera"],
 	["hold_to_toggle", "Alternar em vez de segurar"],
 	["subtitles", "Legendas"],
+	["relogio_calmo", "Relógio calmo"],
 ]
 const SLIDERS := [
 	["ui_scale", "Escala da interface", 0.8, 1.5, 0.05],

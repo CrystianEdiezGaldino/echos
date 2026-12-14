@@ -8,6 +8,22 @@ var island_id: String
 var required: Array[String] = []
 var _done: Dictionary = {}
 
+## Ilhas cujo fim é decidido por esta regra (e não pela missão da ilha). Só a cena de teste reclama uma ilha
+## (cenários do Ato I); a apresentação então não emite island_completed pela missão dela.
+static var _claimed: Dictionary = {}
+
+
+static func claim(p_island_id: String) -> void:
+	_claimed[p_island_id] = true
+
+
+static func release(p_island_id: String) -> void:
+	_claimed.erase(p_island_id)
+
+
+static func claimed(p_island_id: String) -> bool:
+	return _claimed.has(p_island_id)
+
 
 func _init(p_island_id: String, p_required: Array[String]) -> void:
 	island_id = p_island_id

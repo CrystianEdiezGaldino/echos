@@ -1,6 +1,16 @@
 extends TestCase
 ## Teclas do movimento de combate e o jogador local: Espaço pula, Shift rola, Ctrl ou dois toques na
 ## mesma direção dão o dash; o que foi apertado cedo espera alguns passos; a previsão avisa a apresentação.
+## A guarda real (Input.is_action_pressed) é do dispositivo: cada teste começa e termina com ela solta,
+## para o resultado não depender do que estava apertado antes ou de um teste vizinho.
+
+
+func before_each() -> void:
+	Input.action_release("guard")
+
+
+func after_each() -> void:
+	Input.action_release("guard")
 
 
 func _press(local: LocalPlayer, action: String, pressed: bool = true) -> void:
