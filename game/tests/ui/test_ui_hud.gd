@@ -12,6 +12,15 @@ func test_hud_builds_all_regions() -> void:
 		check(part != null and part.is_inside_tree(), "região montada")
 
 
+func test_vigor_lives_only_in_the_ring_at_the_feet() -> void:
+	# Decisão do criador (14/12/2026): o vigor aparece só no anel nos pés (RenderVigorRing).
+	var h := _hud()
+	bus.player_stats_changed.emit("p1", {"stamina": 40, "stamina_max": 100})
+	for child in h.find_children("*", "UiStaminaBar", true, false):
+		check(false, "barra de vigor no HUD: %s" % child.name)
+	check(not ("stamina" in h), "HUD sem o campo da barra de vigor")
+
+
 func test_scene_mode_hides_map_and_techniques_until_first_alert() -> void:
 	var h := _hud()
 	bus.objective_changed.emit("Siga o rastro")

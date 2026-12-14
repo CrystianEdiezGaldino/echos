@@ -19,7 +19,7 @@ Entrada → seleção do avatar → porto → mapa de expedição → grupo pron
 
 - Canto superior esquerdo com retrato, PV e mana numéricos, equipe, estado caído e objetivo atual. Exemplo “Ative os altares · 2/3”.
 - Topo central com tempo e vida do chefe. Nos últimos 30 s, mostrar ícone de sino pulsante e legenda. Direita com mapa circular orientado como a câmera. Marcar a rota principal e o ponto de reunião.
-- Base central com Q, R, F, C e recargas numéricas. T se expande quando pronto. V mostra duas cargas e uma linha de quatro segundos. Abaixo do avatar, vigor só durante gasto.
+- Base central com Q, R, F, C e recargas numéricas. T se expande quando pronto. V mostra duas cargas e uma linha de quatro segundos. O vigor aparece só no anel de aquarela nos pés do personagem, enquanto não está cheio (decisão do criador, 14/12/2026); o HUD não tem barra de vigor.
 - E junto ao alvo destaca a ação mais próxima. Prioridade para reanimar, objetivo, NPC e coleta. Mostrar o nome do alvo antes de segurar. Se o alvo sair de alcance, interromper e explicar.
 - Dica só quando serve. Perto de uma placa, válvula ou plataforma que pede eco, um ícone pequeno do V aparece no mundo, sobre o objeto, e some ao se afastar. Ele não substitui nada na barra de técnicas, que continua como está. Fora desses pontos, a tela fica limpa.
 - Painel de ensino só na primeira vez: imagem pequena e no máximo três frases, fora do combate ou ao lado do objeto. Na repetição, nada de painel (estudo do Kena, capítulo 07).

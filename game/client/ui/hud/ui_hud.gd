@@ -6,7 +6,6 @@ extends UiRoot
 ##   hud.set_ally_positions({"p2": Vector3(...)})   # a cada quadro, se quiser marcadores
 ## Câmera para marcadores/vigor: `hud.set_camera(cam)` (senão usa a Camera3D ativa do viewport).
 
-const STAMINA_OFFSET := Vector2(-48, 40)
 const MARGIN := 16
 const SUBTITLE_GAP := 24   # legenda fica acima do painel de técnicas
 const LEFT_GAP := 12.0     # entre o painel de status e o objetivo (lógico da forja)
@@ -35,7 +34,6 @@ var abilities: UiAbilityBar
 var echo: UiEchoWidget
 var legend: UiSignalLegend
 var prompt: UiInteractPrompt
-var stamina: UiStaminaBar
 var subtitles: UiSubtitles
 var inventory: UiInventoryPanel
 var scene_mode: bool = false
@@ -107,8 +105,7 @@ func _build() -> void:
 	_slot(subtitles, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, above_bar))
 	prompt = _bus_widget(UiInteractPrompt.new())
 	_slot(prompt, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, above_bar + PROMPT_LIFT))
-	stamina = _bus_widget(UiStaminaBar.new())
-	add_child(stamina)
+	# Vigor: só o anel nos pés (RenderVigorRing), decisão do criador de 14/12/2026.
 	inventory = UiInventoryPanel.new()
 	_slot(inventory, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_CENTER, Vector4i.ZERO)
 	move_child(markers, get_child_count() - 2)  # acima dos painéis, abaixo do inventário
@@ -199,7 +196,6 @@ func toggle_inventory() -> void:
 func _process(_delta: float) -> void:
 	var cam := camera if camera != null else get_viewport().get_camera_3d()
 	var s := scale.x
-	_update_stamina_position(cam, s)
 	_fit_top_center()
 	if cam == null:
 		return
@@ -251,11 +247,3 @@ func _echo_caption_rect() -> Rect2:
 	rect.size.y += above
 	return rect
 
-
-func _update_stamina_position(cam: Camera3D, s: float) -> void:
-	if not stamina.visible:
-		return
-	var anchor := size * 0.5
-	if cam != null and local_node != null and is_instance_valid(local_node):
-		anchor = cam.unproject_position(local_node.global_position) / s
-	stamina.position = anchor + STAMINA_OFFSET
