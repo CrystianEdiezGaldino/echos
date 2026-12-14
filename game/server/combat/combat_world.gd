@@ -16,6 +16,8 @@ const BASIC_RANGE := 2.5
 const BASIC_ARC_DEG := 120.0
 const SECOND_CHANCES := 1
 const PULL_MIN_DISTANCE := 1.0
+const DIR_PULL := "pull"
+const DIR_PUSH := "push"
 
 var time: float = 0.0
 var state: String = STATE_PLAYING
@@ -221,18 +223,33 @@ func apply_heal(target_id: String, amount: float, source_id: String = "") -> flo
 
 ## Deslocamento forçado (puxar). Chefes resistem; só pequenos são movidos.
 func displace_toward(t: CombatantState, point: Vector3, distance: float, source_id: String) -> bool:
+	return _displace(t, point, distance, source_id, DIR_PULL)
+
+
+## Empurrão: afasta `t` de `point` pela distância inteira. Mesma regra de chefe do puxão.
+func push_away(t: CombatantState, point: Vector3, distance: float, source_id: String) -> bool:
+	return _displace(t, point, distance, source_id, DIR_PUSH)
+
+
+func _displace(t: CombatantState, point: Vector3, distance: float, source_id: String, kind: String) -> bool:
 	if t.is_boss():
-		emit("displace_resisted", {"target": t.id, "source": source_id})
+		emit("displace_resisted", {"target": t.id, "source": source_id, "kind": kind})
 		return false
 	if t.size_class != CombatantState.SIZE_SMALL:
 		return false
 	var to := HitShapes.flat(point) - HitShapes.flat(t.position)
 	var gap := to.length()
-	var move := minf(distance, maxf(0.0, gap - PULL_MIN_DISTANCE))
+	if gap <= HitShapes.EPSILON:
+		return false
+	var move := distance
+	var along := -1.0
+	if kind == DIR_PULL:
+		move = minf(distance, maxf(0.0, gap - PULL_MIN_DISTANCE))
+		along = 1.0
 	if move <= 0.0:
 		return false
-	t.position += to / gap * move
-	emit("displaced", {"target": t.id, "source": source_id, "to": t.position})
+	t.position += to / gap * move * along
+	emit("displaced", {"target": t.id, "source": source_id, "to": t.position, "kind": kind})
 	return true
 
 

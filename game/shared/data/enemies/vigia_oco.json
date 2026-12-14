@@ -1,0 +1,15 @@
+{
+  "id": "vigia_oco",
+  "nome": "Vigia Oco",
+  "pv": 200,
+  "defesa": 15,
+  "velocidade": 0.8,
+  "distancia_parada": 3.0,
+  "alcance_gatilho": 5.0,
+  "espera": 2.4,
+  "espera_variacao": 0.6,
+  "comportamento": {"abertura_escudo_graus": 120, "fator_dano_de_frente": 0.25, "giro_rad_s": 1.2},
+  "golpes": {
+    "giro": {"forma": "cone", "raio": 4.0, "abertura_graus": 120, "dano": 35, "coeficiente": 1.0, "aviso": 1.4, "recuperacao": 1.2}
+  }
+}

@@ -1,0 +1,368 @@
+class_name CervoSystem
+extends RefCounted
+## Ponte e arena do Cervo da Maré (Integração). Sala ao sul da sala de prova, ligada por porta.
+##   - Ponte: a travessia conta com o eco ou com um parceiro (CervoBridge) e sai uma vez
+##     (EV_BRIDGE_CROSSED). Sem travessia, a arena não começa.
+##   - Arena: depois da ponte, o Cervo (AiCervoDaMare) age. Golpes e esquivas passam pelo CombatWorld
+##     (guarda, esquiva, segunda chance). O dano dos personagens chega à IA pela diferença de PV.
+##   - Zero PV: libertado (EV_DEER_FREED), chefe desligado e sino habilitado no templo.
+##   - Segunda chance (solo ou grupo caído): reinicia a sala e o Cervo com PV cheios, e mantém o relógio.
+##     Derrota de vez: os personagens voltam à sala de prova e a arena recomeça.
+## O cliente só apresenta: boss_state_changed, boss_moved, danger_warning, danger_cleared e room_retry.
+
+const BOSS_ID := AiCervoDaMare.BOSS_ID
+const PROOF_ROOM := GameConst.PROOF_ROOM_ID
+const ROOM := GameConst.CERVO_ROOM_ID
+const EV_RETRY := "room_retry"
+const EV_DEFEAT := "arena_defeat"
+const EV_LIBERATED := "cervo_liberated"
+const EV_MOVED := "boss_moved"
+
+var world := CombatWorld.new()
+var _session: NetSession
+var _missions: MissionSystem
+var _temple: TempleSystem
+var _proof: ProofRoomSystem
+var _ai: AiCervoDaMare = null
+var _participants := 0
+var _crossed := false
+var _engaged := false
+var _members: Dictionary = {}          # player_id -> true (está na ponte ou na arena)
+var _boss_hp_seen := 0.0
+var _warnings: Dictionary = {}         # warning_id -> true
+var _alert := false
+var _moved_timer := 0.0
+
+
+func _init(session: NetSession, missions: MissionSystem, temple: TempleSystem, proof: ProofRoomSystem) -> void:
+	_session = session
+	_missions = missions
+	_temple = temple
+	_proof = proof
+	session.define_room(ROOM, GameConst.CERVO_BOUNDS, CervoBridge.water_obstacles())
+	_register_doors()
+
+
+## Passo da sessão: entra/sai de membros, pontua a travessia, aplica intenções e avança a arena.
+func step(dt: float, ctx: Dictionary) -> void:
+	var players: Dictionary = ctx["players"]
+	_sync_members(players)
+	for pid in _member_ids():
+		_sync_in(pid, players[pid])
+	_check_crossing(players)
+	_engage_if_ready()
+	for item in ctx["intents"]:
+		_apply_intent(item)
+	world.step(dt)
+	_sync_boss_hp()
+	_step_boss(dt)
+	for pid in _member_ids():
+		_sync_out(pid, players[pid])
+	_dispatch(world.drain_events())
+
+
+func is_member(player_id: String) -> bool:
+	return _members.has(player_id)
+
+
+func crossed() -> bool:
+	return _crossed
+
+
+func engaged() -> bool:
+	return _engaged
+
+
+func boss() -> AiCervoDaMare:
+	return _ai
+
+
+func on_player_left(player_id: String) -> void:
+	_drop_member(player_id)
+
+
+func _register_doors() -> void:
+	_session.register_interactable({"id": GameConst.CERVO_DOOR_IN_ID, "type": "npc", "room": PROOF_ROOM,
+		"position": GameConst.CERVO_DOOR_IN, "name": "Porta", "label": "Ir à ponte",
+		"on_complete": Callable(self, "_enter_bridge")})
+	_session.register_interactable({"id": GameConst.CERVO_DOOR_OUT_ID, "type": "npc", "room": ROOM,
+		"position": GameConst.CERVO_DOOR_OUT, "name": "Porta", "label": "Voltar à sala de prova",
+		"on_complete": Callable(self, "_leave_bridge")})
+
+
+func _enter_bridge(player_id: String, _target_id: String) -> void:
+	_session.move_player_to_room(player_id, ROOM, GameConst.CERVO_SPAWN)
+
+
+func _leave_bridge(player_id: String, _target_id: String) -> void:
+	_session.move_player_to_room(player_id, PROOF_ROOM, GameConst.CERVO_PROOF_RETURN)
+
+
+# --- Travessia e início da arena ---
+
+func _check_crossing(players: Dictionary) -> void:
+	if _crossed:
+		return
+	var people: Array = []
+	for pid in _sorted_keys(players):
+		var player: SessionPlayer = players[pid]
+		if player.room_id == ROOM:
+			people.append(player.sim.position)
+	var method := CervoBridge.method(people, _proof.echo_positions())
+	if method == "":
+		return
+	_crossed = true
+	_missions.push_event({"type": MissionIds.EV_BRIDGE_CROSSED, "method": method})
+
+
+## A arena começa quando a travessia aconteceu e alguém (pessoa) já está do outro lado.
+func _engage_if_ready() -> void:
+	if _engaged or not _crossed:
+		return
+	for pid in _member_ids():
+		if world.get_combatant(pid).position.z >= GameConst.CERVO_BRIDGE_FAR_Z:
+			_engage()
+			return
+
+
+func _engage() -> void:
+	_engaged = true
+	_participants = maxi(_session.players.size(), 1)
+	_ai = _new_ai()
+	_add_boss()
+	_missions.set_boss_active(true)
+	_broadcast_boss_state()
+
+
+func _new_ai() -> AiCervoDaMare:
+	return AiCervoDaMare.new(_participants, _session.match_seed, GameConst.CERVO_BOSS_START, GameConst.CERVO_PLATE_POS)
+
+
+func _add_boss() -> void:
+	world.remove_combatant(BOSS_ID)
+	var c := CombatantState.make_enemy(BOSS_ID, float(_ai.hp_max), 0.0, _ai.defense,
+		CombatantState.SIZE_BOSS, _ai.position)
+	world.add_combatant(c)
+	_boss_hp_seen = c.hp
+
+
+## Reinício da arena (segunda chance ou derrota): Cervo de volta com os PV de início.
+func _reset_boss() -> void:
+	if not _engaged:
+		return
+	_ai = _new_ai()
+	_add_boss()
+	_broadcast_boss_state()
+
+
+# --- Passo do Cervo ---
+
+## Dano dos personagens (feito no CombatWorld) vira dano na IA. A IA é a autoridade dos PV.
+func _sync_boss_hp() -> void:
+	if _ai == null or _ai.is_defeated():
+		return
+	var c := world.get_combatant(BOSS_ID)
+	if c == null:
+		return
+	var lost := int(round(_boss_hp_seen - c.hp))
+	if lost > 0:
+		_dispatch_ai(_ai.take_damage(lost, ""))
+	c = world.get_combatant(BOSS_ID)
+	if c != null and _ai != null:
+		c.hp = float(_ai.hp)
+		_boss_hp_seen = c.hp
+
+
+func _step_boss(dt: float) -> void:
+	if _ai == null or _ai.is_defeated():
+		return
+	_dispatch_ai(_ai.step(dt, _targets(), _proof.echo_positions()))
+	var c := world.get_combatant(BOSS_ID)
+	if c != null and _ai != null:
+		c.position = _ai.position
+	_moved_timer -= dt
+	if _moved_timer <= 0.0 and _ai != null:
+		_moved_timer = GameConst.CERVO_POSITION_SNAP
+		_session.broadcast_event(EV_MOVED, {"boss_id": BOSS_ID, "pos": _ai.position, "facing": _ai.facing,
+			"state": AiCervoDaMare.State.keys()[_ai.state].to_lower()})
+
+
+func _targets() -> Array:
+	var out: Array = []
+	for c in world.players():
+		out.append({"id": c.id, "pos": c.position, "alive": c.is_alive(), "defense": c.defense})
+	return out
+
+
+func _dispatch_ai(events: Array[Dictionary]) -> void:
+	for e in events:
+		match str(e["type"]):
+			"warning":
+				_warnings[e["id"]] = true
+				_session.broadcast_event("danger_warning", {"warning_id": e["id"], "kind": e["kind"],
+					"area": e["area"], "duration": e["duration"]})
+			"warning_cleared":
+				_warnings.erase(e["id"])
+				_session.broadcast_event("danger_cleared", {"warning_id": e["id"]})
+			"hit":
+				_boss_hit(e)
+			"phase_changed":
+				_broadcast_boss_state()
+			"stunned":
+				_session.broadcast_event("boss_stunned", {"boss_id": BOSS_ID, "duration": e["duration"]})
+			"liberation":
+				_on_liberated(e)
+	_update_alert()
+
+
+## O golpe chega ao CombatWorld com a base; a defesa do alvo entra lá (sem contar duas vezes).
+func _boss_hit(e: Dictionary) -> void:
+	var target := world.get_combatant(str(e["alvo"]))
+	if target == null:
+		return
+	world.apply_damage(str(e["alvo"]), float(e["base"]), 1.0, _ai.position, BOSS_ID,
+		{"kind": str(e["kind"])})
+
+
+func _on_liberated(e: Dictionary) -> void:
+	world.remove_combatant(BOSS_ID)
+	_missions.push_event({"type": MissionIds.EV_DEER_FREED})
+	_temple.free_guardian()
+	_missions.set_boss_active(false)
+	_session.broadcast_event(EV_LIBERATED, {"boss_id": BOSS_ID, "antlers": str(e["antlers"]),
+		"head_lowered": bool(e["head_lowered"])})
+
+
+func _broadcast_boss_state() -> void:
+	if _ai == null:
+		return
+	_session.broadcast_event("boss_state_changed", {"boss_id": BOSS_ID, "display_name": AiCervoDaMare.DISPLAY_NAME,
+		"hp": _ai.hp, "hp_max": _ai.hp_max, "phase": _ai.phase})
+
+
+func _update_alert() -> void:
+	var active := not _warnings.is_empty()
+	if active != _alert:
+		_alert = active
+		_session.broadcast_event("combat_alert", {"active": active})
+
+
+# --- Personagens na sala (espelha a sala de treino) ---
+
+func _sync_members(players: Dictionary) -> void:
+	for pid in players.keys():
+		var player: SessionPlayer = players[pid]
+		if player.room_id == ROOM and not _members.has(pid):
+			_add_member(pid, player)
+		elif player.room_id != ROOM and _members.has(pid):
+			_drop_member(pid)
+
+
+func _add_member(pid: String, player: SessionPlayer) -> void:
+	var c := CombatantState.make_player(pid, player.sim.position)
+	c.hp = player.sim.hp
+	c.mana = player.sim.mana
+	c.stamina = player.sim.stamina
+	world.add_combatant(c)
+	var affinity := CharacterAffinity.affinity_of(CharacterAffinity.for_player(_session, pid))
+	world.abilities.set_loadout(pid, CharacterAffinity.unlocked_for(affinity), CharacterAffinity.slots_for(affinity))
+	_members[pid] = true
+
+
+func _drop_member(pid: String) -> void:
+	world.remove_combatant(pid)
+	_members.erase(pid)
+
+
+func _member_ids() -> Array:
+	var ids := _members.keys()
+	ids.sort()
+	return ids
+
+
+func _sorted_keys(players: Dictionary) -> Array:
+	var ids := players.keys()
+	ids.sort()
+	return ids
+
+
+func _sync_in(pid: String, player: SessionPlayer) -> void:
+	var c := world.get_combatant(pid)
+	if not c.downed:
+		c.position = player.sim.position
+		c.facing = Vector3(sin(player.sim.yaw), 0.0, cos(player.sim.yaw))
+	world.set_guard(pid, player.sim.guarding)
+
+
+func _apply_intent(item: Dictionary) -> void:
+	var pid: String = item["player_id"]
+	if not _members.has(pid):
+		return
+	var intent: String = item["intent"]
+	if intent == "dodge":
+		var sim := _session.players[pid].sim as CharacterSim
+		world.try_dodge(pid, Vector3(sim.dodge_dir.x, 0.0, sim.dodge_dir.y))
+	elif intent == "attack":
+		world.basic_attack(pid)
+	elif intent.begins_with(TrainingSystem.CAST_INTENT_PREFIX):
+		var slot := intent.trim_prefix(TrainingSystem.CAST_INTENT_PREFIX).to_upper()
+		var c := world.get_combatant(pid)
+		var aim: Vector3 = item.get("aim", Vector3.ZERO)
+		var dir := aim - c.position
+		world.abilities.cast_slot(pid, slot, {"dir": Vector3(dir.x, 0.0, dir.z)})
+
+
+func _sync_out(pid: String, player: SessionPlayer) -> void:
+	var c := world.get_combatant(pid)
+	player.sim.hp = c.hp
+	player.sim.mana = c.mana
+	player.sim.stamina = c.stamina
+	if c.downed:
+		_session.reposition_player(pid, c.position, player.sim.yaw)
+
+
+# --- Eventos do combate ---
+
+func _dispatch(events: Array[Dictionary]) -> void:
+	for e in events:
+		match str(e["type"]):
+			"damage":
+				_damage_event(e)
+			"downed":
+				_session.broadcast_event("player_downed", {"player_id": e["id"], "seconds_left": e["seconds_left"]})
+			"revived":
+				_session.broadcast_event("player_revived", {"player_id": e["id"]})
+			"dodged":
+				_session.broadcast_event("combat_result", {"result": "dodged", "target_id": e["target"],
+					"source_id": e["source"]})
+			"room_retry":
+				_on_room_retry()
+			"defeat":
+				_on_arena_defeat(str(e.get("reason", "")))
+
+
+func _damage_event(e: Dictionary) -> void:
+	var result := "guarded" if bool(e.get("guarded", false)) else "hit"
+	_session.broadcast_event("combat_result", {"result": result, "target_id": e["target"], "source_id": e["source"]})
+	var target := world.get_combatant(str(e["target"]))
+	if target != null and target.team == CombatantState.TEAM_PLAYER and int(e["amount"]) > 0:
+		_session.broadcast_event("player_damaged", {"player_id": e["target"], "amount": e["amount"],
+			"source_id": e["source"]})
+
+
+## Segunda chance: sala e Cervo voltam ao começo, personagens na entrada da ponte, relógio segue.
+func _on_room_retry() -> void:
+	_reset_boss()
+	for pid in _member_ids():
+		_session.reposition_player(pid, GameConst.CERVO_SPAWN, 0.0)
+	_session.broadcast_event(EV_RETRY, {"clock_continues": true})
+
+
+## Derrota de vez: volta todos à sala de prova e reabre a arena para uma nova tentativa.
+func _on_arena_defeat(reason: String) -> void:
+	for pid in _member_ids():
+		_session.move_player_to_room(pid, PROOF_ROOM, GameConst.CERVO_PROOF_RETURN)
+	world.state = CombatWorld.STATE_PLAYING
+	world.second_chances_left = CombatWorld.SECOND_CHANCES
+	_reset_boss()
+	_session.broadcast_event(EV_DEFEAT, {"reason": reason})

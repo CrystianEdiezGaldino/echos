@@ -64,12 +64,12 @@ func test_ability_from_server_reaches_client_bus_through_network() -> void:
 			rig.server.session.reposition_player(pid, NEAR_DUMMY, FACING_MINUS_X)
 			s["placed"] = true
 		if s["placed"] and not s["cast"]:
-			ari.queue_intent("ability_q")
+			ari.queue_intent("ability_q")  # Aria (Vendaval): Q = vendaval_lamina, pela afinidade do treino
 			s["cast"] = true
-		return (seen["used"] as Array).has("mare_arco") and (seen["impact"] as Array).has("mare_arco")
+		return (seen["used"] as Array).has("vendaval_lamina") and (seen["impact"] as Array).has("vendaval_lamina")
 	await rig.run(TIMEOUT_SECONDS, drive)
-	check((seen["used"] as Array).has("mare_arco"), "técnica Q chega ao cliente como ability_used")
-	check((seen["impact"] as Array).has("mare_arco"), "impacto da técnica chega ao cliente")
+	check((seen["used"] as Array).has("vendaval_lamina"), "técnica Q chega ao cliente como ability_used")
+	check((seen["impact"] as Array).has("vendaval_lamina"), "impacto da técnica chega ao cliente")
 	EventBus.ability_used.disconnect(on_used)
 	EventBus.ability_impact.disconnect(on_impact)
 	bridge.queue_free()

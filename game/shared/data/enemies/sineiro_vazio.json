@@ -1,0 +1,15 @@
+{
+  "id": "sineiro_vazio",
+  "nome": "Sineiro Vazio",
+  "pv": 140,
+  "defesa": 6,
+  "velocidade": 0.6,
+  "distancia_parada": 5.0,
+  "alcance_gatilho": 4.5,
+  "espera": 3.0,
+  "espera_variacao": 0.5,
+  "canalizacao": {"aviso": 3.0, "espera": 12.0, "quantidade": 2, "alcance": 9.0, "tipo_reforco": "eco_perdido"},
+  "golpes": {
+    "toque": {"forma": "circulo", "raio": 4.0, "dano": 25, "coeficiente": 1.0, "aviso": 1.8, "recuperacao": 1.0}
+  }
+}

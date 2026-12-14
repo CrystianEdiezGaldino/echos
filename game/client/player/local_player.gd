@@ -182,10 +182,12 @@ func _on_room_changed(room_id: String) -> void:
 	prediction.sim.bounds = room_bounds(room_id)
 
 
-## Limites (xz) de cada sala, como o servidor define em session.gd, training_system.gd e temple_system.gd.
+## Limites (xz) de cada sala, como o servidor define em session.gd, training_system.gd, temple_system.gd e cervo_system.gd.
 static func room_bounds(room_id: String) -> Rect2:
 	if room_id == GameConst.TRAINING_ROOM_ID:
 		return GameConst.TRAINING_BOUNDS
 	if room_id == GameConst.TEMPLE_ROOM_ID:
 		return GameConst.TEMPLE_BOUNDS
+	if room_id == GameConst.CERVO_ROOM_ID:
+		return GameConst.CERVO_BOUNDS
 	return Rect2(-GameConst.PROOF_ROOM_SIZE * 0.5, GameConst.PROOF_ROOM_SIZE)

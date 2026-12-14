@@ -148,3 +148,20 @@ const TEMPLE_DOOR_OUT_ID := "temple_door_out"
 const TEMPLE_BELL_LOCKED_TEXT := "Sino trancado: o Cervo ainda não foi libertado."
 const TEMPLE_ALTAR_WAIT_TEXT := "O altar só acende depois de iniciar a expedição."
 const TEMPLE_NOTICE_SECONDS := 3.0         # s de legenda para avisos do templo
+
+# --- Capítulo ---
+const CERVO_ROOM_ID := "cervo_room"
+const CERVO_BOUNDS := Rect2(-8.0, 8.0, 16.0, 32.0)          # x -8..8, z 8..40 (ponte e arena, ao sul da sala de prova)
+const CERVO_BRIDGE_HALF_WIDTH := 2.0                         # m, meia largura da ponte (x -2..2)
+const CERVO_BRIDGE_FAR_Z := 16.0                             # linha de chegada: cruzar é passar desta linha
+const CERVO_DOOR_IN_ID := "cervo_door_in"
+const CERVO_DOOR_OUT_ID := "cervo_door_out"
+const CERVO_DOOR_IN := Vector3(0.0, 0.0, 6.5)                # porta na sala de prova
+const CERVO_DOOR_OUT := Vector3(0.0, 0.0, 9.0)               # porta de volta, na ponte
+const CERVO_SPAWN := Vector3(0.0, 0.0, 10.5)                 # entrada na ponte (e reinício de sala)
+const CERVO_PROOF_RETURN := Vector3(0.0, 0.0, 5.5)           # volta à sala de prova
+const CERVO_BOSS_START := Vector3(0.0, 0.0, 30.0)            # onde o Cervo aguarda na arena
+const CERVO_PLATE_POS := Vector3(-5.0, 0.0, 24.0)            # placa lateral da arena (eco ou pessoa interrompe o anel)
+const CERVO_POSITION_SNAP := 0.1                             # s entre envios da posição do Cervo
+const BELL_LATE_TEXT := "O tempo acabou antes do toque. O sino fica mudo."
+const BELL_NOT_STARTED_TEXT := "O sino só responde depois de iniciar a expedição."

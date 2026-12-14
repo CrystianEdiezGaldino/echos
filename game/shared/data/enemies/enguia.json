@@ -1,0 +1,14 @@
+{
+  "id": "enguia",
+  "nome": "Enguia",
+  "pv": 150,
+  "defesa": 8,
+  "velocidade": 2.0,
+  "distancia_parada": 1.5,
+  "alcance_gatilho": 9.0,
+  "espera": 2.0,
+  "espera_variacao": 0.6,
+  "golpes": {
+    "investida": {"forma": "linha", "comprimento": 9.0, "largura": 1.6, "dano": 28, "coeficiente": 1.0, "aviso": 1.0, "recuperacao": 1.2}
+  }
+}

@@ -75,3 +75,10 @@ signal item_collected(item_id: String, character_id: String, run_id: String)
 # --- Diálogo ---
 signal dialogue_line_meta(meta: Dictionary)  # logo antes de dialogue_line: speaker_id, speaker_kind ("npc"|"mob"), expression, portrait, choices
 signal dialogue_choice_picked(index: int)  # caixa → roteiro: índice entre as escolhas visíveis da fala atual
+
+# --- Capítulo ---
+signal boss_moved(boss_id: String, pos: Vector3, facing: Vector3, state: String)  # posição do Cervo na arena (servidor)
+signal cervo_liberated(boss_id: String, antlers: String, head_lowered: bool)  # zero PV: galhadas azuis, cabeça baixa
+signal arena_retry(clock_continues: bool)  # segunda chance: sala e Cervo recomeçam, relógio segue
+signal arena_defeated(reason: String)  # derrota de vez: volta à sala de prova
+signal character_affinity_changed(character_id: String, affinity: String)  # afinidade do personagem do jogador (ao entrar)

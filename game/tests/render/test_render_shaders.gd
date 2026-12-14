@@ -8,7 +8,7 @@ const UNIFORMS := {
 	"watercolor_surface.gdshader": ["base_color", "albedo_tex", "shadow1_color", "shadow2_color", "pigment_edge", "dissolve"],
 	"watercolor_terrain.gdshader": ["albedo_height_a", "normal_rough_a", "uv_scale_a", "albedo_height_b",
 			"normal_rough_b", "uv_scale_b", "mix_amount", "normal_strength", "roughness_target"],
-	"watercolor_post.gdshader": ["paper_grain", "sepia_outline", "flash_limit", "contrast_boost", "grain_strength"],
+	"watercolor_post.gdshader": ["paper_grain", "sepia_outline", "flash_limit", "contrast_boost", "grain_strength", "color_edge_threshold", "wash_strength"],
 	"fx_eco_trilha.gdshader": ["ribbon", "reveal_m", "alpha_scale", "base_color"],
 	"fx_perigo_faixa.gdshader": ["shape_mode", "progress", "cone_half_angle", "base_color", "hatch_per_m"],
 	"fx_perigo_anel.gdshader": ["inner_radius", "outer_radius", "progress", "dissolve", "safe_color"],
@@ -84,7 +84,9 @@ func test_ari_materials_carry_texture_and_hair_tint() -> void:
 
 func test_terrain_uv_scales_follow_manifest() -> void:
 	var scales := RenderMaterials.terrain_uv_scales()
-	check_eq(scales.size(), 8, "oito materiais no manifesto")
+	check_eq(scales.size(), 9, "nove materiais no manifesto")
+	check(scales.has("tidal_mud"), "manifesto tem tidal_mud")
+	check_near(float(scales.get("tidal_mud", -1.0)), 0.1, 0.0001, "uv do lodo")
 	var floor_mat := load(SHADER_DIR + "materials/harbor_floor.tres") as ShaderMaterial
 	check_near(float(floor_mat.get_shader_parameter("uv_scale_a")), scales["harbor_cobble"], 0.0001, "uv cobble")
 	check_near(float(floor_mat.get_shader_parameter("uv_scale_b")), scales["harbor_mosaic"], 0.0001, "uv mosaico")

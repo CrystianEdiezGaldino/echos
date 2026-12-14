@@ -50,6 +50,15 @@ func on_player_joined(player_id: String) -> void:
 		_progression.create_character(player_id, player_id, player_id)
 	_last_states[player_id] = _run.tracker(player_id).states()
 	_send_context(player_id)
+	_send_affinity(player_id)
+
+
+## Afinidade do personagem (pelo retrato da sessão): a barra de técnicas e o treino a usam.
+func _send_affinity(player_id: String) -> void:
+	var character := CharacterAffinity.character_for_portrait(str(_session.ack_for(player_id).get("portrait", "")))
+	var affinity := CharacterAffinity.affinity_of(character)
+	_session.send_event(player_id, "character_affinity", {"character_id": character,
+		"name": CharacterAffinity.name_of(character), "affinity": affinity})
 
 
 func push_event(event: Dictionary) -> void:

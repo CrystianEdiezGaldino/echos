@@ -24,7 +24,7 @@ func open(tree: SceneTree, match_seed: int, progression: ProgressionService = nu
 	var err := server.start(0, "127.0.0.1", match_seed)
 	if err == OK:
 		system = MatchAssembler.install_proof_room(server.session)
-		chapter = MatchAssembler.install_chapter(server.session, progression)
+		chapter = MatchAssembler.install_chapter(server.session, progression, system)
 	return err
 
 

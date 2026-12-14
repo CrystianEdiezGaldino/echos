@@ -14,6 +14,7 @@ const GATE_MARKER := "GateMarker"
 const PLATE_ID := GameConst.PROOF_PLATE_ID
 const GATE_ID := GameConst.PROOF_GATE_ID
 const INTENT_ECHO := "echo"
+const REJECT_OUT_OF_ROOM := "fora_da_sala"
 const FALLBACK_PLATE := Vector3(-6.0, 0.0, 0.0)
 const FALLBACK_GATE := Vector3(6.0, 0.0, 0.0)
 
@@ -67,6 +68,14 @@ func echo_charges(player_id: String) -> int:
 	return _echo.get_charges(player_id)
 
 
+## Posições dos ecos ativos agora. A ponte e a arena (CervoSystem) leem daqui para a travessia e a placa lateral.
+func echo_positions() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for item in _echo.get_active_echo_positions():
+		out.append(item["position"])
+	return out
+
+
 func on_player_joined(player_id: String) -> void:
 	_echo.add_player(player_id)
 	_dispatch(_objectives.describe(), player_id)
@@ -83,7 +92,7 @@ func step(dt: float, ctx: Dictionary) -> void:
 	var players: Dictionary = ctx["players"]
 	var positions: Dictionary = ctx["positions"]
 	_record_samples(tick, players)
-	_handle_echo_intents(tick, ctx["intents"])
+	_handle_echo_intents(tick, ctx["intents"], players)
 	for event in _echo.step(dt):
 		_broadcast_echo_removed(event)
 	var people := _people_in_room(players, positions)
@@ -109,18 +118,29 @@ func is_free_position(pos: Vector3) -> bool:
 func _record_samples(tick: int, players: Dictionary) -> void:
 	for player_id in _sorted_keys(players):
 		var player: SessionPlayer = players[player_id]
-		if player.room_id != ROOM_ID:
+		if not _echo_room(player.room_id):
 			continue
 		var pos := player.sim.position
-		var plate_id := PLATE_ID if _room.plate.contains(pos) else ""
+		var plate_id := PLATE_ID if _room.plate.contains(pos) and player.room_id == ROOM_ID else ""
 		_echo.record(player_id, tick, pos, player.sim.yaw, plate_id)
 
 
-func _handle_echo_intents(tick: int, intents: Array) -> void:
+## A trajetória grava na sala de prova e na ponte: o eco atravessa a ponte junto com o dono.
+static func _echo_room(room_id: String) -> bool:
+	return room_id == ROOM_ID or room_id == GameConst.CERVO_ROOM_ID
+
+
+func _handle_echo_intents(tick: int, intents: Array, players: Dictionary) -> void:
 	for item in intents:
 		if str(item.get("intent", "")) != INTENT_ECHO:
 			continue
 		var owner_id: String = item["player_id"]
+		var owner: SessionPlayer = players.get(owner_id)
+		if owner == null:
+			continue
+		if owner.room_id != ROOM_ID:
+			_session.send_event(owner_id, "echo_result", {"result": REJECT_OUT_OF_ROOM})
+			continue
 		var result := _echo.activate(owner_id, tick, Callable(self, "is_free_position"))
 		var outcome: String = result["result"]
 		if outcome == "confirmed":

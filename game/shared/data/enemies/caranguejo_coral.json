@@ -1,0 +1,15 @@
+{
+  "id": "caranguejo_coral",
+  "nome": "Caranguejo Coral",
+  "pv": 160,
+  "defesa": 18,
+  "velocidade": 1.4,
+  "distancia_parada": 2.0,
+  "alcance_gatilho": 3.5,
+  "espera": 2.5,
+  "espera_variacao": 0.5,
+  "protecao": {"fator_com_menor_vivo": 0.5},
+  "golpes": {
+    "pinca": {"forma": "cone", "raio": 3.0, "abertura_graus": 90, "dano": 32, "coeficiente": 1.0, "aviso": 1.2, "recuperacao": 1.1}
+  }
+}

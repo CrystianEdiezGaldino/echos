@@ -1,0 +1,14 @@
+{
+  "id": "agua_viva",
+  "nome": "Água-viva",
+  "pv": 120,
+  "defesa": 0,
+  "velocidade": 1.2,
+  "distancia_parada": 2.5,
+  "alcance_gatilho": 4.0,
+  "espera": 2.5,
+  "espera_variacao": 0.5,
+  "golpes": {
+    "pulso": {"forma": "circulo", "raio": 3.0, "dano": 25, "coeficiente": 1.0, "aviso": 1.5, "recuperacao": 1.0}
+  }
+}

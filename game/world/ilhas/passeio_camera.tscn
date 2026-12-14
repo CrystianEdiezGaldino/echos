@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://world/ilhas/passeio_camera.gd" id="1_s"]
+[ext_resource type="PackedScene" path="res://world/ilhas/arquipelago.tscn" id="2_a"]
+
+[node name="Passeio" type="Node3D"]
+script = ExtResource("1_s")
+
+[node name="Arquipelago" parent="." instance=ExtResource("2_a")]
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, 22)
+fov = 40.0

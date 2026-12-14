@@ -12,8 +12,6 @@ const REVIVE_PREFIX := "revive:"
 const PROOF_ROOM_ID := GameConst.PROOF_ROOM_ID
 const FIRST_WAVE_DELAY := 2.0
 const CAST_INTENT_PREFIX := "ability_"
-const TRAINING_UNLOCKED: Array = ["mare_arco", "brasa_faisca", "vendaval_salto", "mare_cupula"]
-const TRAINING_SLOTS: Dictionary = {"Q": "mare_arco", "R": "brasa_faisca", "F": "vendaval_salto", "C": "mare_cupula"}
 
 var world := CombatWorld.new()
 var _session: NetSession
@@ -93,7 +91,8 @@ func _add_member(pid: String, player: SessionPlayer) -> void:
 	c.mana = player.sim.mana
 	c.stamina = player.sim.stamina
 	world.add_combatant(c)
-	world.abilities.set_loadout(pid, TRAINING_UNLOCKED, TRAINING_SLOTS)
+	var affinity := CharacterAffinity.affinity_of(CharacterAffinity.for_player(_session, pid))
+	world.abilities.set_loadout(pid, CharacterAffinity.unlocked_for(affinity), CharacterAffinity.slots_for(affinity))
 	_members[pid] = true
 	_send_dummy_state(pid, true)
 
@@ -188,7 +187,27 @@ func _dispatch(events: Array[Dictionary]) -> void:
 					"source_id": e["source"]})
 			"wave_finished":
 				_wave_timer = GameConst.TRAINING_WAVE_RESTART
+			"room_retry":
+				_retry_room()
+			"defeat":
+				_end_attempt()
 	_update_alert()
+
+
+## Segunda chance compartilhada (solo ou grupo caído): a sala recomeça na entrada, relógio segue.
+func _retry_room() -> void:
+	for pid in _member_ids():
+		_session.reposition_player(pid, GameConst.TRAINING_SPAWN, 0.0)
+	_session.broadcast_event("room_retry", {"clock_continues": true})
+
+
+## Derrota de vez: volta à sala de prova e reabre o treino para a próxima tentativa.
+func _end_attempt() -> void:
+	for pid in _member_ids():
+		_session.move_player_to_room(pid, PROOF_ROOM_ID, GameConst.PROOF_SPAWN_BACK)
+	world.state = CombatWorld.STATE_PLAYING
+	world.second_chances_left = CombatWorld.SECOND_CHANCES
+	_session.broadcast_event("arena_defeat", {"reason": "treino"})
 
 
 func _damage_event(e: Dictionary) -> void:

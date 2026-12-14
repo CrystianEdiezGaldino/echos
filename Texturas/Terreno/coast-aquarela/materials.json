@@ -1,0 +1,48 @@
+{
+  "set": "coast",
+  "style": "watercolor",
+  "size": 1024,
+  "seed": "echoes-of-fate",
+  "packing": {
+    "albedo_height": "RGB albedo, A height",
+    "normal_roughness": "RGB OpenGL normal, A roughness"
+  },
+  "materials": [
+    {
+      "name": "harbor_cobble",
+      "uvScale": 0.2
+    },
+    {
+      "name": "harbor_mosaic",
+      "uvScale": 0.2
+    },
+    {
+      "name": "temple_flagstone",
+      "uvScale": 0.14
+    },
+    {
+      "name": "shell_sand",
+      "uvScale": 0.12
+    },
+    {
+      "name": "salt_cliff",
+      "uvScale": 0.07
+    },
+    {
+      "name": "coast_grass",
+      "uvScale": 0.12
+    },
+    {
+      "name": "path_dirt",
+      "uvScale": 0.12
+    },
+    {
+      "name": "pier_planks",
+      "uvScale": 0.25
+    },
+    {
+      "name": "tidal_mud",
+      "uvScale": 0.1
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "musgo_vivo",
+  "nome": "Musgo Vivo",
+  "pv": 90,
+  "defesa": 0,
+  "velocidade": 0.8,
+  "distancia_parada": 2.0,
+  "alcance_gatilho": 3.0,
+  "espera": 2.0,
+  "espera_variacao": 0.5,
+  "canalizacao": {"aviso": 2.0, "cura": 40, "alcance_aliado": 12.0},
+  "golpes": {
+    "esporos": {"forma": "cone", "raio": 3.5, "abertura_graus": 90, "dano": 15, "coeficiente": 1.0, "aviso": 1.0, "recuperacao": 0.8}
+  }
+}

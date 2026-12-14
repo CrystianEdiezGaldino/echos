@@ -1,0 +1,14 @@
+{
+  "id": "eco_perdido",
+  "nome": "Eco Perdido",
+  "pv": 110,
+  "defesa": 0,
+  "velocidade": 0.0,
+  "distancia_parada": 1.0,
+  "alcance_gatilho": 8.0,
+  "espera": 2.2,
+  "espera_variacao": 0.4,
+  "golpes": {
+    "repeticao": {"forma": "linha", "comprimento": 8.0, "largura": 2.0, "dano": 22, "coeficiente": 1.0, "aviso": 1.0, "recuperacao": 1.0}
+  }
+}

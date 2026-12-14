@@ -106,7 +106,7 @@ Revisão de UX/UI de 13/12/2026, com capturas em `Interface/previas/revisao-ux`:
   - medalhas com estado escrito;
   - painel do prêmio do patamar.
 - **Ainda aberto:**
-  - a aparência e a afinidade de Aria (Vendaval), Bram (Maré) e Íris (Brasa) foram inventadas e esperam o criador;
+  - a aparência e a afinidade de Aria (Vendaval), Bram (Maré) e Íris (Brasa) foram aprovadas pelo criador (capítulo 03);
   - os estilos da loja não seguem o alto contraste;
   - a 150% a barra do chefe fica estreita.
 

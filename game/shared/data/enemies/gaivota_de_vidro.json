@@ -1,0 +1,14 @@
+{
+  "id": "gaivota_de_vidro",
+  "nome": "Gaivota de Vidro",
+  "pv": 130,
+  "defesa": 5,
+  "velocidade": 2.5,
+  "distancia_parada": 4.0,
+  "alcance_gatilho": 10.0,
+  "espera": 3.0,
+  "espera_variacao": 1.0,
+  "golpes": {
+    "mergulho": {"forma": "circulo", "raio": 2.5, "dano": 40, "coeficiente": 1.0, "aviso": 2.0, "recuperacao": 1.5}
+  }
+}

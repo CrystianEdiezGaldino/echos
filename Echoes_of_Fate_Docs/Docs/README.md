@@ -2,7 +2,9 @@
 
 **Revisão visual 0.3** — [Referências e limites técnicos](07-Arte.md) · [Traje inicial e variantes](03-Personagens.md). A roupa simplificada vale para todas as distâncias. O cabelo é modular.
 
-Versão 0.2 · 13/12/2026 · Proposta de pré-produção
+Versão 0.3 · 14/12/2026 · Proposta de pré-produção
+
+**Formato** — jogo de história solo, com começo, meio e fim, de 3 a 4 horas. O multiplayer é a DLC Ecos Compartilhados, vendida à parte. Para a história, leia os capítulos 13, 14 e 15.
 
 Comece pelo GDD. Para desenvolver a primeira cena, leia Combate, Arquitetura e Plano de produção. Para criar os primeiros modelos, use Personagens e Direção de arte. As imagens de referência ficam na raiz do projeto e estão vinculadas no capítulo 07.
 
@@ -10,7 +12,7 @@ Comece pelo GDD. Para desenvolver a primeira cena, leia Combate, Arquitetura e P
 
 **Câmera** — vista de cima, alta e na diagonal, com o chão ocupando a maior parte da tela. Em zonas marcadas do cenário ela desce para a altura de um RPG em terceira pessoa ou fica parada num quadro fixo, como numa escadaria que o personagem desce, e depois volta ao normal. Detalhes no capítulo 04.
 
-**Primeira entrega jogável** — atravessar uma grade sozinho com um eco ou em dupla com um amigo. O protótipo valida essa interação antes de produzir o porto completo.
+**Primeira entrega jogável** — atravessar uma grade sozinho com um eco. O protótipo valida essa interação antes de produzir o porto completo. A travessia em dupla fica para a DLC.
 
 ## Índice de trabalho
 
@@ -22,10 +24,31 @@ Comece pelo GDD. Para desenvolver a primeira cena, leia Combate, Arquitetura e P
 - [06 · Progressão e fabricação](06-Progressao.md)
 - [07 · Direção de arte • aquarela sobre volumes simples](07-Arte.md)
 - [08 · Interface, acessibilidade, VFX e áudio](08-Interface-Audio.md)
-- [09 · Multiplayer, grupos e convivência](09-Online.md)
-- [10 · Comercialização • jogo gratuito](10-Loja.md)
+- [09 · DLC Ecos Compartilhados • multiplayer, grupos e convivência](09-Online.md)
+- [10 · Comercialização • jogo base e DLC](10-Loja.md)
 - [11 · Arquitetura proposta • Godot 4 e serviços online](11-Arquitetura.md)
 - [12 · Plano de produção e critérios de aprovação](12-Producao.md)
+- [13 · História • Três Toques ao Amanhecer](13-Historia.md)
+- [14 · Roteiro da campanha • capítulo a capítulo](14-Roteiro.md)
+- [15 · Diálogos e narração](15-Dialogos-Narracao.md)
+
+## O que mudou na versão 0.3
+
+O jogo passou a ser uma campanha de história solo de 3 a 4 horas, e o multiplayer virou DLC. O registro da mudança está no fim do capítulo 12. As mudanças que a história pede do código estão no fim do capítulo 14.
+
+| Capítulo | Mudança |
+|---|---|
+| 01 | Visão, formato solo, duração por ato, modos e público |
+| 02 | Os três capítulos viram os três atos. Continuidade online marcada como DLC |
+| 03 | Aria, Bram e Íris como protagonistas. Arcos de Iara, Nilo, Tain e Sálvia. Novos: Anil, Alba e Guardião do Eclipse |
+| 05 | Rota da campanha e da DLC separadas. Garça vira chefe obrigatória. Guardião do Eclipse proposto. Famílias por capítulo |
+| 06 | Progressão na campanha: XP por missão, segunda escola e despertar pela história |
+| 09 | O online passa a ser a DLC: o que entra nela e o que o jogo base deixa pronto |
+| 10 | Jogo base pago, DLC à parte, demonstração do Ato I e regras para a loja não tocar na história |
+| 12 | Marcos por ato, DLC como D1, testes T15 a T20 e registro de mudanças |
+| 13 | Novo: história, personagens, atos e finais |
+| 14 | Novo: roteiro por capítulo, missões novas, durações e mudanças no jogo |
+| 15 | Novo: vozes, narrador, falas-chave e exemplo de cena em JSON |
 
 ## O que mudou na versão 0.2
 

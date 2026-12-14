@@ -17,9 +17,14 @@ static func install_proof_room(session: NetSession) -> ProofRoomSystem:
 	return system
 
 
-## Capítulo 1 jogável: treino (porta na sala de prova), missões (Iara) e a gravação da placa (M02).
-## Devolve {training, missions} para quem precisa consultar o estado (testes e relatórios).
-static func install_chapter(session: NetSession, progression: ProgressionService = null) -> Dictionary:
+## Capítulo 1 jogável: treino (porta na sala de prova), missões (Iara), a gravação da placa (M02),
+## o templo, a ponte e a arena do Cervo. `proof` é a sala de prova já instalada (o eco vem dela).
+## Devolve {training, missions, temple, cervo} para quem precisa consultar o estado (testes e relatórios).
+static func install_chapter(session: NetSession, progression: ProgressionService = null,
+		proof: ProofRoomSystem = null) -> Dictionary:
+	if proof == null:
+		push_error("MatchAssembler.install_chapter: falta a sala de prova (install_proof_room antes)")
+		return {}
 	var missions := MissionSystem.new(session, progression)
 	var training := TrainingSystem.new(session, missions)
 	session.register_system(training)
@@ -35,4 +40,7 @@ static func install_chapter(session: NetSession, progression: ProgressionService
 	session.register_system(temple)
 	session.player_joined.connect(temple.on_player_joined)
 	session.player_resumed.connect(temple.on_player_resumed)
-	return {"training": training, "missions": missions, "temple": temple}
+	var cervo := CervoSystem.new(session, missions, temple, proof)
+	session.register_system(cervo)
+	session.player_left.connect(cervo.on_player_left)
+	return {"training": training, "missions": missions, "temple": temple, "cervo": cervo}

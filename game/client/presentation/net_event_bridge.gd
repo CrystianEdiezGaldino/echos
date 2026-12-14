@@ -82,5 +82,17 @@ func on_event(kind: String, data: Dictionary) -> void:
 		"boss_state_changed":
 			EventBus.boss_state_changed.emit(str(data.get("boss_id", "")), str(data.get("display_name", "")),
 				int(data.get("hp", 0)), int(data.get("hp_max", 0)), int(data.get("phase", 0)))
+		"boss_moved":
+			EventBus.boss_moved.emit(str(data.get("boss_id", "")), data.get("pos", Vector3.ZERO),
+				data.get("facing", Vector3.ZERO), str(data.get("state", "")))
+		"cervo_liberated":
+			EventBus.cervo_liberated.emit(str(data.get("boss_id", "")), str(data.get("antlers", "")),
+				bool(data.get("head_lowered", false)))
+		"room_retry":
+			EventBus.arena_retry.emit(bool(data.get("clock_continues", false)))
+		"arena_defeat":
+			EventBus.arena_defeated.emit(str(data.get("reason", "")))
+		"character_affinity":
+			EventBus.character_affinity_changed.emit(str(data.get("character_id", "")), str(data.get("affinity", "")))
 		_:
 			pass

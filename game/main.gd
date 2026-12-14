@@ -8,6 +8,7 @@ extends Node3D
 ##         --demo-walk (o personagem anda sozinho em quadrado, para gravações do histórico)
 ##         --demo-echo (placa, 4 s parado, V, corrida até a grade: gravação do histórico)
 ##         --demo-templo (Iara, Iniciar expedição, M02 curto, três altares e sino trancado)
+##         --personagem=aria|bram|iris (solo: troca o primeiro retrato pelo personagem escolhido)
 
 const ROOM_SCENE := "res://world/rooms/proof_room.tscn"
 const ARI_SCENE := "res://art/models/ari/Ari.glb"
@@ -47,6 +48,7 @@ var _demo_echo := false
 func _ready() -> void:
 	InputSetup.ensure_actions()
 	var opts := parse_options(OS.get_cmdline_user_args())
+	CharacterAffinity.solo_character = str(opts["character"]) if opts["mode"] == "solo" else ""
 	_capture_path = opts["capture"]
 	_demo_walk = opts["demo_walk"]
 	_demo_echo = opts["demo_echo"]
@@ -84,6 +86,7 @@ static func parse_options(args: PackedStringArray) -> Dictionary:
 		"demo_training": false,
 		"demo_temple": false,
 		"reconnect": false,
+		"character": "",
 	}
 	for arg in args:
 		if arg == "--server":
@@ -112,6 +115,8 @@ static func parse_options(args: PackedStringArray) -> Dictionary:
 			opts["demo_temple"] = true
 		elif arg == "--demo-echo":
 			opts["demo_echo"] = true
+		elif arg.begins_with("--personagem="):
+			opts["character"] = arg.substr(13)
 	return opts
 
 
@@ -122,8 +127,8 @@ func _start_server(port: int, bind_address: String) -> void:
 	if err != OK:
 		push_error("Servidor não iniciou na porta %d" % port)
 		return
-	MatchAssembler.install_proof_room(_server.session)
-	_chapter = MatchAssembler.install_chapter(_server.session)
+	var proof := MatchAssembler.install_proof_room(_server.session)
+	_chapter = MatchAssembler.install_chapter(_server.session, null, proof)
 	print("Servidor ouvindo em %s:%d (versão %s)" % [bind_address, _server.bound_port, GameConst.PROTOCOL_VERSION])
 
 
@@ -237,6 +242,11 @@ func _build_chapter_presentation() -> void:
 	temple.vfx = _vfx
 	_temple = temple
 	add_child(temple)
+	add_child(CervoPresenter.new())
+	add_child(RewardSummaryBridge.new())
+	var affinity := AffinityPresenter.new()
+	affinity.hud = _hud
+	add_child(affinity)
 	if _demo_training:
 		_local.demo = DemoTrainingScript.new(_dialogue, _local, _presenter.plate_position(), _presenter.gate_position())
 	if _demo_temple:

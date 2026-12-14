@@ -42,3 +42,5 @@ Arquivos compartilhados — `shared/event_bus.gd` e `shared/game_const.gd`: só 
    - as fontes `_skillbar.ts` e `_tecnicas.ts` na forja.
 
    Mudanças no resto do HUD se ajustam em volta da barra. O teste `tests/ui/test_skillbar_lock.gd` falha se algo da barra mudar.
+9. **Foco no jogo solo; multiplayer pausado** (pedido do criador, 13/12/2026). Nenhuma frente cria recurso novo de multiplayer (grupo, chat, pings, latência, reconexão, telas de grupo). O que já existe continua funcionando e com testes passando, mas não cresce. Mecânicas novas são feitas e testadas para um jogador; onde o desenho pede parceiro, o eco cumpre o papel.
+10. **Testes só na cena de teste** (pedido do criador, 13/12/2026). Mecânicas, combate, diálogos e missões são demonstrados, testados e gravados na cena de teste padrão: chão simples, luz padrão, um cenário por mecânica. Nunca na cena de produção. A cena de produção (ilhas e terreno da forja) só recebe arte e é conferida com passeio de câmera, sem mecânica.

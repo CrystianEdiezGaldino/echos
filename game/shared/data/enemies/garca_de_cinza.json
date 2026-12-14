@@ -1,0 +1,17 @@
+{
+  "id": "garca_de_cinza",
+  "nome": "Garça de Cinza",
+  "pv": 4200,
+  "defesa": 15,
+  "velocidade": 3.0,
+  "distancia_parada": 4.0,
+  "alcance_gatilho": 12.0,
+  "espera": 2.0,
+  "espera_variacao": 0.5,
+  "escala_grupo": {"pv_por_participante_extra": 0.65},
+  "fumaca": {"limiar_pv": 0.5, "valvulas": 2, "alcance_valvula": 6.0, "segurar_valvula": 2.0},
+  "golpes": {
+    "leque": {"forma": "cone", "raio": 6.0, "abertura_graus": 70, "dano": 60, "coeficiente": 1.0, "aviso": 1.4, "recuperacao": 1.0},
+    "pouso": {"forma": "circulo", "raio": 3.0, "dano": 80, "coeficiente": 1.0, "aviso": 2.0, "recuperacao": 1.5}
+  }
+}

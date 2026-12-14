@@ -39,6 +39,10 @@
     {
       "name": "pier_planks",
       "uvScale": 0.25
+    },
+    {
+      "name": "tidal_mud",
+      "uvScale": 0.1
     }
   ]
 }

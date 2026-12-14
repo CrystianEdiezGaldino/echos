@@ -13,13 +13,16 @@ uniform float paper_grain : hint_range(0.0, 1.0) = 1.0;      // 0 desliga grão,
 uniform float sepia_outline : hint_range(0.0, 1.0) = 1.0;    // 0 desliga o contorno sépia (Settings.sepia_outline)
 uniform float flash_limit : hint_range(0.5, 1.0) = 1.0;      // teto de brilho; <1 com reduce_flashes
 uniform float contrast_boost : hint_range(0.0, 1.0) = 0.0;   // high_contrast: contorno mais forte, menos grão
-uniform float grain_strength : hint_range(0.0, 0.5) = 0.15;
+uniform float grain_strength : hint_range(0.0, 0.5) = 0.30;    // reforçado em 14/12/2026 (pedido do criador)
 uniform float vignette_strength : hint_range(0.0, 1.0) = 0.38;
-uniform float outline_px : hint_range(0.5, 3.0) = 1.0;       // espessura do traço em pixels a 1080p
-uniform float outline_strength : hint_range(0.0, 1.0) = 0.72;
+uniform float outline_px : hint_range(0.5, 3.0) = 1.35;      // espessura do traço em pixels a 1080p
+uniform float outline_strength : hint_range(0.0, 1.0) = 0.85;
 uniform float depth_threshold : hint_range(0.001, 0.2) = 0.045;
 uniform float normal_threshold : hint_range(0.05, 1.0) = 0.55;
-uniform float pigment_edge : hint_range(0.0, 1.0) = 0.22;    // escurecimento do pigmento nas bordas das aguadas
+uniform float pigment_edge : hint_range(0.0, 1.0) = 0.38;    // escurecimento do pigmento nas bordas das aguadas
+uniform float color_edge_threshold : hint_range(0.01, 0.5) = 0.09;  // troca de cor (material) que vira borda
+uniform float color_edge_weight : hint_range(0.0, 1.0) = 0.7;       // peso da borda de cor no contorno e no pigmento
+uniform float wash_strength : hint_range(0.0, 0.3) = 0.09;          // manchas largas de aguada (variação de tom)
 uniform float bleed_px : hint_range(0.0, 4.0) = 1.4;         // sangramento de cor
 uniform float quant_levels : hint_range(6.0, 64.0) = 22.0;   // patamares de cor
 uniform float quant_amount : hint_range(0.0, 1.0) = 0.45;
@@ -55,6 +58,19 @@ float edge_at(vec2 uv, vec2 r, mat4 inv_proj) {
 	return max(de, ne);
 }
 
+// Borda por troca de cor (materiais diferentes em superfície lisa, onde profundidade e normal não mudam).
+float color_edge(vec2 uv, vec2 r) {
+	float l0 = wc_luma(texture(screen_tex, uv).rgb);
+	vec3 c0 = texture(screen_tex, uv).rgb;
+	float diff = 0.0;
+	vec2 offs[4] = vec2[4](vec2(r.x, 0.0), vec2(-r.x, 0.0), vec2(0.0, r.y), vec2(0.0, -r.y));
+	for (int i = 0; i < 4; i++) {
+		vec3 c = texture(screen_tex, uv + offs[i]).rgb;
+		diff += abs(wc_luma(c) - l0) + 0.5 * length(c - c0);
+	}
+	return smoothstep(color_edge_threshold, color_edge_threshold * 2.5, diff * 0.25);
+}
+
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 1.0, 1.0);
 }
@@ -75,7 +91,12 @@ void fragment() {
 
 	// 2. pigmento nas bordas das aguadas (halo largo e suave de profundidade/normal)
 	float wide = edge_at(uv, px * 2.6 * res_scale, INV_PROJECTION_MATRIX);
+	wide = max(wide, color_edge(uv, px * 2.6 * res_scale) * color_edge_weight);
 	col = wc_pigment(col, wide * pigment_edge);
+
+	// 2b. aguada: manchas largas de pigmento mais ou menos carregado (nada de cor lisa)
+	float wash = wc_fbm(frag * 0.0045 + vec2(17.0, 3.0)) - 0.5;
+	col *= 1.0 + wash * 2.0 * wash_strength * paper_grain;
 
 	// 3. quantização em patamares, com o grão do papel quebrando os degraus
 	vec3 g = pow(max(col, vec3(0.0)), vec3(1.0 / 2.2));
@@ -86,7 +107,8 @@ void fragment() {
 	// 4. contorno sépia fino, interrompido por ruído, de espessura variável
 	if (sepia_outline > 0.001) {
 		float vary = mix(0.7, 1.35, wc_noise(frag * 0.021 + vec2(5.0, 2.0)));
-		float line = edge_at(uv, px * outline_px * vary * res_scale, INV_PROJECTION_MATRIX);
+		vec2 lr = px * outline_px * vary * res_scale;
+		float line = max(edge_at(uv, lr, INV_PROJECTION_MATRIX), color_edge(uv, lr) * color_edge_weight);
 		float gap = smoothstep(0.32, 0.5, wc_noise(frag * 0.04 + vec2(3.0, 7.0)));
 		float strength = clamp(outline_strength + contrast_boost * 0.28, 0.0, 1.0);
 		vec3 ink = pow(sepia_color.rgb, vec3(1.0 / 2.2));

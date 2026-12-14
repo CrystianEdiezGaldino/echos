@@ -157,7 +157,7 @@ func test_equal_shields_keep_the_larger() -> void:
 	c.add_shield("cupula", 140.0, 5.0)
 	check_eq(c.shield_total(), 140.0, "substitui pelo maior")
 	c.add_shield("outro", 10.0, 5.0)
-	check_eq(c.shield_total(), 150.0, "escudos diferentes somam")
+	check_eq(c.shield_total(), 140.0, "escudo menor de outra fonte não soma (vale o maior)")
 
 
 func test_shield_absorbs_before_hp() -> void:

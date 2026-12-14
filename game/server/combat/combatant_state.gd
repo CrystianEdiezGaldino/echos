@@ -110,11 +110,12 @@ func is_boss() -> bool:
 	return size_class == SIZE_BOSS
 
 
+## Escudos não se somam: vale o maior.
 func shield_total() -> float:
-	var total := 0.0
+	var best := 0.0
 	for s in shields:
-		total += float(s["amount"])
-	return total
+		best = maxf(best, float(s["amount"]))
+	return best
 
 
 # --- Vigor e mana ---
@@ -216,14 +217,19 @@ func heal(amount: float) -> float:
 	return hp - before
 
 
-## Escudos de mesma chave mantêm o maior valor (e a maior duração restante).
+## Escudos não se somam: há no máximo um escudo ativo, o maior. Mesma chave mantém o maior valor
+## e a maior duração restante; chave diferente só substitui se for maior, senão é ignorada.
 func add_shield(key: String, amount: float, seconds: float) -> void:
-	for s in shields:
-		if s["key"] == key:
-			s["amount"] = maxf(float(s["amount"]), amount)
-			s["left"] = maxf(float(s["left"]), seconds)
-			return
-	shields.append({"key": key, "amount": amount, "left": seconds})
+	if shields.is_empty():
+		shields.append({"key": key, "amount": amount, "left": seconds})
+		return
+	var current: Dictionary = shields[0]
+	if current["key"] == key:
+		current["amount"] = maxf(float(current["amount"]), amount)
+		current["left"] = maxf(float(current["left"]), seconds)
+		return
+	if amount > float(current["amount"]):
+		shields[0] = {"key": key, "amount": amount, "left": seconds}
 
 
 func _absorb(amount: int) -> int:

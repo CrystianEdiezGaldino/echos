@@ -1,0 +1,15 @@
+{
+  "id": "caramujo",
+  "nome": "Caramujo",
+  "pv": 170,
+  "defesa": 12,
+  "velocidade": 0.8,
+  "distancia_parada": 2.0,
+  "alcance_gatilho": 3.0,
+  "espera": 2.5,
+  "espera_variacao": 0.5,
+  "trilha": {"intervalo": 5.0, "duracao": 6.0, "raio": 1.6, "lentidao": 0.5},
+  "golpes": {
+    "mordida": {"forma": "cone", "raio": 2.5, "abertura_graus": 100, "dano": 20, "coeficiente": 1.0, "aviso": 1.1, "recuperacao": 1.0}
+  }
+}
