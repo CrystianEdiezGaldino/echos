@@ -9,6 +9,11 @@ const MANIFEST_FILE := "manifesto.json"
 const GROUND_TAG := "visto de cima"   # tipo no manifesto dos efeitos deitados no chão
 const PROJECTILE_TAG := "proj"        # tipo no manifesto dos projéteis (billboard, aponta para +X)
 const FAMILIES := ["mare", "brasa", "vendaval"]
+## Derivados do catálogo: nome -> base (efeito do manifesto), cor do tingimento, escala e altura (m acima do pé).
+## "estado-fortalecido" é o brilho quente subindo (chamas de estado-queimando em dourado, maiores).
+const TINTED := {
+	"estado-fortalecido": {"base": "estado-queimando", "cor": "#FFC85C", "escala": 1.6},
+}
 
 const FASE_LANCAR := "lancar"
 const FASE_IMPACTO := "impacto"
@@ -28,6 +33,7 @@ const CENTER_PIVOT := Vector2(0.5, 0.5)
 
 
 ## Nome -> entrada, na ordem do manifesto. Vazio (com push_error) se o manifesto não carregar.
+## Depois do manifesto entram os derivados (TINTED): mesmo flipbook, outra cor e escala.
 static func load_entries() -> Dictionary:
 	var entries := {}
 	var listed: Array = _read_json(DIR + MANIFEST_FILE).get("efeitos", [])
@@ -38,7 +44,23 @@ static func load_entries() -> Dictionary:
 		var entry := _entry_from(raw)
 		if not entry.is_empty():
 			entries[entry["nome"]] = entry
+	for nome in TINTED:
+		_add_tinted(entries, nome, TINTED[nome])
 	return entries
+
+
+## Efeito derivado: a textura de outro efeito, tingida e com escala própria. Sem base no catálogo, avisa e pula.
+static func _add_tinted(entries: Dictionary, nome: String, spec: Dictionary) -> void:
+	var base_name := str(spec.get("base", ""))
+	if not entries.has(base_name):
+		push_error("RenderVfxCatalog: derivado '%s' sem o efeito base '%s'" % [nome, base_name])
+		return
+	var entry: Dictionary = entries[base_name].duplicate()
+	entry["nome"] = nome
+	entry["cor"] = Color(str(spec.get("cor", "#FFFFFF")))
+	entry["escala_m"] = float(entry["escala_m"]) * float(spec.get("escala", 1.0))
+	entry["altura"] = float(spec.get("altura", entry.get("altura", 0.0)))
+	entries[nome] = entry
 
 
 ## Nome do efeito para uma técnica e fase. Ex.: ("mare_arco", "lancar") -> "mare-arco".
@@ -91,6 +113,7 @@ static func _entry_from(raw: Variant) -> Dictionary:
 		"duracao": float(raw.get("duracao_s", 0.0)),
 		"pivo": _vec2(raw.get("pivo", [CENTER_PIVOT.x, CENTER_PIVOT.y]), CENTER_PIVOT),
 		"escala_m": float(raw.get("escala_effekseer_m", 1.0)),
+		"altura": float(raw.get("altura_m", 0.0)),
 		"chao": tipo.contains(GROUND_TAG),
 		"projetil": tipo.contains(PROJECTILE_TAG),
 	}

@@ -101,6 +101,8 @@ func _update_run_flags(type: String) -> void:
 			flags["expired"] = true
 			flags["ended"] = true
 			outcome = OUTCOME_EXPIRED
+			for char_id in _trackers:
+				(_trackers[char_id] as MissionTracker).mark_failed()
 	if bool(flags["crossed"]) and bool(flags["deer_freed"]):
 		flags["bell_unlocked"] = true
 

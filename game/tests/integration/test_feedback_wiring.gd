@@ -110,6 +110,33 @@ func test_router_attaches_status_and_marks_guard_on_target() -> void:
 	dummy.queue_free()
 
 
+func test_status_effects_use_new_flipbooks_and_stop_after_duration() -> void:
+	var vfx := FakeVfx.new()
+	var router := FeedbackRouter.new()
+	router.vfx = vfx
+	var dummy := Node3D.new()
+	tree.root.add_child(dummy)
+	router.resolver = func(id: String) -> Node3D: return dummy if id == "dummy_1" else null
+	tree.root.add_child(router)
+	EventBus.combat_status.emit("dummy_1", "empower", 1.0)
+	EventBus.combat_status.emit("dummy_1", "mark", 2.0)
+	check_eq(vfx.attached, ["estado-fortalecido", "estado-marcado"], "empower e mark ganham seus flipbooks")
+	router._process(0.5)
+	check_eq(vfx.stopped.size(), 0, "status ainda dentro da duração segue ativo")
+	router._process(0.6)
+	check_eq(vfx.stopped.size(), 1, "fortalecido para ao acabar a duração do servidor (1 s)")
+	router._process(1.0)
+	check_eq(vfx.stopped.size(), 2, "marcado para ao acabar a sua duração (2 s)")
+	router._process(5.0)
+	check_eq(vfx.stopped.size(), 2, "nada é parado duas vezes")
+	EventBus.combat_status.emit("dummy_1", "wet", 3.0)
+	check_eq(vfx.attached.back(), "estado-molhado", "molhado também ganha laço")
+	router._process(3.5)
+	check_eq(vfx.stopped.size(), 3, "molhado para depois da duração, e não fica em laço")
+	router.queue_free()
+	dummy.queue_free()
+
+
 func test_music_follows_danger_and_local_combat() -> void:
 	var requests: Array[String] = []
 	var on_request := func(area: String, intensity: String) -> void:

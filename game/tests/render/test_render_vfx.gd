@@ -3,7 +3,9 @@ extends TestCase
 ## pool, efeitos de chão deitados e pivô no pé dos efeitos em pé.
 
 const ABILITY_DIR := "res://shared/data/abilities"
-const EXPECTED_EFFECTS := 43
+const EXPECTED_EFFECTS := 45          # 44 do manifesto + 1 derivado tingido (estado-fortalecido)
+const MARK_HEIGHT := 1.9              # m acima do pé: a marca fica sobre a cabeça
+const TINT_EMPOWER := "#FFC85C"
 const LAYOUT_CHECK := 0.001
 
 var _nodes: Array[Node] = []
@@ -23,9 +25,9 @@ func _flipbook() -> RenderFlipbook:
 	return fb
 
 
-func test_catalog_loads_all_43_effects_with_textures() -> void:
+func test_catalog_loads_all_effects_with_textures() -> void:
 	var entries := RenderVfxCatalog.load_entries()
-	check_eq(entries.size(), EXPECTED_EFFECTS, "catálogo com os 43 efeitos")
+	check_eq(entries.size(), EXPECTED_EFFECTS, "catálogo com todos os efeitos")
 	for nome in entries:
 		var entry: Dictionary = entries[nome]
 		check(ResourceLoader.exists(str(entry["textura"])), "textura de %s importada" % nome)
@@ -132,3 +134,33 @@ func test_material_is_unshaded_alpha_never_additive() -> void:
 func test_unknown_effect_returns_no_handle() -> void:
 	var fb := _flipbook()
 	check_eq(fb.play("nao-existe", Vector3.ZERO), RenderFlipbook.NO_HANDLE, "efeito inexistente não toca")
+
+
+func test_empower_is_tinted_derivative_of_burning_flames() -> void:
+	var entries := RenderVfxCatalog.load_entries()
+	check(entries.has("estado-fortalecido"), "estado-fortalecido existe no catálogo")
+	var fortalecido: Dictionary = entries["estado-fortalecido"]
+	var base: Dictionary = entries["estado-queimando"]
+	check(fortalecido["cor"].is_equal_approx(Color(TINT_EMPOWER)), "tingido em dourado (#FFC85C)")
+	check(fortalecido["textura"] == base["textura"], "mesma textura de estado-queimando")
+	check(float(fortalecido["escala_m"]) > float(base["escala_m"]), "maior que a chama base")
+
+
+func test_mark_has_height_above_feet() -> void:
+	var entries := RenderVfxCatalog.load_entries()
+	check(entries.has("estado-marcado"), "estado-marcado existe no catálogo")
+	check_near(float(entries["estado-marcado"]["altura"]), MARK_HEIGHT, LAYOUT_CHECK, "altura sobre a cabeça")
+	check_near(float(entries["eco-ativar"]["altura"]), 0.0, LAYOUT_CHECK, "efeito comum não ganha altura")
+
+
+func test_flipbook_paints_catalog_color_unless_overridden() -> void:
+	var fb := _flipbook()
+	var tingido := fb.play("estado-fortalecido", Vector3.ZERO)
+	var material := fb.slot_of(tingido).material_override as StandardMaterial3D
+	check(material.albedo_color.is_equal_approx(Color(TINT_EMPOWER)), "pinta com a cor do catálogo")
+	var forcado := fb.play("estado-fortalecido", Vector3.ZERO, Vector3.RIGHT, {"cor": Color.WHITE})
+	var outro := fb.slot_of(forcado).material_override as StandardMaterial3D
+	check(outro.albedo_color.is_equal_approx(Color.WHITE), "opção cor sobrepõe o catálogo")
+	var sem_tinta := fb.play("estado-queimando", Vector3.ZERO)
+	var neutro := fb.slot_of(sem_tinta).material_override as StandardMaterial3D
+	check(neutro.albedo_color.is_equal_approx(Color.WHITE), "sem cor no catálogo fica branco")

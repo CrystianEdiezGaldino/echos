@@ -56,12 +56,23 @@ func on_event(kind: String, data: Dictionary) -> void:
 			EventBus.mission_context_changed.emit(data.get("context", {}))
 		"reward_summary":
 			EventBus.reward_summary.emit(data)
+		"item_collected":
+			EventBus.item_collected.emit(str(data.get("item_id", "")), str(data.get("character_id", "")),
+				str(data.get("run_id", "")))
 		"ability_used":
 			EventBus.ability_used.emit(str(data.get("caster_id", "")), str(data.get("ability_id", "")),
 				data.get("origin", Vector3.ZERO), data.get("direction", Vector3.ZERO))
 		"ability_impact":
 			EventBus.ability_impact.emit(str(data.get("ability_id", "")), data.get("pos", Vector3.ZERO),
 				data.get("direction", Vector3.ZERO))
+		"altar_state_changed":
+			EventBus.altar_state_changed.emit(str(data.get("altar_id", "")), bool(data.get("lit", false)))
+		"bell_state_changed":
+			EventBus.bell_state_changed.emit(str(data.get("bell_id", "")), bool(data.get("enabled", false)),
+				bool(data.get("rung", false)))
+		"subtitle":
+			EventBus.subtitle.emit(str(data.get("text", "")), data.get("direction", Vector3.ZERO),
+				float(data.get("duration", 0.0)))
 		"combat_result":
 			EventBus.combat_result.emit(str(data.get("result", "")), str(data.get("target_id", "")),
 				str(data.get("source_id", "")))

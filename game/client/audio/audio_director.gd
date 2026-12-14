@@ -22,7 +22,7 @@ const MAX_CUE_LOG := 64
 
 var audio_enabled := true
 var clock_override := -1.0              # testes fixam o relógio aqui
-var cue_log: Array[Dictionary] = []     # {cue, variant, volume_db, time}
+var cue_log: Array[Dictionary] = []     # {cue, variant, volume_db, time, posicao}
 var last_music_request: Dictionary = {}
 var last_duck_seconds := 0.0
 var bell_mode := false
@@ -96,6 +96,17 @@ func play_ui(cue: String) -> void:
 		push_error("AudioDirector: som de interface desconhecido %s" % cue)
 		return
 	_cue(cue)
+
+
+## Toca um efeito do catálogo pelo nome (ex.: "eco-ativar"), com variação sorteada.
+## Para sons sem evento próprio no EventBus. `posicao` vai para o registro (cue_log) para a
+## espacialização; hoje a saída é 2D e não usa a posição. Vector3.INF = sem posição.
+## Nome fora do catálogo gera aviso e não toca nada.
+func play_sfx(nome: String, posicao: Vector3 = Vector3.INF) -> void:
+	if not AudioSfxCatalog.VARIANTS.has(nome):
+		push_warning("AudioDirector: efeito desconhecido '%s'" % nome)
+		return
+	_emit(nome, _picker.pick(nome, AudioLibrary.sfx_count(nome)), 0.0, posicao)
 
 
 func _can_play_audio() -> bool:
@@ -178,8 +189,8 @@ func _cue_variant(cue: String, variant: int) -> void:
 	_emit(cue, variant, 0.0)
 
 
-func _emit(cue: String, variant: int, volume_db: float) -> void:
-	cue_log.append({"cue": cue, "variant": variant, "volume_db": volume_db, "time": _now()})
+func _emit(cue: String, variant: int, volume_db: float, posicao: Vector3 = Vector3.INF) -> void:
+	cue_log.append({"cue": cue, "variant": variant, "volume_db": volume_db, "time": _now(), "posicao": posicao})
 	if cue_log.size() > MAX_CUE_LOG:
 		cue_log.pop_front()
 	if audio_enabled and is_instance_valid(_sfx):

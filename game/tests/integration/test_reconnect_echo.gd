@@ -28,16 +28,19 @@ func test_reconnect_restores_active_echo_for_owner() -> void:
 	await rig.run(TIMEOUT_SECONDS, drive_echo)
 	check(ari.count("echo_spawned") >= 1, "eco nasce antes da queda")
 	s["spawned_before"] = ari.count("echo_spawned")
-	# 2) cai e fica fora um tempo (sem roteiro: o run só avança com todos prontos).
+	# 2) cai e fica fora um tempo. A simulação do servidor congela: o eco de 4 s não expira no relógio de
+	# parede, então a volta é determinística (não depende da carga da máquina).
+	rig.sim_frozen = true
 	ari.net.drop_connection()
 	await rig.pump_for(WAIT_AFTER_DROP * GameConst.SIM_DT)
 	check(rig.server.session.party.is_absent(ari.player_id()), "servidor percebe a queda e reserva a vaga")
 	check(not ari.net.connected, "cliente está fora da partida durante a queda")
 	# 3) volta com o mesmo jogador e espera o eco ser reenviado.
 	check_eq(ari.net.reconnect(), OK, "reconnect aceito com o token da entrada")
-	var drive_back := func(_step: int) -> bool:
+	var back := func() -> bool:
 		return bool(ari.net.welcome.get("resumed", false)) and ari.count("echo_spawned") > int(s["spawned_before"])
-	await rig.run(TIMEOUT_SECONDS, drive_back)
+	check(await rig.pump_until(TIMEOUT_SECONDS, back), "volta da reentrada recebe o eco reenviado")
+	rig.sim_frozen = false
 	check(ari.count("echo_spawned") > int(s["spawned_before"]), "eco ativo é reenviado ao dono depois da reentrada")
 	var first := ari.first_data("echo_spawned")
 	var again := ari.last("echo_spawned")

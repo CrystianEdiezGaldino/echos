@@ -1,6 +1,6 @@
 class_name RenderVfxDemo
 extends Node3D
-## Vitrine dos 43 efeitos em flipbook sobre o chão de aquarela, em páginas de 3 x 3 (show_page).
+## Vitrine dos efeitos em flipbook sobre o chão de aquarela, em páginas de 3 x 3 (show_page).
 ## Câmera alta a 55°, como a vitrine de sinais. A legenda mostra os nomes da página.
 ## Captura: tests/render/capture_vfx.gd (grava tests/_captures/vfx_pagina_N.png).
 
@@ -30,7 +30,15 @@ func _ready() -> void:
 	_build_world()
 	_build_camera()
 	_build_hud()
-	show_page(0)
+	show_page(_start_page())
+
+
+## Página inicial: --pagina=N depois de "--" na linha de comando (padrão 0). Ex.: gravar_cena.sh ... -- --pagina=4
+func _start_page() -> int:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--pagina="):
+			return int(arg.substr(9))
+	return 0
 
 
 func page_count() -> int:
@@ -82,10 +90,27 @@ func _build_camera() -> void:
 	var cam := Camera3D.new()
 	cam.fov = CAMERA_FOV
 	var pitch := deg_to_rad(CAMERA_PITCH)
-	cam.position = Vector3(0.0, sin(pitch), cos(pitch)) * CAMERA_DISTANCE
+	cam.position = _camera_target() + Vector3(0.0, sin(pitch), cos(pitch)) * _camera_distance()
 	cam.rotation_degrees = Vector3(-CAMERA_PITCH, 0.0, 0.0)
 	cam.current = true
 	add_child(cam)
+
+
+## Opções de câmera para ver de perto: --olhar=x,z (alvo no chão) e --distancia=m (padrão: a vitrine).
+func _camera_target() -> Vector3:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--olhar="):
+			var partes := arg.substr(8).split(",")
+			if partes.size() == 2:
+				return Vector3(float(partes[0]), 0.0, float(partes[1]))
+	return Vector3.ZERO
+
+
+func _camera_distance() -> float:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--distancia="):
+			return float(arg.substr(12))
+	return CAMERA_DISTANCE
 
 
 func _build_hud() -> void:

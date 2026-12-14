@@ -2,25 +2,41 @@ class_name MissionSystem
 extends RefCounted
 ## Missões da partida (Integração). Um MissionRun com um participante por jogador.
 ## Entradas: intent "talk_npc" (só conta perto da Iara) e eventos empurrados pelo treino
-## (push_event). Saídas: mission_state_changed, mission_context (contexto de diálogo do cliente)
-## e reward_summary quando há recompensa. O cliente nunca conclui missão: só pede (intent).
-## Perfis ficam em memória até a Progressão entrar (ponto de extensão: attach_profile).
+## (push_event). Saídas: mission_state_changed, mission_context (contexto de diálogo do cliente),
+## reward_summary, item_collected e, quando há Progressão, as entregas gravadas no PersistStore.
+## O cliente nunca conclui missão: só pede (intent).
 
 const NPC_ID := "iara"
 const IARA_ID := "npc_iara"
+const START_ID := "start_expedition"
 const INTENT_TALK := "talk_npc"
 const CONTEXT_LEVEL := 1
+const DEFAULT_RUN_ID := "cais"
+const BOSS_ID := "cervo_da_mare"
+const BOSS_NAME := "Cervo da Maré"
+const BOSS_PHASE_OFF := 0
+const BOSS_PHASE_COMBAT := 3
+## Missão concluída -> etapa de Progressão (uma entrega por personagem e partida).
+const STAGE_BY_MISSION := {"M03": "templo", "M04": "ponte", "M05": "sino"}
 
 var _session: NetSession
 var _run: MissionRun
+var _progression: ProgressionService
+var _run_id: String
 var _queue: Array[Dictionary] = []
 var _last_states: Dictionary = {}      # player_id -> {mission_id: state}
 var _participants: Array[String] = []
+var _expedition_started := false
+
+## Expedição iniciada (uma vez): o templo liga os altares a partir daqui.
+signal expedition_begun
 
 
-func _init(session: NetSession) -> void:
+func _init(session: NetSession, progression: ProgressionService = null, run_id: String = DEFAULT_RUN_ID) -> void:
 	_session = session
 	_run = MissionRun.new()
+	_progression = progression
+	_run_id = run_id
 	session.register_interactable({"id": IARA_ID, "type": "npc", "room": GameConst.PROOF_ROOM_ID,
 		"position": GameConst.IARA_POS, "name": "Iara", "label": "Conversar"})
 
@@ -29,6 +45,9 @@ func on_player_joined(player_id: String) -> void:
 	if _run.tracker(player_id) == null:
 		_participants.append(player_id)
 		_run.add_participant(player_id, MissionProfile.new())
+	if _progression != null:
+		_progression.create_account(player_id)
+		_progression.create_character(player_id, player_id, player_id)
 	_last_states[player_id] = _run.tracker(player_id).states()
 	_send_context(player_id)
 
@@ -55,6 +74,37 @@ func state_of(player_id: String, mission_id: String) -> String:
 	return t.state_of(mission_id) if t != null else ""
 
 
+## Chefe ligado ou desligado. Passa pelo session.set_boss_active (Multiplayer) e avisa os clientes.
+func set_boss_active(active: bool) -> void:
+	_session.set_boss_active(active)
+	_session.broadcast_event("boss_state_changed", {"boss_id": BOSS_ID, "display_name": BOSS_NAME,
+		"hp": 0, "hp_max": 0, "phase": BOSS_PHASE_COMBAT if active else BOSS_PHASE_OFF})
+
+
+## Interagível "Iniciar expedição": uma vez, abre o grupo (session.start_party).
+func register_start(room_id: String, position: Vector3) -> void:
+	_session.register_interactable({"id": START_ID, "type": "objective", "room": room_id,
+		"position": position, "name": "Expedição", "label": "Iniciar expedição",
+		"on_complete": Callable(self, "_on_start_expedition")})
+
+
+func expedition_started() -> bool:
+	return _expedition_started
+
+
+func _on_start_expedition(_player_id: String, _target_id: String) -> void:
+	if _expedition_started:
+		return
+	_expedition_started = true
+	_session.start_party()
+	expedition_begun.emit()
+
+
+## Flag da instância (bell_unlocked, bell_rung, crossed, ...). Consulta para os sistemas de sala; nunca escreve.
+func run_flag(flag: String) -> bool:
+	return bool(_run.flags.get(flag, false))
+
+
 func _near_iara(player: SessionPlayer) -> bool:
 	var p := player.sim.position
 	var flat := Vector2(p.x - GameConst.IARA_POS.x, p.z - GameConst.IARA_POS.z)
@@ -67,11 +117,51 @@ func _apply(event: Dictionary) -> void:
 		return
 	var participants: Dictionary = res.get("participants", {})
 	for pid in participants:
-		var result: Dictionary = participants[pid]
-		var grants: Array = result.get("grants", [])
-		if not grants.is_empty():
-			_session.send_event(pid, "reward_summary", {"grants": grants})
+		_deliver_rewards(pid, participants[pid])
 	_announce_changes()
+
+
+## Concessões de missão (itens) e etapas concluídas vão à Progressão; o cliente recebe o resumo.
+func _deliver_rewards(pid: String, result: Dictionary) -> void:
+	var rewards: Array = []
+	var stages: Array = []
+	for g in result.get("grants", []):
+		var grant: Dictionary = g
+		if grant.get("kind", "") != MissionIds.KIND_ITEM:
+			continue
+		var item := _grant_item(pid, String(grant["id"]))
+		if not item.is_empty():
+			rewards.append(item)
+	for ch in result.get("changes", []):
+		var change: Dictionary = ch
+		var stage := String(STAGE_BY_MISSION.get(change.get("mission_id", ""), ""))
+		if stage != "" and change.get("state", "") == MissionIds.STATE_COMPLETED:
+			stages.append(_deliver_stage(pid, stage))
+	if rewards.is_empty() and stages.is_empty() and (result.get("grants", []) as Array).is_empty():
+		return
+	_session.send_event(pid, "reward_summary", {"grants": result.get("grants", []),
+		"rewards": rewards, "stages": stages})
+
+
+func _grant_item(pid: String, item_id: String) -> Dictionary:
+	if _progression == null:
+		return {}
+	var res := _progression.grant_item(pid, item_id, _run_id)
+	if not bool(res.get("ok", false)):
+		return {}
+	if bool(res.get("created", false)):
+		_session.send_event(pid, "item_collected", {"item_id": item_id, "character_id": pid, "run_id": _run_id})
+	return {"kind": MissionIds.KIND_ITEM, "id": item_id, "character_id": pid, "rarity": "",
+		"new": bool(res.get("created", false))}
+
+
+func _deliver_stage(pid: String, stage: String) -> Dictionary:
+	if _progression == null:
+		return {}
+	var res := _progression.deliver_stage({"run_id": _run_id, "stage": stage, "character_id": pid,
+		"contribution": 1.0, "connected": true})
+	return {"stage": stage, "character_id": pid, "ok": bool(res.get("ok", false)),
+		"status": res.get("status", ""), "result": res.get("result", {})}
 
 
 func _announce_changes() -> void:

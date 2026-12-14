@@ -7,10 +7,11 @@ const NOTICE_SECONDS := 1.8
 const CANCEL_TEXT := "Interrompido: alvo fora de alcance"
 const KEY_SIZE := Vector2(36, 24)
 const KEY_FONT := 17
-const PROGRESS_SIZE := Vector2(200, 14)
+const PROGRESS_SIZE := Vector2(150, 14)   # dentro da coluna de texto: a tecla fica centrada no poço
 const PROGRESS_CHANNEL := Rect2(0.035, 0.25, 0.93, 0.5)
 const NOTICE_COLOR := Color("#F0A08F")
 const KEY_GAP := 10.0
+const ROW_GAP := 6.0    # entre a linha da tecla e o aviso de interrupção
 
 var target_id: String = ""
 var action_text: String = ""
@@ -27,7 +28,8 @@ var _row: HBoxContainer
 func _init() -> void:
 	theme_type_variation = "HudPrompt"
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", UiHudArt.px(Vector2(0, 4)).y)
+	col.add_theme_constant_override("separation", UiHudArt.px(Vector2(0, ROW_GAP)).y)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(col)
 	_row = HBoxContainer.new()
 	_row.add_theme_constant_override("separation", UiHudArt.px(Vector2(KEY_GAP, 0)).x)
@@ -36,9 +38,12 @@ func _init() -> void:
 	key_label.custom_minimum_size = UiHudArt.px(KEY_SIZE)
 	key_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	key_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	key_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	key_label.add_theme_font_size_override("font_size", KEY_FONT)
 	_row.add_child(key_label)
 	var texts := VBoxContainer.new()
+	texts.alignment = BoxContainer.ALIGNMENT_CENTER
+	texts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_row.add_child(texts)
 	action_label = Label.new()
 	texts.add_child(action_label)
@@ -47,7 +52,7 @@ func _init() -> void:
 	texts.add_child(name_label)
 	progress = UiArtMeter.new("aviso-progresso", "aviso-progresso-trilho", UiHudArt.px(PROGRESS_SIZE), PROGRESS_CHANNEL)
 	progress.visible = false
-	col.add_child(progress)
+	texts.add_child(progress)
 	notice_label = Label.new()
 	notice_label.add_theme_color_override("font_color", NOTICE_COLOR)
 	notice_label.visible = false

@@ -135,12 +135,16 @@ func _on_state(state: Dictionary) -> void:
 	if player_id == "" or not state.has("ack"):
 		return
 	prediction.reconcile(state["ack"])
-	_emit_stats(state["ack"]["sim"])
+	_emit_stats(state["ack"])
 	_emit_target(state["ack"])
 
 
-func _emit_stats(sim: Dictionary) -> void:
+## Stats para o HUD; nome e retrato vêm no topo da confirmação (session.ack_for).
+func _emit_stats(ack: Dictionary) -> void:
+	var sim: Dictionary = ack.get("sim", {})
 	var stats := {
+		"name": str(ack.get("name", "")),
+		"portrait": str(ack.get("portrait", "")),
 		"hp": sim.get("hp", GameConst.BASE_HP),
 		"hp_max": GameConst.BASE_HP,
 		"mana": sim.get("mana", GameConst.BASE_MANA),
@@ -178,8 +182,10 @@ func _on_room_changed(room_id: String) -> void:
 	prediction.sim.bounds = room_bounds(room_id)
 
 
-## Limites (xz) de cada sala, como o servidor define em session.gd e em training_system.gd.
+## Limites (xz) de cada sala, como o servidor define em session.gd, training_system.gd e temple_system.gd.
 static func room_bounds(room_id: String) -> Rect2:
 	if room_id == GameConst.TRAINING_ROOM_ID:
 		return GameConst.TRAINING_BOUNDS
+	if room_id == GameConst.TEMPLE_ROOM_ID:
+		return GameConst.TEMPLE_BOUNDS
 	return Rect2(-GameConst.PROOF_ROOM_SIZE * 0.5, GameConst.PROOF_ROOM_SIZE)

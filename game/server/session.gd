@@ -41,6 +41,7 @@ const ACTION_BLOCK := "block"
 const KIND_CHAT := "chat"
 const KIND_PING := "ping"
 const EVENT_CHAT := "chat_message"
+const PORTRAIT_IDS := ["aria", "bram", "iris"]   # retratos em art/ui/retratos, por ordem de entrada (até escolha de personagem)
 const EVENT_PING := "ping"
 
 var match_seed: int
@@ -57,6 +58,7 @@ var _systems: Array = []
 var _outbox: Array[Dictionary] = []
 var _joined_count := 0
 var _rooms: Dictionary = {}           # room_id -> {bounds: Rect2, obstacles: Array[Rect2]}
+var _portraits: Dictionary = {}        # id -> id do retrato (ordem de entrada)
 var _tokens: Dictionary = {}          # id -> token de retomada (persiste após a saída, para responder "reserve_ended")
 
 
@@ -106,6 +108,7 @@ func hello(client_version: String, display_name: String, resume: Dictionary = {}
 	player.room_id = MAP_ID
 	player.sim.position = spawn_point(_joined_count - 1)
 	players[player.id] = player
+	_portraits[player.id] = PORTRAIT_IDS[(_joined_count - 1) % PORTRAIT_IDS.size()]
 	_tokens[player.id] = _new_token()
 	party.admit(player.id, player.display_name)
 	_apply_room_geometry(player)
@@ -340,6 +343,8 @@ func ack_for(player_id: String) -> Dictionary:
 	return {
 		"seq": player.last_processed_seq,
 		"sim": player.sim.to_dict(),
+		"name": player.display_name,
+		"portrait": str(_portraits.get(player_id, "")),
 		"room_id": player.room_id,
 		"channel": _channel_view(player),
 		"target": current_target(player_id),

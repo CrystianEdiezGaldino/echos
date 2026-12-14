@@ -14,6 +14,10 @@ const BOSS_FILL := "chefe-barra"
 const CLOCK_FONT := 40
 const BOSS_NAME_FONT := 26
 const CAPTION_FONT := 22
+const SEAL_FONT := 18
+const BOSS_MIN_WIDTH := 260.0       # px do HUD: a barra do chefe nunca encolhe abaixo disso
+const BOSS_NAME_MIN_FONT := 16
+const NAME_PLATE_PAD := 80.0        # px: margens da placa do nome, somadas à largura do texto
 const ROW_GAP := 12.0
 
 var seconds_left: float = -1.0
@@ -28,6 +32,9 @@ var _boss_box: VBoxContainer
 var _bell_row: HBoxContainer
 var _caption_left: float = 0.0
 var _pulse_t: float = 0.0
+var _boss_frame: Control
+var _boss_moldura: TextureRect
+var _boss_width: float = 0.0
 
 
 func _init() -> void:
@@ -74,25 +81,66 @@ func _make_clock() -> PanelContainer:
 
 
 func _build_boss() -> void:
+	var plate := PanelContainer.new()
+	plate.theme_type_variation = UiHudTheme.TITLE_VARIATION
+	plate.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	boss_name = Label.new()
 	boss_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	boss_name.add_theme_font_size_override("font_size", BOSS_NAME_FONT)
-	_boss_box.add_child(boss_name)
-	var frame := Control.new()
-	frame.custom_minimum_size = UiHudArt.px(BOSS_FRAME_SIZE)
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var moldura := UiHudArt.icon(UiHudArt.hud("chefe-moldura"), BOSS_FRAME_SIZE)
-	moldura.set_anchors_preset(Control.PRESET_FULL_RECT)
-	frame.add_child(moldura)
+	plate.add_child(boss_name)
+	_boss_box.add_child(plate)
+	_boss_frame = Control.new()
+	_boss_frame.custom_minimum_size = UiHudArt.px(BOSS_FRAME_SIZE)
+	_boss_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_boss_moldura = UiHudArt.icon(UiHudArt.hud("chefe-moldura"), BOSS_FRAME_SIZE)
+	_boss_moldura.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_boss_frame.add_child(_boss_moldura)
 	var canal := UiHudArt.px(BOSS_FRAME_SIZE)
 	boss_meter = UiArtMeter.new(BOSS_FILL, "", Vector2(canal.x * BOSS_CHANNEL.size.x, canal.y * BOSS_CHANNEL.size.y), Rect2(0, 0, 1, 1))
 	boss_meter.position = Vector2(canal.x * BOSS_CHANNEL.position.x, canal.y * BOSS_CHANNEL.position.y)
-	frame.add_child(boss_meter)
-	_boss_box.add_child(frame)
+	_boss_frame.add_child(boss_meter)
+	_boss_box.add_child(_boss_frame)
+	_boss_box.add_child(_build_phase_row())
+
+
+## Cabe a barra do chefe na largura dada (px do HUD), sem passar do espaço entre o painel de
+## status e o minimapa. Abaixo de BOSS_MIN_WIDTH fica no mínimo; a moldura mantém a proporção.
+func fit_width(max_width: float) -> void:
+	var full := UiHudArt.px(BOSS_FRAME_SIZE)
+	var width := clampf(max_width, BOSS_MIN_WIDTH, full.x)
+	if is_equal_approx(width, _boss_width):
+		return
+	_boss_width = width
+	var height := full.y * width / full.x
+	_boss_frame.custom_minimum_size = Vector2(width, height)
+	_boss_moldura.custom_minimum_size = Vector2.ZERO
+	boss_meter.custom_minimum_size = Vector2.ZERO
+	boss_meter.position = Vector2(width * BOSS_CHANNEL.position.x, height * BOSS_CHANNEL.position.y)
+	boss_meter.size = Vector2(width * BOSS_CHANNEL.size.x, height * BOSS_CHANNEL.size.y)
+	_fit_name(width)
+
+
+## Reduz a fonte do nome até caber na placa (a placa acompanha a largura da barra).
+func _fit_name(frame_width: float) -> void:
+	var font := boss_name.get_theme_font("font")
+	var max_text := frame_width - NAME_PLATE_PAD
+	var font_px := BOSS_NAME_FONT
+	while font_px > BOSS_NAME_MIN_FONT and font.get_string_size(boss_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_px).x > max_text:
+		font_px -= 1
+	boss_name.add_theme_font_size_override("font_size", font_px)
+
+
+## Fase do chefe como selo pequeno, encostado no canto direito da moldura.
+func _build_phase_row() -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_END
+	var seal := PanelContainer.new()
+	seal.theme_type_variation = UiHudTheme.SEAL_VARIATION
 	boss_phase = Label.new()
-	boss_phase.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	boss_phase.add_theme_font_size_override("font_size", CAPTION_FONT)
-	_boss_box.add_child(boss_phase)
+	boss_phase.add_theme_font_size_override("font_size", SEAL_FONT)
+	seal.add_child(boss_phase)
+	row.add_child(seal)
+	return row
 
 
 func _bind_signals() -> void:
@@ -146,6 +194,7 @@ func _on_warning(p_seconds: float) -> void:
 func _on_boss(_id: String, p_name: String, hp: int, hp_max: int, phase: int) -> void:
 	_boss_box.visible = hp_max > 0 and hp > 0
 	boss_name.text = p_name
+	_fit_name(_boss_width if _boss_width > 0.0 else UiHudArt.px(BOSS_FRAME_SIZE).x)
 	boss_meter.set_values(hp, hp_max, "%d/%d" % [hp, hp_max])
 	boss_phase.text = "Fase %d" % phase
 	_refresh_visible()

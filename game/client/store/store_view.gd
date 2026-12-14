@@ -2,15 +2,25 @@ class_name StoreView
 extends UiRoot
 ## Tela da Loja e do Passe (ambiente simulado). Abas "Loja" e "Passe da estação".
 ## Teclado: setas navegam, Enter/Espaço ativam, Esc fecha, PageUp/PageDown trocam de aba.
+## A aba ativa é a mais forte (aba acesa, texto creme maior); a inativa fica discreta. "Fechar"
+## fica à direita, separado das abas. O aviso de ambiente simulado fica numa faixa no rodapé.
 
 signal closed
 
 const TAB_STORE := "store"
 const TAB_PASS := "pass"
-const TAB_ART := "menu/aba.png"
-const TAB_ACTIVE_ART := "menu/aba-ativa.png"
-const TAB_MARGIN := Vector2i(30, 12)   # margens da nine-slice da aba, em lógico
-const TAB_PAD := Vector2i(16, 4)
+const TAB_ROW_GAP := 14
+const TAB_GAP := 12
+const COLUMN_GAP := 14
+const COLUMN_MARGIN := 120
+const COLUMN_TOP := 36
+const COLUMN_BOTTOM := 36
+const CLOSE_TEXT := "Fechar (Esc)"
+const CLOSE_WIDTH := 240.0
+const BANNER_ON := "Ambiente simulado: nenhuma cobrança real. Nenhum item altera dano, mobilidade ou acesso."
+const BANNER_OFF := "Loja desligada. O jogo segue normalmente, sem loja."
+const RIBBON_STORE := "Loja"
+const RIBBON_PASS := "Passe da estação"
 const BG := Color("#2F6A86")
 
 var session: StoreSession
@@ -31,22 +41,19 @@ func _init(store_session: StoreSession) -> void:
 	bg.color = BG
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	# Mesmo fundo pintado dos menus (cai para o degradê se a arte faltar); a cor lisa fica por baixo.
+	add_child(UiBackdrop.new())
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = 120
-	col.offset_right = -120
-	col.offset_top = 36
-	col.offset_bottom = -36
-	col.add_theme_constant_override("separation", 14)
+	col.offset_left = COLUMN_MARGIN
+	col.offset_right = -COLUMN_MARGIN
+	col.offset_top = COLUMN_TOP
+	col.offset_bottom = -COLUMN_BOTTOM
+	col.add_theme_constant_override("separation", COLUMN_GAP)
 	add_child(col)
 	_ribbon_slot = CenterContainer.new()
 	col.add_child(_ribbon_slot)
 	col.add_child(_build_tabs())
-	_banner = Label.new()
-	_banner.add_theme_color_override("font_color", UiTheme.CREAM)
-	_banner.add_theme_color_override("font_outline_color", UiTheme.INDIGO)
-	_banner.add_theme_constant_override("outline_size", 4)
-	col.add_child(_banner)
 	var paper := PanelContainer.new()
 	paper.theme_type_variation = "PaperPanel"
 	paper.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -57,41 +64,53 @@ func _init(store_session: StoreSession) -> void:
 	pass_page = PassPage.new(session)
 	_holder.add_child(store_page)
 	_holder.add_child(pass_page)
+	col.add_child(_build_footer())
 	session.changed.connect(_update_banner)
 	show_tab(TAB_STORE)
 
 
 func _build_tabs() -> Control:
 	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", TAB_GAP)
+	row.add_child(_spacer())
 	tab_store = _tab_button(row, "Loja", func() -> void: show_tab(TAB_STORE))
 	tab_pass = _tab_button(row, "Passe da estação", func() -> void: show_tab(TAB_PASS))
+	row.add_child(_spacer())
 	var close := Button.new()
-	close.text = "Fechar (Esc)"
+	close.text = CLOSE_TEXT
 	close.pressed.connect(func() -> void: closed.emit())
+	StoreStyle.style_button(close, false, StoreStyle.SIZE_SECONDARY, CLOSE_WIDTH, StoreStyle.HEIGHT_SECONDARY)
 	row.add_child(close)
 	return row
 
 
-func _tab_button(parent: Control, text: String, callback: Callable) -> Button:
+func _spacer() -> Control:
+	var s := Control.new()
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return s
+
+
+func _tab_button(parent: Control, text_value: String, callback: Callable) -> Button:
 	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = Vector2(260, 52)
+	b.text = text_value
 	b.pressed.connect(callback)
 	parent.add_child(b)
 	_style_tab(b, false)
 	return b
 
 
-## Aba de pedra azul-marinho (menu/aba.png); a ativa usa a versão acesa e texto dourado.
 func _style_tab(b: Button, active: bool) -> void:
-	var box := UiTheme.nine(TAB_ACTIVE_ART if active else TAB_ART, TAB_MARGIN.x, TAB_MARGIN.y, TAB_PAD.x, TAB_PAD.y)
-	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		b.add_theme_stylebox_override(state, box)
-	var color := UiTheme.BRASS if active else UiTheme.CREAM
-	for col in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(col, color)
+	StoreStyle.style_tab(b, active)
+
+
+func _build_footer() -> Control:
+	var strip := PanelContainer.new()
+	strip.add_theme_stylebox_override("panel", StoreStyle.strip_box())
+	_banner = StoreStyle.label("", StoreStyle.SIZE_SMALL, StoreStyle.CREAM)
+	_banner.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	strip.add_child(_banner)
+	return strip
 
 
 func show_tab(tab: String) -> void:
@@ -103,7 +122,7 @@ func show_tab(tab: String) -> void:
 	pass_page.visible = tab == TAB_PASS
 	for child in _ribbon_slot.get_children():
 		child.queue_free()
-	_ribbon_slot.add_child(UiScreen.make_ribbon("Loja" if tab == TAB_STORE else "Passe da estação"))
+	_ribbon_slot.add_child(UiScreen.make_ribbon(RIBBON_STORE if tab == TAB_STORE else RIBBON_PASS))
 	_update_banner()
 	var target: Control = tab_store if tab == TAB_STORE else tab_pass
 	target.grab_focus.call_deferred()
@@ -115,10 +134,7 @@ func current_tab() -> String:
 
 func _update_banner() -> void:
 	var ctx := session.service.ctx
-	if not ctx.enabled:
-		_banner.text = "Loja desligada. O jogo segue normalmente, sem loja."
-	else:
-		_banner.text = "Ambiente simulado: nenhuma cobrança real. Nenhum item altera dano, mobilidade ou acesso."
+	_banner.text = BANNER_ON if ctx.enabled else BANNER_OFF
 
 
 func _unhandled_input(event: InputEvent) -> void:

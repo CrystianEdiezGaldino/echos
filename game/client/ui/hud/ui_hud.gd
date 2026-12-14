@@ -10,9 +10,14 @@ const STAMINA_OFFSET := Vector2(-48, 40)
 const MARGIN := 16
 const SUBTITLE_GAP := 24   # legenda fica acima do painel de técnicas
 const LEFT_GAP := 12.0     # entre o painel de status e o objetivo (lógico da forja)
-const LEGEND_TOP := 266.0  # lógico da forja: abaixo do minimapa e dos botões de zoom
-const LEGEND_RIGHT := 62.0
-const PROMPT_TOP := 388.0  # lógico da forja: aviso de interação no terço de baixo
+const LEGEND_TOP := 214.0  # lógico da forja: abaixo do minimapa, sem encostar no anel
+## A moldura do minimapa tem transparência (recua ~12 px no alto e ~17 px à direita, medido no PNG):
+## a margem da caixa desconta isso para a borda visível ficar na mesma régua das outras (MARGIN).
+const MINIMAP_TOP_MARGIN := 4              # MARGIN (16) menos o recuo de 12 px do alto
+const MINIMAP_RIGHT_MARGIN := 0            # o recuo de 17 px à direita já basta
+const MINIMAP_ZOOM_COLUMN := 66.0          # px: a coluna de + e − fica à esquerda do anel
+const TOP_GAP := 12.0                      # px: folga entre a barra do chefe e os painéis laterais
+const PROMPT_LIFT := 40    # aviso de interação logo acima da faixa das legendas, sem tocar a barra nem o painel de status
 const INVENTORY_ACTION := "inventory"
 
 var bus: Node
@@ -88,10 +93,11 @@ func _build() -> void:
 	danger.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_slot(top, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_BEGIN, Vector4i(0, MARGIN, 0, 0))
 	minimap = UiMinimap.new()
-	_slot(minimap, Control.SIZE_SHRINK_END, Control.SIZE_SHRINK_BEGIN, Vector4i(0, MARGIN, MARGIN, 0))
+	_slot(minimap, Control.SIZE_SHRINK_END, Control.SIZE_SHRINK_BEGIN,
+			Vector4i(0, MINIMAP_TOP_MARGIN, MINIMAP_RIGHT_MARGIN, 0))
 	legend = _bus_widget(UiSignalLegend.new())
 	_slot(legend, Control.SIZE_SHRINK_END, Control.SIZE_SHRINK_BEGIN,
-			Vector4i(0, roundi(UiHudArt.px(Vector2(0, LEGEND_TOP)).y), roundi(UiHudArt.px(Vector2(LEGEND_RIGHT, 0)).x), 0))
+			Vector4i(0, roundi(UiHudArt.px(Vector2(0, LEGEND_TOP)).y), MARGIN, 0))
 	echo = _bus_widget(UiEchoWidget.new())
 	abilities = _bus_widget(UiAbilityBar.new())
 	abilities.attach_echo(echo)   # o V fica dentro do painel da barra de técnicas
@@ -100,7 +106,7 @@ func _build() -> void:
 	var above_bar := roundi(UiSkillArt.PANEL.y * UiSkillArt.SCALE) + MARGIN + SUBTITLE_GAP
 	_slot(subtitles, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, above_bar))
 	prompt = _bus_widget(UiInteractPrompt.new())
-	_slot(prompt, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_BEGIN, Vector4i(0, roundi(UiHudArt.px(Vector2(0, PROMPT_TOP)).y), 0, 0))
+	_slot(prompt, Control.SIZE_SHRINK_CENTER, Control.SIZE_SHRINK_END, Vector4i(0, 0, 0, above_bar + PROMPT_LIFT))
 	stamina = _bus_widget(UiStaminaBar.new())
 	add_child(stamina)
 	inventory = UiInventoryPanel.new()
@@ -194,6 +200,7 @@ func _process(_delta: float) -> void:
 	var cam := camera if camera != null else get_viewport().get_camera_3d()
 	var s := scale.x
 	_update_stamina_position(cam, s)
+	_fit_top_center()
 	if cam == null:
 		return
 	var flat_right := Vector2(cam.global_transform.basis.x.x, cam.global_transform.basis.x.z)
@@ -206,9 +213,43 @@ func _process(_delta: float) -> void:
 	var entries: Array = []
 	for id in ally_positions.keys():
 		entries.append({"id": id, "name": str(id), "pos": ally_positions[id]})
-	markers.update_markers(entries, cam, s)
+	markers.update_markers(entries, cam, s, _marker_zones())
 	if local_node != null and is_instance_valid(local_node):
 		minimap.set_world(local_node.global_position, ally_positions)
+
+
+## A barra do chefe encolhe para caber entre o painel de status (esquerda) e o minimapa com
+## a coluna de zoom (direita), que ficam nos cantos com margem. Em escala alta a área lógica
+## fica menor e o chefe não pode passar por cima deles.
+func _fit_top_center() -> void:
+	var half := size.x * 0.5
+	var left_block := MARGIN + status.size.x
+	var right_block := MARGIN + minimap.size.x + MINIMAP_ZOOM_COLUMN
+	var room := minf(half - left_block, half - right_block) - TOP_GAP
+	top_center.fit_width(2.0 * room)
+
+
+## Áreas que a seta de aliado não cobre: os painéis e a barra de técnicas, com a legenda do eco
+## acima do V. Em coordenadas do controle de marcadores (a escala da raiz já sai daqui).
+func _marker_zones() -> Array:
+	var inv := markers.get_global_transform().affine_inverse()
+	var zones: Array = []
+	for part in [abilities, minimap, status, objective, top_center, legend, danger, subtitles, prompt]:
+		var control := part as Control
+		if control.is_visible_in_tree():
+			zones.append(inv * control.get_global_rect())
+	if echo.is_visible_in_tree():
+		zones.append(inv * _echo_caption_rect())
+	return zones
+
+
+## Área do eco com a legenda que sobe acima dele (a legenda é filha do eco, fora do seu retângulo).
+func _echo_caption_rect() -> Rect2:
+	var rect := echo.get_global_rect()
+	var above := UiEchoWidget.CAPTION_HEIGHT + UiEchoWidget.CAPTION_GAP
+	rect.position.y -= above
+	rect.size.y += above
+	return rect
 
 
 func _update_stamina_position(cam: Camera3D, s: float) -> void:

@@ -11,17 +11,20 @@ var server: NetServer
 var system: ProofRoomSystem
 var chapter: Dictionary = {}   # training e missions, quando instalados (install_chapter)
 var clients: Array[RoomClient] = []
+## Congela o relógio de simulação do servidor (só a rede anda). Usado para testes que dependem de
+## tempo de simulação (ex.: eco ativo) sem depender do relógio de parede.
+var sim_frozen := false
 var _tree: SceneTree
 
 
 ## Abre o servidor com a sala de prova instalada. Devolve OK ou erro do ENet.
-func open(tree: SceneTree, match_seed: int) -> Error:
+func open(tree: SceneTree, match_seed: int, progression: ProgressionService = null) -> Error:
 	_tree = tree
 	server = NetServer.new()
 	var err := server.start(0, "127.0.0.1", match_seed)
 	if err == OK:
 		system = MatchAssembler.install_proof_room(server.session)
-		chapter = MatchAssembler.install_chapter(server.session)
+		chapter = MatchAssembler.install_chapter(server.session, progression)
 	return err
 
 
@@ -77,6 +80,18 @@ func pump_for(seconds: float) -> void:
 		last = Time.get_ticks_usec()
 
 
+## Bombeia rede (com a simulação como estiver) até a condição ser verdadeira ou o tempo acabar.
+func pump_until(max_seconds: float, condition: Callable) -> bool:
+	var last := Time.get_ticks_usec()
+	var elapsed := 0.0
+	while elapsed < max_seconds:
+		if bool(condition.call()):
+			return true
+		elapsed += await _frame(last)
+		last = Time.get_ticks_usec()
+	return bool(condition.call())
+
+
 func close() -> void:
 	for client in clients:
 		client.net.disconnect_from_server()
@@ -87,7 +102,7 @@ func close() -> void:
 func _frame(last_usec: int) -> float:
 	await _tree.process_frame
 	var dt := float(Time.get_ticks_usec() - last_usec) / 1000000.0
-	server.pump(dt)
+	server.pump(0.0 if sim_frozen else dt)
 	for client in clients:
 		client.net.pump(dt)
 	return dt

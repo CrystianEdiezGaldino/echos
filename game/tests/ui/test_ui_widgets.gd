@@ -85,7 +85,10 @@ func test_status_panel_local_team_and_downed() -> void:
 	bus.player_stats_changed.emit("p1", {"name": "Aria", "hp": 214, "hp_max": 300, "mana": 62, "mana_max": 100})
 	check_eq(s.hp_meter.text, "PV 214/300", "PV numérico")
 	check_eq(s.mana_meter.text, "Mana 62/100", "mana numérica")
-	check_eq(s.portrait.text, "A", "retrato com inicial")
+	if UiHudArt.portrait("aria") != null:
+		check(s.portrait.get_child(0).visible and s.portrait.text == "", "retrato pintado no lugar da inicial")
+	else:
+		check_eq(s.portrait.text, "A", "sem retrato pintado, fica a inicial")
 	bus.player_stats_changed.emit("p2", {"name": "Bram", "hp": 300, "hp_max": 300})
 	check_eq(s.member_ids().size(), 1, "aliado na equipe")
 	bus.player_downed.emit("p1", 12.0)

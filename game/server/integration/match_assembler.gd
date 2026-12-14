@@ -6,6 +6,7 @@ extends RefCounted
 ## Uso: var system := MatchAssembler.install_proof_room(net_server.session)
 
 const ENGRAVE_SECONDS := 1.5
+const START_POS := Vector3(-1.2, 0.0, 3.0)   # perto da Iara, dentro da sala de prova
 
 static func install_proof_room(session: NetSession) -> ProofRoomSystem:
 	var system := ProofRoomSystem.new(session)
@@ -18,8 +19,8 @@ static func install_proof_room(session: NetSession) -> ProofRoomSystem:
 
 ## Capítulo 1 jogável: treino (porta na sala de prova), missões (Iara) e a gravação da placa (M02).
 ## Devolve {training, missions} para quem precisa consultar o estado (testes e relatórios).
-static func install_chapter(session: NetSession) -> Dictionary:
-	var missions := MissionSystem.new(session)
+static func install_chapter(session: NetSession, progression: ProgressionService = null) -> Dictionary:
+	var missions := MissionSystem.new(session, progression)
 	var training := TrainingSystem.new(session, missions)
 	session.register_system(training)
 	session.register_system(missions)
@@ -29,4 +30,9 @@ static func install_chapter(session: NetSession) -> Dictionary:
 	session.register_interactable({"id": "engrave_plate", "type": "objective", "room": GameConst.PROOF_ROOM_ID,
 		"position": plate, "name": "Placa", "label": "Gravar a placa", "duration": ENGRAVE_SECONDS,
 		"on_complete": Callable(missions, "_on_plate_engraved")})
-	return {"training": training, "missions": missions}
+	missions.register_start(GameConst.PROOF_ROOM_ID, START_POS)
+	var temple := TempleSystem.new(session, missions)
+	session.register_system(temple)
+	session.player_joined.connect(temple.on_player_joined)
+	session.player_resumed.connect(temple.on_player_resumed)
+	return {"training": training, "missions": missions, "temple": temple}

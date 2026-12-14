@@ -19,14 +19,18 @@ var bus: Node
 func _ready() -> void:
 	bus = UiTheme.default_bus()
 	var ui_scale := 1.0
+	var contrast := false
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--capture":
 			capture_mode = true
+		elif arg == "--contrast":
+			contrast = true
 		elif arg.begins_with("--scale="):
 			ui_scale = float(arg.substr(8))
 	var settings := UiTheme.settings_node()
 	if settings != null:
 		settings.set_value("ui_scale", ui_scale)
+		settings.set_value("high_contrast", contrast)
 	_build_world()
 	hud = UiHud.new(bus)
 	add_child(hud)

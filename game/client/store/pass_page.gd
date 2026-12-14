@@ -1,83 +1,171 @@
 class_name PassPage
 extends VBoxContainer
-## Aba "Passe da estação": medalhas bloqueada / alcançada / resgatada, duas trilhas com a mesma
-## progressão, barra de XP do patamar, data de encerramento no horário local e compra do passe.
+## Aba "Passe da estação": cabeçalho da temporada, barra de XP com rótulo acima, duas trilhas de
+## medalhas (bloqueada, alcançada, resgatada e premium sem passe), painel do patamar em foco com
+## nome e símbolo do prêmio, paginação e compra do passe.
 
 const PER_PAGE := 9
-const MEDAL_SIZE := Vector2(96, 96)
-const ART := "res://client/store/art/"
-const MEDAL_FILES := {"locked": "medalha-bloqueada.png", "reached": "medalha-alcancada.png", "claimed": "medalha-resgatada.png"}
-const STATE_NAMES := {"locked": "Bloqueada", "reached": "Alcançada", "claimed": "Resgatada"}
+const SECTION_GAP := 12
+const ROW_GAP := 12
+const TRACK_LABEL_WIDTH := 170.0
+const TRACK_LABEL_SIZE := 26
+const XP_BAR_MIN := Vector2(900, 34)
+const FOCUS_ICON_SIZE := Vector2(64, 64)
+const FOCUS_GAP := 16
+const PAGE_BUTTON_WIDTH := 250.0
+const FOCUS_START_TIER := 1
+const XP_CAPTION := "Progresso da temporada"
+const XP_VALUE := "%d / %d XP · %d XP por patamar"
+const PAGE_RANGE := "Patamares %d a %d de %d"
+const HINT_LOCKED := "Faltam %d XP para chegar a este patamar."
+const HINT_PREMIUM := "Compre o passe para receber."
+const HINT_CLAIMED := "Resgatado na sua conta. Toque para equipar ou remover."
+const HINT_REACHED := "Patamar alcançado."
+const VERIFYING_TEXT := "Verificando pagamento…"
+const ASK_TEXT := "Confirmar a compra do passe (%s) na conta %s?"
+const PASS_ACTIVE_TEXT := "Passe ativo. %d prêmios premium já alcançados foram entregues."
+const REFUND_NOTE := " XP e prêmios gratuitos foram preservados."
 
 var session: StoreSession
 var page := 0
-var medals: Array[Button] = []
+var medals: Array[PassMedal] = []
 var prev_button: Button
 var next_button: Button
 var buy_button: Button
 var confirm_button: Button
 var sim_confirm_button: Button
 var sim_refund_button: Button
-var progress: UiMeter
+var xp_bar: StoreMeter
+var _title: Label
+var _season: Label
+var _xp_value: Label
+var _page_label: Label
 var _free_row: HBoxContainer
 var _premium_row: HBoxContainer
-var _title: Label
-var _detail: Label
-var _season: Label
+var _focus_icon: TextureRect
+var _focus_meta: Label
+var _focus_name: Label
+var _focus_hint: Label
+var _message: Label
 var _asking := false
-var _textures: Dictionary = {}
+var _rows: Array = []
+var _focus_tier := FOCUS_START_TIER
+var _focus_track := "free"
 
 
 func _init(store_session: StoreSession) -> void:
 	session = store_session
-	add_theme_constant_override("separation", 12)
-	_title = Label.new()
-	_title.theme_type_variation = "TitleLabel"
+	add_theme_constant_override("separation", SECTION_GAP)
+	_title = StoreStyle.label("", StoreStyle.SIZE_TITLE, StoreStyle.INK, true)
 	add_child(_title)
-	_season = Label.new()
+	_season = StoreStyle.label("", StoreStyle.SIZE_BODY, StoreStyle.INK)
 	add_child(_season)
+	add_child(_build_xp())
 	_free_row = _row("Gratuito")
 	_premium_row = _row("Premium")
-	progress = UiMeter.new(UiTheme.BRASS, Vector2(900, 26))
-	add_child(progress)
-	_detail = Label.new()
-	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_detail.custom_minimum_size = Vector2(1000, 60)
-	add_child(_detail)
+	add_child(_build_focus())
+	_message = StoreStyle.label("", StoreStyle.SIZE_SMALL, StoreStyle.INK)
+	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	add_child(_message)
 	add_child(_build_actions())
-	page = clampi((maxi(session.service.passe.tier(session.account_id), 1) - 1) / PER_PAGE, 0, _last_page())
+	var current := maxi(session.service.passe.tier(session.account_id), FOCUS_START_TIER)
+	page = clampi((current - 1) / PER_PAGE, 0, _last_page())
+	_focus_tier = current
 	session.changed.connect(refresh)
 	refresh()
 
 
-func _row(label: String) -> HBoxContainer:
+func _row(track_name: String) -> HBoxContainer:
 	var holder := HBoxContainer.new()
-	holder.add_theme_constant_override("separation", 14)
-	var l := Label.new()
-	l.text = label
-	l.custom_minimum_size = Vector2(130, 0)
+	holder.add_theme_constant_override("separation", ROW_GAP)
+	var l := StoreStyle.label(track_name, TRACK_LABEL_SIZE, StoreStyle.INK, true)
+	l.custom_minimum_size = Vector2(TRACK_LABEL_WIDTH, 0)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	holder.add_child(l)
 	add_child(holder)
 	return holder
 
 
+func _build_xp() -> Control:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	var head := HBoxContainer.new()
+	head.add_child(StoreStyle.label(XP_CAPTION, StoreStyle.SIZE_BODY, StoreStyle.INK))
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(gap)
+	_xp_value = StoreStyle.label("", StoreStyle.SIZE_BODY, StoreStyle.INK)
+	head.add_child(_xp_value)
+	col.add_child(head)
+	xp_bar = StoreMeter.new(XP_BAR_MIN)
+	xp_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_child(xp_bar)
+	return col
+
+
+func _build_focus() -> Control:
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override("panel", StoreStyle.inset_box())
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", FOCUS_GAP)
+	box.add_child(row)
+	_focus_icon = TextureRect.new()
+	_focus_icon.custom_minimum_size = FOCUS_ICON_SIZE
+	_focus_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_focus_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_focus_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(_focus_icon)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 2)
+	_focus_meta = StoreStyle.label("", StoreStyle.SIZE_BODY, StoreStyle.INK)
+	_focus_name = StoreStyle.label("", StoreStyle.SIZE_NAME, StoreStyle.INK, true)
+	_focus_hint = StoreStyle.label("", StoreStyle.SIZE_BODY, StoreStyle.INK)
+	col.add_child(_focus_meta)
+	col.add_child(_focus_name)
+	col.add_child(_focus_hint)
+	row.add_child(col)
+	return box
+
+
 func _build_actions() -> Control:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	prev_button = _btn(row, "‹ Patamares anteriores", func() -> void: _turn(-1))
-	next_button = _btn(row, "Próximos patamares ›", func() -> void: _turn(1))
-	buy_button = _btn(row, "Comprar passe", _on_buy)
-	confirm_button = _btn(row, "Confirmar compra", _on_confirm)
-	sim_confirm_button = _btn(row, "Simular: plataforma confirma", _on_sim_confirm)
-	sim_refund_button = _btn(row, "Simular: estorno do passe", _on_sim_refund)
+	row.add_theme_constant_override("separation", 12)
+	prev_button = _page_button(row, "‹ Patamares anteriores", func() -> void: _turn(-1))
+	_page_label = StoreStyle.label("", StoreStyle.SIZE_BODY, StoreStyle.INK)
+	_page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_page_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(_page_label)
+	next_button = _page_button(row, "Próximos patamares ›", func() -> void: _turn(1))
+	sim_confirm_button = _minor(row, "Simular: plataforma confirma", _on_sim_confirm)
+	sim_refund_button = _minor(row, "Simular: estorno do passe", _on_sim_refund)
+	buy_button = _cta(row, "Comprar passe", _on_buy)
+	confirm_button = _cta(row, "Confirmar compra", _on_confirm)
 	return row
 
 
-func _btn(parent: Control, text: String, callback: Callable) -> Button:
+func _page_button(parent: Control, text_value: String, callback: Callable) -> Button:
 	var b := Button.new()
-	b.text = text
+	b.text = text_value
 	b.pressed.connect(callback)
+	StoreStyle.style_button(b, false, StoreStyle.SIZE_SECONDARY, PAGE_BUTTON_WIDTH, StoreStyle.HEIGHT_SECONDARY)
+	parent.add_child(b)
+	return b
+
+
+func _cta(parent: Control, text_value: String, callback: Callable) -> Button:
+	var b := Button.new()
+	b.text = text_value
+	b.pressed.connect(callback)
+	StoreStyle.style_button(b, true, StoreStyle.SIZE_CTA, StoreStyle.WIDTH_CTA_WIDE, StoreStyle.HEIGHT_CTA)
+	parent.add_child(b)
+	return b
+
+
+func _minor(parent: Control, text_value: String, callback: Callable) -> Button:
+	var b := Button.new()
+	b.text = text_value
+	b.pressed.connect(callback)
+	StoreStyle.style_button(b, false, StoreStyle.SIZE_MINOR, 0.0, StoreStyle.HEIGHT_MINOR)
 	parent.add_child(b)
 	return b
 
@@ -86,30 +174,20 @@ func _last_page() -> int:
 	return (session.service.ctx.catalog.tier_count() - 1) / PER_PAGE
 
 
-func _texture(state: String) -> Texture2D:
-	if not _textures.has(state):
-		_textures[state] = load(ART + String(MEDAL_FILES[state])) as Texture2D
-	return _textures[state] as Texture2D
-
-
 func refresh() -> void:
 	var passe := session.service.passe
 	var account := session.account_id
-	var rows := passe.track_view(account)
-	var tier := passe.tier(account)
+	var catalog := session.service.ctx.catalog
+	var has_pass := passe.has_premium(account)
 	var info := passe.season_info()
-	_title.text = "%s · patamar %d de %d" % [info["name"], tier, session.service.ctx.catalog.tier_count()]
+	_rows = passe.track_view(account)
+	_title.text = "%s · patamar %d de %d" % [info["name"], passe.tier(account), catalog.tier_count()]
 	_season.text = _season_text(info)
-	var per := session.service.ctx.catalog.xp_per_tier()
-	progress.font_size = UiTheme.FONT_SIZE
-	progress.fill = UiTheme.BRASS
-	progress.border = UiTheme.INK
-	progress.set_values(float(passe.pass_xp(account)), float(session.service.ctx.catalog.total_pass_xp()),
-		"%d / %d XP · %d XP por patamar" % [passe.pass_xp(account), session.service.ctx.catalog.total_pass_xp(), per])
-	_fill_medals(rows)
-	prev_button.disabled = page <= 0
-	next_button.disabled = page >= _last_page()
-	_update_buy(passe.has_premium(account), bool(info["ended"]))
+	_update_xp(passe.pass_xp(account), catalog)
+	_fill_medals(has_pass)
+	_update_paging()
+	_update_buy(has_pass, bool(info["ended"]))
+	_show_focus()
 
 
 func _season_text(info: Dictionary) -> String:
@@ -118,7 +196,21 @@ func _season_text(info: Dictionary) -> String:
 	return "Encerra em %s (horário local) · faltam %d dias" % [info["end_text"], info["days_left"]]
 
 
-func _fill_medals(rows: Array) -> void:
+func _update_xp(xp: int, catalog: StoreCatalog) -> void:
+	var total := catalog.total_pass_xp()
+	xp_bar.set_values(float(xp), float(total))
+	_xp_value.text = XP_VALUE % [xp, total, catalog.xp_per_tier()]
+
+
+func _update_paging() -> void:
+	var first := page * PER_PAGE + 1
+	var last := mini((page + 1) * PER_PAGE, _rows.size())
+	_page_label.text = PAGE_RANGE % [first, last, _rows.size()]
+	prev_button.disabled = page <= 0
+	next_button.disabled = page >= _last_page()
+
+
+func _fill_medals(has_pass: bool) -> void:
 	var focused := -1
 	for i in medals.size():
 		if medals[i].has_focus():
@@ -129,48 +221,52 @@ func _fill_medals(rows: Array) -> void:
 		var row_box := _free_row if track == "free" else _premium_row
 		for i in PER_PAGE:
 			var index := page * PER_PAGE + i
-			if index >= rows.size():
-				continue
-			var cell: Dictionary = rows[index][track]
-			row_box.add_child(_medal(index + 1, track, cell))
+			if index >= _rows.size():
+				break
+			var cell: Dictionary = _rows[index][track]
+			var medal := PassMedal.new()
+			medal.setup(index + 1, track, cell, has_pass)
+			medal.focus_entered.connect(_describe.bind(index + 1, track, cell))
+			medal.pressed.connect(_on_medal.bind(cell))
+			row_box.add_child(medal)
+			medals.append(medal)
 	if focused >= 0 and focused < medals.size():
 		medals[focused].grab_focus.call_deferred()
 
 
-func _medal(tier: int, track: String, cell: Dictionary) -> Button:
-	var b := Button.new()
-	b.icon = _texture(String(cell["state"]))
-	b.expand_icon = true
-	b.custom_minimum_size = MEDAL_SIZE + Vector2(40, 40)
-	b.text = str(tier)
-	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-	b.tooltip_text = "%s · %s" % [cell["name"], STATE_NAMES[cell["state"]]]
-	for style in ["normal", "hover", "pressed", "disabled"]:
-		b.add_theme_stylebox_override(style, StyleBoxEmpty.new())
-	b.add_theme_stylebox_override("focus", UiTheme.flat(Color(0, 0, 0, 0), UiTheme.HC_FOCUS, 4, 10, 0))
-	for color_name in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(color_name, UiTheme.INK)
-	b.focus_entered.connect(_describe.bind(tier, track, cell))
-	b.pressed.connect(_on_medal.bind(cell))
-	medals.append(b)
-	return b
-
-
 func _describe(tier: int, track: String, cell: Dictionary) -> void:
-	var extra := ""
-	if cell["state"] == "reached" and track == "premium":
-		extra = " Compre o passe para receber."
-	_detail.text = "Patamar %d · %s · %s — %s.%s" % [tier, "Gratuito" if track == "free" else "Premium",
-		cell["name"], STATE_NAMES[cell["state"]], extra]
+	_focus_tier = tier
+	_focus_track = track
+	_show_reward(tier, track, cell)
 
 
-func _on_medal(cell: Dictionary) -> void:
-	if cell["state"] == "claimed":
-		var it := session.service.ctx.catalog.item(String(cell["id"]))
-		if String(it.get("slot", "")) != "":
-			session.toggle_equip(String(cell["id"]))
-	_detail.text = _detail.text + (" " + session.message if session.message != "" else "")
+## Mostra o patamar em foco: símbolo do prêmio, nome, trilha e estado, com a dica do que fazer.
+func _show_focus() -> void:
+	if _rows.is_empty():
+		return
+	var index := clampi(_focus_tier - 1, 0, _rows.size() - 1)
+	_show_reward(index + 1, _focus_track, _rows[index][_focus_track])
+
+
+func _show_reward(tier: int, track: String, cell: Dictionary) -> void:
+	var state := String(cell["state"])
+	_focus_icon.texture = StoreStyle.symbol_for_kind(String(cell["kind"]))
+	_focus_meta.text = "Patamar %d · %s · %s" % [tier, PassMedal.TRACK_NAMES.get(track, track), PassMedal.STATE_NAMES.get(state, state)]
+	_focus_name.text = String(cell["name"])
+	_focus_hint.text = _hint_for(tier, state, track == "premium")
+
+
+func _hint_for(tier: int, state: String, premium: bool) -> String:
+	var passe := session.service.passe
+	if state == "locked":
+		var catalog := session.service.ctx.catalog
+		var missing := maxi(tier * catalog.xp_per_tier() - passe.pass_xp(session.account_id), 0)
+		return HINT_LOCKED % missing
+	if state == "reached" and premium and not passe.has_premium(session.account_id):
+		return HINT_PREMIUM
+	if state == "claimed":
+		return HINT_CLAIMED
+	return HINT_REACHED
 
 
 func _update_buy(premium: bool, ended: bool) -> void:
@@ -180,16 +276,33 @@ func _update_buy(premium: bool, ended: bool) -> void:
 	buy_button.text = "Comprar passe · %s" % price
 	buy_button.visible = not premium and not verifying and not ended and session.service.ctx.enabled and not _asking
 	confirm_button.visible = _asking and not premium and not verifying
-	confirm_button.text = "Confirmar %s na conta %s" % [price, session.account_id]
+	confirm_button.text = "Confirmar %s" % price
 	sim_confirm_button.visible = verifying
 	sim_refund_button.visible = premium
+	_update_message(price, verifying)
+
+
+func _update_message(price: String, verifying: bool) -> void:
 	if verifying:
-		_detail.text = "Verificando pagamento…"
+		_message.text = VERIFYING_TEXT
+	elif _asking:
+		_message.text = ASK_TEXT % [price, session.account_id]
+	else:
+		_message.text = session.message
 
 
 func _turn(delta: int) -> void:
 	page = clampi(page + delta, 0, _last_page())
 	refresh()
+
+
+func _on_medal(cell: Dictionary) -> void:
+	if cell["state"] == "claimed":
+		var it := session.service.ctx.catalog.item(String(cell["id"]))
+		if String(it.get("slot", "")) != "":
+			session.toggle_equip(String(cell["id"]))
+	if session.message != "":
+		_message.text = session.message
 
 
 func _on_buy() -> void:
@@ -207,9 +320,9 @@ func _on_confirm() -> void:
 func _on_sim_confirm() -> void:
 	var res := session.platform_confirms(StoreRules.PASS_PRODUCT_ID)
 	if res["ok"]:
-		_detail.text = "Passe ativo. %d prêmios premium já alcançados foram entregues." % (res["retroactive"] as Array).size()
+		_message.text = PASS_ACTIVE_TEXT % (res["retroactive"] as Array).size()
 
 
 func _on_sim_refund() -> void:
 	session.platform_refunds(StoreRules.PASS_PRODUCT_ID)
-	_detail.text = session.message + " XP e prêmios gratuitos foram preservados."
+	_message.text = session.message + REFUND_NOTE

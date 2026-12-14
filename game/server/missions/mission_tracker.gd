@@ -10,6 +10,7 @@ var profile: MissionProfile
 var catalog: MissionCatalog
 var progress: Dictionary = {}      # mission_id -> {step: Array de valores distintos}
 var _done_in_run: Dictionary = {}  # mission_id -> true
+var failed: Dictionary = {}        # mission_id -> true (falhou nesta instância; não é conta)
 var log: Dictionary = _new_log()
 
 
@@ -37,6 +38,8 @@ func state_of(mission_id: String) -> String:
 		return MissionIds.STATE_LOCKED
 	if profile.is_completed(mission_id):
 		return MissionIds.STATE_COMPLETED
+	if failed.has(mission_id):
+		return MissionIds.STATE_FAILED
 	if progress.has(mission_id):
 		return MissionIds.STATE_ACTIVE
 	return MissionIds.STATE_AVAILABLE if is_eligible(def) else MissionIds.STATE_LOCKED
@@ -190,3 +193,14 @@ func dialogue_context(run_flags: Dictionary = {}, level: int = 1) -> Dictionary:
 		"run": run_flags.duplicate(),
 		"level": level,
 	}
+
+
+## Relógio zerou ou a expedição falhou: as missões iniciadas e não concluídas viram "failed".
+## A conta não muda: a conclusão anterior continua valendo e a próxima instância recomeça.
+func mark_failed() -> Array:
+	var marked: Array = []
+	for mission_id in progress:
+		if not profile.is_completed(mission_id) and not failed.has(mission_id):
+			failed[mission_id] = true
+			marked.append(mission_id)
+	return marked

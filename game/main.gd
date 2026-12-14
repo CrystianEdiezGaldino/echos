@@ -7,6 +7,7 @@ extends Node3D
 ##         --capture=caminho.png (salva uma captura após alguns segundos e sai)
 ##         --demo-walk (o personagem anda sozinho em quadrado, para gravações do histórico)
 ##         --demo-echo (placa, 4 s parado, V, corrida até a grade: gravação do histórico)
+##         --demo-templo (Iara, Iniciar expedição, M02 curto, três altares e sino trancado)
 
 const ROOM_SCENE := "res://world/rooms/proof_room.tscn"
 const ARI_SCENE := "res://art/models/ari/Ari.glb"
@@ -28,7 +29,9 @@ var _chapter: Dictionary = {}
 var _dialogue: DialogueController
 var _vfx: RenderVfx
 var _training: TrainingPresenter
+var _temple: TemplePresenter
 var _demo_training := false
+var _demo_temple := false
 var _reconnect_demo := false
 var _demo_dropped := false
 var _drop_in := 0.0
@@ -48,6 +51,7 @@ func _ready() -> void:
 	_demo_walk = opts["demo_walk"]
 	_demo_echo = opts["demo_echo"]
 	_demo_training = opts["demo_training"]
+	_demo_temple = opts["demo_temple"]
 	if opts["mode"] == "server":
 		_start_server(opts["port"], "*")
 		return
@@ -78,6 +82,7 @@ static func parse_options(args: PackedStringArray) -> Dictionary:
 		"demo_walk": false,
 		"demo_echo": false,
 		"demo_training": false,
+		"demo_temple": false,
 		"reconnect": false,
 	}
 	for arg in args:
@@ -103,6 +108,8 @@ static func parse_options(args: PackedStringArray) -> Dictionary:
 			opts["reconnect"] = true
 		elif arg == "--demo-training":
 			opts["demo_training"] = true
+		elif arg == "--demo-templo":
+			opts["demo_temple"] = true
 		elif arg == "--demo-echo":
 			opts["demo_echo"] = true
 	return opts
@@ -226,8 +233,14 @@ func _build_chapter_presentation() -> void:
 	var ghost := EchoGhostAnimator.new()
 	add_child(ghost)
 	ghost.setup(_echo_fx)
+	var temple := TemplePresenter.new()
+	temple.vfx = _vfx
+	_temple = temple
+	add_child(temple)
 	if _demo_training:
 		_local.demo = DemoTrainingScript.new(_dialogue, _local, _presenter.plate_position(), _presenter.gate_position())
+	if _demo_temple:
+		_local.demo = DemoTempleScript.new(_dialogue, _local, _presenter.plate_position(), _presenter.gate_position())
 
 
 ## Queda de rede e volta (reconnect). Sem R, o cliente tenta sozinho depois de RECONNECT_DELAY.

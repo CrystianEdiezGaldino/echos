@@ -18,8 +18,39 @@ const MARKER_SIZE := Vector2(40, 40)
 const MARKER_FONT := 20
 const SYMBOL_DIR := "simbolos/"
 const HUD_DIR := "hud/"
+const PORTRAIT_DIR := "retratos/"
+const ACCENTS := {
+	"á": "a", "à": "a", "â": "a", "ã": "a", "ä": "a", "é": "e", "è": "e", "ê": "e", "ë": "e",
+	"í": "i", "ì": "i", "î": "i", "ï": "i", "ó": "o", "ò": "o", "ô": "o", "õ": "o", "ö": "o",
+	"ú": "u", "ù": "u", "û": "u", "ü": "u", "ç": "c", "ñ": "n",
+}
 
 static var _scaled: Dictionary = {}
+
+
+## Id do retrato: o campo `portrait` das estatísticas, ou o nome em minúsculas, sem acento.
+static func portrait_key(stats: Dictionary, fallback_id: String) -> String:
+	var explicit := str(stats.get("portrait", ""))
+	if explicit != "":
+		return explicit
+	return portrait_id(str(stats.get("name", fallback_id)))
+
+
+static func portrait_id(raw: String) -> String:
+	var out := raw.strip_edges().to_lower()
+	for accented in ACCENTS.keys():
+		out = out.replace(accented, ACCENTS[accented])
+	return out.replace(" ", "_")
+
+
+## Retrato pintado em art/ui/retratos/<id>.png. Nulo se o arquivo ainda não existe.
+static func portrait(portrait_key_value: String) -> Texture2D:
+	if portrait_key_value == "":
+		return null
+	var path := UiTheme.ART + PORTRAIT_DIR + portrait_key_value + ".png"
+	if not ResourceLoader.exists(path):
+		return null
+	return load(path) as Texture2D
 
 
 ## Medida lógica da forja convertida para pixels do HUD.

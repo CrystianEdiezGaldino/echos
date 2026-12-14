@@ -906,6 +906,27 @@
       "escala_effekseer_m": 2.0,
       "effekseer": "../godot/effekseer/eco-rastro/eco-rastro.efkproj",
       "origem": "07 Eco: rastro descontínuo; 08 trilha de pontos"
+    },
+    {
+      "nome": "estado-marcado",
+      "imagem": "estado-marcado.png",
+      "atlas": "estado-marcado.json",
+      "quadros": 16,
+      "quadro_px": [
+        128,
+        128
+      ],
+      "fps": 12,
+      "duracao_s": 1.333,
+      "laco": true,
+      "tipo": "em pé, billboard centrado sobre a cabeça do alvo; preso ao personagem",
+      "pivo": [
+        0.5,
+        0.5
+      ],
+      "escala_effekseer_m": 1.2,
+      "altura_m": 1.9,
+      "origem": "Marca de alvo (perigo): anel com seta para baixo e três traços girando; status 'mark' do servidor"
     }
   ]
 }

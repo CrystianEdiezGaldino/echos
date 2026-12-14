@@ -143,10 +143,17 @@ func _draw() -> void:
 	var frac := _fraction(meter)
 	if ghost_fraction <= frac + 0.001:
 		return
-	var w := size.x
+	var box := _track_box(meter)
 	var fill: Color = meter.get("fill")
 	var tint := Color(fill.lerp(UiTheme.CREAM, TINT_MIX), TINT_ALPHA)
-	var x0 := maxf(w * frac, INSET)
-	var x1 := minf(w * ghost_fraction, w - INSET)
+	var x0 := maxf(box.position.x + box.size.x * frac, box.position.x + INSET)
+	var x1 := minf(box.position.x + box.size.x * ghost_fraction, box.end.x - INSET)
 	if x1 > x0:
-		draw_rect(Rect2(x0, INSET, x1 - x0, size.y - INSET * 2.0), tint)
+		draw_rect(Rect2(x0, box.position.y + INSET, x1 - x0, box.size.y - INSET * 2.0), tint)
+
+
+## Trilho do medidor (sem a faixa de texto, se houver); o medidor inteiro se não disser.
+func _track_box(meter: Object) -> Rect2:
+	if meter.has_method("track_box"):
+		return meter.call("track_box")
+	return Rect2(Vector2.ZERO, size)

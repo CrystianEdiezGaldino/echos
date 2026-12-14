@@ -22,11 +22,27 @@ const BUTTON_PAD_H := 40
 const FONT_SIZE_SMALL := 16
 const FONT_SIZE_TITLE := 30
 
+## Tipografia dos menus de papel (o HUD continua com FONT_SIZE e a serifa de tecla).
+const MENU_FONT_SIZE := 22
+const MENU_BUTTON_SIZE := 26
+const MENU_TITLE_SIZE := 30
+const MENU_HINT_SIZE := 18
+const FOCUS_GOLD := Color("#FFD76A")
+const FOCUS_RING_WIDTH := 4
+const FOCUS_RING_RADIUS := 8
+const FOCUS_RING_GAP := 6
+const FOCUS_GLOW_ALPHA := 0.45
+const FOCUS_GLOW_SIZE := 10
+const CARD_NAVY := Color("#1B2D4E")
+const CARD_RADIUS := 14
+
 const SERIF_NAMES: Array[String] = ["Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman", "serif"]
 const SERIF_WEIGHT := 700
+const TEXT_WEIGHT := 400
 
 static var _cache: Dictionary = {}
 static var _serif: Font
+static var _text: Font
 
 
 ## Textura em metade do tamanho (cache). Nula se o arquivo não existir.
@@ -69,6 +85,26 @@ static func serif_font() -> Font:
 		f.font_weight = SERIF_WEIGHT
 		_serif = f
 	return _serif
+
+
+## Serifada de texto corrido (peso regular) para rótulos e descrições dos menus.
+static func text_font() -> Font:
+	if _text == null:
+		var f := SystemFont.new()
+		f.font_names = PackedStringArray(SERIF_NAMES)
+		f.font_weight = TEXT_WEIGHT
+		_text = f
+	return _text
+
+
+## Moldura dourada de foco e de hover para cartões do menu (o foco precisa ser visível sem cor sozinha).
+static func menu_card_box(focused: bool) -> StyleBoxFlat:
+	var sb := flat(CARD_NAVY, FOCUS_GOLD if focused else BRASS, 5 if focused else 3, CARD_RADIUS, 0)
+	sb.bg_color = Color(CARD_NAVY, 0.96)
+	if focused:
+		sb.shadow_color = Color(FOCUS_GOLD, FOCUS_GLOW_ALPHA)
+		sb.shadow_size = FOCUS_GLOW_SIZE
+	return sb
 
 
 static func settings_node() -> Node:
@@ -132,9 +168,33 @@ static func build(kind: String = "hud", high_contrast: bool = false) -> Theme:
 	_setup_panels(t, menu, high_contrast)
 	_setup_buttons(t, high_contrast)
 	_setup_toggles_sliders(t, high_contrast, text)
-	if not menu:
+	if menu:
+		_setup_menu_type(t, high_contrast)
+	else:
 		UiHudTheme.apply(t, high_contrast)
 	return t
+
+
+## Menus: serifa em títulos, botões e rótulos; foco com anel dourado externo.
+static func _setup_menu_type(t: Theme, hc: bool) -> void:
+	t.set_font("font", "Label", text_font())
+	t.set_font_size("font_size", "Label", MENU_FONT_SIZE)
+	t.set_font("font", "TitleLabel", serif_font())
+	t.set_font_size("font_size", "TitleLabel", MENU_TITLE_SIZE)
+	t.set_font("font", "HintLabel", text_font())
+	t.set_font_size("font_size", "HintLabel", MENU_HINT_SIZE)
+	t.set_font("font", "Button", serif_font())
+	t.set_font_size("font_size", "Button", MENU_BUTTON_SIZE)
+	t.set_stylebox("focus", "Button", _menu_focus_box(hc))
+
+
+static func _menu_focus_box(hc: bool) -> StyleBoxFlat:
+	if hc:
+		return flat(Color(0, 0, 0, 0), HC_FOCUS, 4, 2, 8)
+	## Sem sombra: com fundo transparente, a sombra dourada tingiria o interior do botão.
+	var sb := flat(Color(0, 0, 0, 0), FOCUS_GOLD, FOCUS_RING_WIDTH, FOCUS_RING_RADIUS, 0)
+	sb.set_expand_margin_all(FOCUS_RING_GAP)
+	return sb
 
 
 static func _setup_labels(t: Theme, text: Color, on_paper: bool) -> void:

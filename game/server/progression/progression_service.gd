@@ -61,6 +61,34 @@ func create_character(account_id: String, character_id: String, display_name: St
 	return {"ok": res["ok"], "created": res["ok"], "error": res["error"]}
 
 
+# --- Itens de missão ---
+
+## Concede um item ao personagem uma única vez (chave personagem|item). Seguro para repetir:
+## a segunda chamada devolve duplicate=true e não grava nada. Registro novo; nada se apaga.
+## Resposta: {ok, created, duplicate, error}
+func grant_item(character_id: String, item_id: String, run_id: String) -> Dictionary:
+	if character_id == "" or item_id == "" or character_id.contains(RewardOutbox.KEY_SEPARATOR) \
+			or item_id.contains(RewardOutbox.KEY_SEPARATOR):
+		return {"ok": false, "created": false, "duplicate": false, "error": "item_invalido"}
+	if not repo.has_record(PersistRepository.CHARACTER, character_id):
+		return {"ok": false, "created": false, "duplicate": false, "error": "personagem_desconhecido"}
+	var key := RewardOutbox.KEY_SEPARATOR.join([character_id, item_id])
+	if repo.has_record(PersistRepository.ITEM, key):
+		return {"ok": true, "created": false, "duplicate": true, "error": ""}
+	var res := repo.commit([PersistRepository.insert_op(PersistRepository.ITEM, key, {
+		"character_id": character_id, "item_id": item_id, "run_id": run_id})])
+	return {"ok": res["ok"], "created": res["ok"], "duplicate": false, "error": res["error"]}
+
+
+## Itens que o personagem já tem (para o resumo e para os testes de persistência).
+func items_of(character_id: String) -> Array:
+	var out: Array = []
+	for rec: Dictionary in repo.list_records(PersistRepository.ITEM):
+		if rec.get("character_id", "") == character_id:
+			out.append(rec["item_id"])
+	return out
+
+
 # --- Entrega de etapa ---
 
 ## Entrega a conclusão de uma etapa para um personagem. Seguro para repetir.

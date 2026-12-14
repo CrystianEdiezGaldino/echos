@@ -9,6 +9,7 @@ var net := NetClient.new()
 var prediction := PlayerPrediction.new()
 var dir := Vector2.ZERO
 var events: Array[Dictionary] = []   # {kind: String, data: Dictionary}, na ordem de chegada
+var last_ack: Dictionary = {}        # confirmação do último estado recebido
 var _intents: Array[String] = []
 
 
@@ -76,6 +77,7 @@ func first_data(kind: String) -> Dictionary:
 
 func _on_state(state: Dictionary) -> void:
 	if state.has("ack"):
+		last_ack = state["ack"]
 		prediction.reconcile(state["ack"])
 
 

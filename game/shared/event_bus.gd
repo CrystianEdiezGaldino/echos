@@ -70,6 +70,7 @@ signal combat_result(result: String, target_id: String, source_id: String)
 signal combat_status(target_id: String, status: String, seconds: float)
 signal training_dummy_changed(dummy_id: String, pos: Vector3, hp: int, hp_max: int)
 signal mission_context_changed(context: Dictionary)
+signal item_collected(item_id: String, character_id: String, run_id: String)
 
 # --- Diálogo ---
 signal dialogue_line_meta(meta: Dictionary)  # logo antes de dialogue_line: speaker_id, speaker_kind ("npc"|"mob"), expression, portrait, choices

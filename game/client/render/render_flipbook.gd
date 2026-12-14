@@ -34,7 +34,8 @@ func _process(delta: float) -> void:
 
 
 ## Toca um efeito na posição (mundo, metros). Opções: "laco" (bool), "vida" (s), "tamanho" (Vector2 em m:
-## largura e comprimento do quad). Devolve o handle para stop()/move(); NO_HANDLE se o nome não existe.
+## largura e comprimento do quad), "cor" (Color que tinge a textura; padrão: a cor do catálogo, branco = sem tinta). Devolve o handle
+## para stop()/move(); NO_HANDLE se o nome não existe.
 func play(nome: String, posicao: Vector3, direcao: Vector3 = Vector3.RIGHT, opcoes: Dictionary = {}) -> int:
 	if not catalog.has(nome):
 		push_error("RenderFlipbook: efeito '%s' não está no catálogo" % nome)
@@ -45,6 +46,7 @@ func play(nome: String, posicao: Vector3, direcao: Vector3 = Vector3.RIGHT, opco
 	if size == Vector2.ZERO:
 		size = RenderVfxCatalog.default_size(entry)
 	_configure(slot, entry, size)
+	(slot.material_override as StandardMaterial3D).albedo_color = opcoes.get("cor", entry.get("cor", Color.WHITE))
 	var handle := _next_handle
 	_next_handle += 1
 	var state := {

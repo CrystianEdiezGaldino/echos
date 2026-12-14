@@ -71,6 +71,19 @@ func disconnect_from_server() -> void:
 	drop_connection()
 	resume_token = ""
 	player_id = ""
+	_release_host()
+
+
+func _exit_tree() -> void:
+	_release_host()
+
+
+## Libera o host ENet (o aviso de saída já foi enviado pelo flush de drop_connection).
+func _release_host() -> void:
+	if _host_created:
+		_host.destroy()
+		_host_created = false
+	_peer = null
 
 
 ## Ação de grupo (voto de reinício, expulsão). Confiável; a resposta chega como party_result.

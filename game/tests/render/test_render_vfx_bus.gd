@@ -208,6 +208,35 @@ func test_attach_follows_its_target() -> void:
 	check(not vfx.flipbook.is_active(handle), "stop encerra o efeito preso")
 
 
+func test_mark_attaches_above_the_target_head() -> void:
+	var pair := _vfx()
+	var vfx: RenderVfx = pair[0]
+	var target := Node3D.new()
+	tree.root.add_child(target)
+	_nodes.append(target)
+	target.position = Vector3(2, 0, 1)
+	var handle := vfx.attach("estado-marcado", target)
+	check(handle != RenderFlipbook.NO_HANDLE, "estado-marcado toca preso ao alvo")
+	check(vfx.flipbook.slot_of(handle).position.is_equal_approx(Vector3(2, 1.9, 1)), "marca nasce sobre a cabeça")
+	target.position = Vector3(-1, 0, 0)
+	vfx._process(0.1)
+	check(vfx.flipbook.slot_of(handle).position.is_equal_approx(Vector3(-1, 1.9, 0)), "marca acompanha a cabeça")
+	vfx.stop(handle)
+
+
+func test_empower_attaches_as_looping_status() -> void:
+	var pair := _vfx()
+	var vfx: RenderVfx = pair[0]
+	var target := Node3D.new()
+	tree.root.add_child(target)
+	_nodes.append(target)
+	var handle := vfx.attach("estado-fortalecido", target)
+	check(vfx.flipbook.is_active(handle), "estado-fortalecido toca")
+	vfx._process(10.0)
+	check(vfx.flipbook.is_active(handle), "fica em laço enquanto o estado durar")
+	vfx.stop(handle)
+
+
 func test_play_ability_maps_launch_impact_and_rejects_unknown_phase() -> void:
 	var pair := _vfx()
 	var vfx: RenderVfx = pair[0]

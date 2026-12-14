@@ -32,7 +32,7 @@ var _warnings: Dictionary = {}        # warning_id -> handle
 var _echo_trails: Dictionary = {}     # echo_id -> {path, index, elapsed}
 var _chained: Dictionary = {}         # handle do clipe de entrada -> {nome, posicao, dono}
 var _loops: Dictionary = {}           # dono (altar) -> handle do laço
-var _follows: Dictionary = {}         # handle -> nó que o efeito acompanha
+var _follows: Dictionary = {}         # handle -> {alvo: nó que o efeito acompanha, altura: m acima dele}
 var _dummy_hp: Dictionary = {}        # dummy_id -> último hp visto
 
 
@@ -58,14 +58,16 @@ func play(nome: String, posicao: Vector3, direcao: Vector3 = Vector3.RIGHT, opco
 	return flipbook.play(nome, posicao, direcao, opcoes)
 
 
-## Efeito preso a um nó (estados: queimando, molhado, lento, atordoado, corrupção). Laço até stop().
+## Efeito preso a um nó (estados: queimando, molhado, lento, atordoado, corrupção, fortalecido, marcado).
+## Laço até stop(). A altura do efeito no catálogo (altura_m) soma-se à posição do alvo: a marca fica sobre a cabeça.
 func attach(nome: String, alvo: Node3D, opcoes: Dictionary = {}) -> int:
 	var laco_opcoes := opcoes.duplicate()
 	if not laco_opcoes.has("laco"):
 		laco_opcoes["laco"] = true
-	var handle := flipbook.play(nome, alvo.global_position, Vector3.RIGHT, laco_opcoes)
+	var altura := _height_of(nome)
+	var handle := flipbook.play(nome, alvo.global_position + Vector3.UP * altura, Vector3.RIGHT, laco_opcoes)
 	if handle != RenderFlipbook.NO_HANDLE:
-		_follows[handle] = alvo
+		_follows[handle] = {"alvo": alvo, "altura": altura}
 	return handle
 
 
@@ -231,11 +233,18 @@ func _tick_trails(delta: float) -> void:
 
 func _tick_follows() -> void:
 	for handle in _follows.keys():
-		var alvo = _follows[handle]
+		var seguido: Dictionary = _follows[handle]
+		var alvo = seguido["alvo"]
 		if not is_instance_valid(alvo) or not flipbook.is_active(handle):
 			_follows.erase(handle)
 			continue
-		flipbook.move(handle, (alvo as Node3D).global_position)
+		flipbook.move(handle, (alvo as Node3D).global_position + Vector3.UP * float(seguido["altura"]))
+
+
+func _height_of(nome: String) -> float:
+	if not flipbook.catalog.has(nome):
+		return 0.0
+	return float(flipbook.catalog[nome].get("altura", 0.0))
 
 
 func _play_at_local(nome: String) -> void:

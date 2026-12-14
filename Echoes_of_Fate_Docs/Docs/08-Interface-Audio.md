@@ -75,6 +75,41 @@ Menus, telas, abas, espaços de item, cartões, medalhas e pinos usam a mesma ar
 
   O foco fica calado logo depois de um clique, e a página não toca por cima do clique.
 
+**Barra de técnicas trancada.** O criador aprovou a barra (Q, R, F, C, despertar T, eco V e os 12 ícones) e pediu que ela não seja mexida em hipótese nenhuma. A regra 8 do `game/CONTRATOS.md`, um aviso no topo de cada arquivo da barra e o teste `tests/ui/test_skillbar_lock.gd` (impressão digital do código e das peças) garantem isso. O resto da interface se ajusta em volta dela.
+
+Revisão de UX/UI de 13/12/2026, com capturas em `Interface/previas/revisao-ux`:
+- **Menus:**
+  - painéis, texto (corpo de 22 px, títulos de 30 px) e botões maiores, cabendo de 80% a 150%;
+  - serifa nos títulos e botões, e faixa de título que cresce com o texto;
+  - fundo pintado (`art/ui/telas/fundo-menu.png`);
+  - cartões de personagem com retrato (`art/ui/retratos`);
+  - halo no pino escolhido do mapa;
+  - cartões de membro em "Grupo pronto";
+  - opções em três abas;
+  - resumo sem repetição;
+  - ação principal destacada.
+- **HUD:**
+  - painel do jogador compacto com retrato pintado;
+  - nome do chefe em placa e fase em selo;
+  - legenda de fala com largura pelo texto;
+  - aviso de interação centrado;
+  - zoom do minimapa fora do anel;
+  - setas de aliado com zona proibida sobre a barra e os painéis;
+  - inventário com tinta escura sobre o papel.
+- **Loja e passe:**
+  - aba ativa evidente;
+  - cartões com nome, preço e estado com símbolo;
+  - compra em botão grande;
+  - preço final destacado;
+  - prévia sobre a praia pintada;
+  - barra do passe com trilho;
+  - medalhas com estado escrito;
+  - painel do prêmio do patamar.
+- **Ainda aberto:**
+  - a aparência e a afinidade de Aria (Vendaval), Bram (Maré) e Íris (Brasa) foram inventadas e esperam o criador;
+  - os estilos da loja não seguem o alto contraste;
+  - a 150% a barra do chefe fica estreita.
+
 Efeitos visuais no jogo:
 - Os 43 efeitos em aquarela estão em `game/art/vfx/flipbooks`.
 - O tocador fica em `client/render/render_vfx.gd`. Efeitos de chão vão deitados, e os outros ficam virados para a câmera, sempre em mistura normal.

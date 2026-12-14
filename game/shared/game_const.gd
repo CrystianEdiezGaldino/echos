@@ -131,3 +131,20 @@ const CHAT_REPEAT_LIMIT := 2              # mensagens iguais permitidas dentro d
 const CHAT_REPEAT_WINDOW := 10.0          # s da janela de repetição (tempo de simulação)
 const PING_COOLDOWN := 3.0                # s entre dois pings do mesmo tipo do mesmo jogador
 const SILENCE_SECONDS := 60.0             # s de silêncio aplicado pelo líder
+
+# --- Templo ---
+const TEMPLE_ROOM_ID := "temple_room"
+const TEMPLE_BOUNDS := Rect2(-12.0, -24.0, 24.0, 16.0)     # x -12..12, z -24..-8 (ao norte da sala de prova)
+const TEMPLE_DOOR_IN := Vector3(-9.0, 0.0, -6.5)           # porta na sala de prova
+const TEMPLE_DOOR_OUT := Vector3(-9.0, 0.0, -9.0)          # porta de volta, no templo
+const TEMPLE_SPAWN := Vector3(-9.0, 0.0, -12.0)            # entrada no templo
+const TEMPLE_PROOF_RETURN := Vector3(-9.0, 0.0, -6.0)      # volta à sala de prova
+const TEMPLE_ALTAR_IDS: Array = ["temple_altar_1", "temple_altar_2", "temple_altar_3"]
+const TEMPLE_ALTAR_POS: Array = [Vector3(-8.0, 0.0, -19.0), Vector3(0.0, 0.0, -20.5), Vector3(8.0, 0.0, -19.0)]
+const TEMPLE_BELL_ID := "temple_bell"
+const TEMPLE_BELL_POS := Vector3(0.0, 0.0, -12.5)
+const TEMPLE_DOOR_IN_ID := "temple_door_in"
+const TEMPLE_DOOR_OUT_ID := "temple_door_out"
+const TEMPLE_BELL_LOCKED_TEXT := "Sino trancado: o Cervo ainda não foi libertado."
+const TEMPLE_ALTAR_WAIT_TEXT := "O altar só acende depois de iniciar a expedição."
+const TEMPLE_NOTICE_SECONDS := 3.0         # s de legenda para avisos do templo

@@ -17,8 +17,9 @@ const LEDGER := "ledger"
 const JOURNAL := "journal"
 const ACCOUNT := "account"
 const OUTBOX := "outbox"
+const ITEM := "item"
 
-const INSERT_ONLY: Array[String] = [REWARD, LEDGER]
+const INSERT_ONLY: Array[String] = [REWARD, LEDGER, ITEM]
 
 
 static func insert_op(collection: String, key: String, value: Dictionary) -> Dictionary:

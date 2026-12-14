@@ -27,6 +27,7 @@ const STATE_LOCKED := "locked"
 const STATE_AVAILABLE := "available"
 const STATE_ACTIVE := "active"
 const STATE_COMPLETED := "completed"
+const STATE_FAILED := "failed"
 
 # Finais registrados no diário.
 const FINAL_NILO_LIVRE := "nilo_livre"

@@ -1,8 +1,14 @@
 class_name UiDangerBanner
 extends UiBusWidget
 ## Aviso de perigo ativo (faixa-perigo, com o símbolo de perigo): sempre visível enquanto houver aviso.
+## Cor da arte intocada; o texto é clareado e ganha contorno escuro para ler sobre o ocre.
 
-const ICON_SIZE := Vector2(26, 26)
+const ICON_SIZE := Vector2(22, 22)
+const ROW_GAP := 8.0
+const LABEL_FONT := 19
+const TEXT_COLOR := Color("#FFF7E6")
+const OUTLINE_COLOR := Color("#101A30")
+const OUTLINE_PX := 5
 
 var label: Label
 var _warnings: Dictionary = {}   # id -> {"kind": String, "left": float}
@@ -11,10 +17,14 @@ var _warnings: Dictionary = {}   # id -> {"kind": String, "left": float}
 func _init() -> void:
 	theme_type_variation = "HudDanger"
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", UiHudArt.px(Vector2(10, 0)).x)
+	row.add_theme_constant_override("separation", UiHudArt.px(Vector2(ROW_GAP, 0)).x)
 	add_child(row)
 	row.add_child(UiHudArt.icon(UiHudArt.symbol("perigo"), ICON_SIZE))
 	label = Label.new()
+	label.add_theme_font_size_override("font_size", LABEL_FONT)
+	label.add_theme_color_override("font_color", TEXT_COLOR)
+	label.add_theme_color_override("font_outline_color", OUTLINE_COLOR)
+	label.add_theme_constant_override("outline_size", OUTLINE_PX)
 	row.add_child(label)
 	visible = false
 

@@ -1,9 +1,11 @@
 class_name UiMinimap
 extends Control
 ## Minimapa redondo: miolo de papel com aliados e a seta do jogador, sob a moldura da arte
-## (minimapa-moldura). Orientado como a câmera. Os botões + e − mudam o alcance em metros.
+## (minimapa-moldura). Orientado como a câmera. Os botões + e − mudam o alcance em metros e
+## ficam numa coluna à esquerda do anel, fora da moldura, para não encostar no ornamento.
 
-const ZOOM_OFFSET := Vector2(-6, 150)   # canto inferior esquerdo da moldura, em lógico
+const ZOOM_SIDE_GAP := 12.0    # lógico: entre a moldura do anel e a coluna de botões
+const ZOOM_STACK_GAP := 4.0    # lógico: entre o + e o −
 const ALLY_HALF := 4.0
 const EDGE_PADDING := 6.0
 
@@ -64,11 +66,20 @@ func _draw() -> void:
 
 func _build_zoom() -> void:
 	_zoom_box = VBoxContainer.new()
-	_zoom_box.position = UiHudArt.px(ZOOM_OFFSET)
-	_zoom_box.add_theme_constant_override("separation", UiHudArt.px(Vector2(0, 4)).y)
+	_zoom_box.add_theme_constant_override("separation", UiHudArt.px(Vector2(0, ZOOM_STACK_GAP)).y)
+	_zoom_box.position = _zoom_origin()
 	add_child(_zoom_box)
 	_zoom_box.add_child(_zoom_button("minimapa-zoom-mais", -UiHudArt.MINIMAP_ZOOM_STEP))
 	_zoom_box.add_child(_zoom_button("minimapa-zoom-menos", UiHudArt.MINIMAP_ZOOM_STEP))
+
+
+## Canto da coluna: à esquerda da moldura (x negativo) e centralizada na vertical do anel.
+func _zoom_origin() -> Vector2:
+	var box := UiHudArt.px(UiHudArt.MINIMAP_SIZE)
+	var button := UiHudArt.px(UiHudArt.ZOOM_SIZE)
+	var stack_h := button.y * 2.0 + UiHudArt.px(Vector2(0, ZOOM_STACK_GAP)).y
+	var side := button.x + UiHudArt.px(Vector2(ZOOM_SIDE_GAP, 0)).x
+	return Vector2(-side, (box.y - stack_h) * 0.5)
 
 
 func _zoom_button(piece: String, step: float) -> TextureButton:
