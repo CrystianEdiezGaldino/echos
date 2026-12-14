@@ -1,0 +1,108 @@
+{
+  "name": "porto",
+  "mood": "town",
+  "loop": true,
+  "seconds": 41.7391,
+  "sampleRate": 44100,
+  "key": "D mixolydian",
+  "bpm": 92,
+  "bars": 16,
+  "beatsPerBar": 4,
+  "chords": [
+    "D",
+    "G",
+    "D",
+    "C",
+    "D",
+    "G",
+    "D",
+    "C",
+    "Bm",
+    "G",
+    "C",
+    "C",
+    "D",
+    "G",
+    "D",
+    "C"
+  ],
+  "sections": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "layers": [
+    {
+      "name": "harpa",
+      "role": "arp",
+      "instrument": "harp",
+      "enters": 1,
+      "notes": 118,
+      "file": "stems/harpa.wav"
+    },
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 2,
+      "notes": 64,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "violino",
+      "role": "melody",
+      "instrument": "violin",
+      "enters": 1,
+      "notes": 53,
+      "file": "stems/violino.wav"
+    },
+    {
+      "name": "cordas",
+      "role": "pad",
+      "instrument": "strings",
+      "enters": 2,
+      "notes": 64,
+      "file": "stems/cordas.wav"
+    },
+    {
+      "name": "percussao",
+      "role": "drums",
+      "instrument": "kit",
+      "enters": 3,
+      "notes": 58,
+      "file": "stems/percussao.wav"
+    }
+  ],
+  "intensity": {
+    "1": [
+      "harpa",
+      "violino"
+    ],
+    "2": [
+      "harpa",
+      "baixo",
+      "violino",
+      "cordas"
+    ],
+    "3": [
+      "harpa",
+      "baixo",
+      "violino",
+      "cordas",
+      "percussao"
+    ]
+  }
+}

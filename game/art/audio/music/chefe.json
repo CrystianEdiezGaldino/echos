@@ -1,0 +1,108 @@
+{
+  "name": "chefe",
+  "mood": "battle",
+  "loop": true,
+  "seconds": 27.4286,
+  "sampleRate": 44100,
+  "key": "E harmonicMinor",
+  "bpm": 140,
+  "bars": 16,
+  "beatsPerBar": 4,
+  "chords": [
+    "Em",
+    "Am",
+    "C",
+    "B",
+    "Em",
+    "Am",
+    "C",
+    "B",
+    "C",
+    "Am",
+    "Em",
+    "B",
+    "Em",
+    "Am",
+    "C",
+    "B"
+  ],
+  "sections": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "layers": [
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 1,
+      "notes": 128,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "percussao",
+      "role": "drums",
+      "instrument": "kit",
+      "enters": 2,
+      "notes": 191,
+      "file": "stems/percussao.wav"
+    },
+    {
+      "name": "cordas",
+      "role": "pad",
+      "instrument": "strings",
+      "enters": 1,
+      "notes": 64,
+      "file": "stems/cordas.wav"
+    },
+    {
+      "name": "ostinato",
+      "role": "arp",
+      "instrument": "harp",
+      "enters": 2,
+      "notes": 256,
+      "file": "stems/ostinato.wav"
+    },
+    {
+      "name": "metais",
+      "role": "melody",
+      "instrument": "horn",
+      "enters": 3,
+      "notes": 65,
+      "file": "stems/metais.wav"
+    }
+  ],
+  "intensity": {
+    "1": [
+      "baixo",
+      "cordas"
+    ],
+    "2": [
+      "baixo",
+      "percussao",
+      "cordas",
+      "ostinato"
+    ],
+    "3": [
+      "baixo",
+      "percussao",
+      "cordas",
+      "ostinato",
+      "metais"
+    ]
+  }
+}

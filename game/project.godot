@@ -1,0 +1,28 @@
+; Echoes of Fate - projeto de jogo (GDScript, Godot 4.7.2)
+config_version=5
+
+[application]
+
+config/name="Echoes of Fate"
+config/features=PackedStringArray("4.7")
+run/main_scene="res://main.tscn"
+
+[autoload]
+
+EventBus="*res://shared/event_bus.gd"
+Settings="*res://client/settings/settings.gd"
+AudioDirector="*res://client/audio/audio_director.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+
+[physics]
+
+common/physics_ticks_per_second=30
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true

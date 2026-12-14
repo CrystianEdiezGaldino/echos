@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://shared/data/abilities/ability_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "mare_cupula"
+display_name = "Maré • Cúpula"
+affinity = "mare"
+shape = "aura"
+description = "Aliados em 4 m recebem escudo 2× por 5 s"
+mana_cost = 30.0
+cooldown = 20.0
+radius_m = 4.0
+shield_coef = 2.0
+duration = 5.0

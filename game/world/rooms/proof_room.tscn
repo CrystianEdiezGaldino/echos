@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(24, 0.2, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_long"]
+size = Vector3(24.8, 3, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_short"]
+size = Vector3(0.4, 3, 16)
+
+[sub_resource type="StandardMaterial3D" id="Material_grey_floor"]
+albedo_color = Color(0.42, 0.42, 0.44, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_grey_wall"]
+albedo_color = Color(0.6, 0.6, 0.62, 1)
+
+[node name="ProofRoom" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_floor")
+material_override = SubResource("Material_grey_floor")
+
+[node name="WallNorth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -8.2)
+mesh = SubResource("BoxMesh_wall_long")
+material_override = SubResource("Material_grey_wall")
+
+[node name="WallSouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 8.2)
+mesh = SubResource("BoxMesh_wall_long")
+material_override = SubResource("Material_grey_wall")
+
+[node name="WallWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2, 1.5, 0)
+mesh = SubResource("BoxMesh_wall_short")
+material_override = SubResource("Material_grey_wall")
+
+[node name="WallEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 1.5, 0)
+mesh = SubResource("BoxMesh_wall_short")
+material_override = SubResource("Material_grey_wall")
+
+[node name="PlateMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="GateMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)

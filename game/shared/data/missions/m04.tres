@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://server/missions/mission_def.gd" id="1_rrlql"]
+
+[resource]
+script = ExtResource("1_rrlql")
+id = "M04"
+title = "A ponte e o Cervo"
+summary = "Cruzar a ponte com o eco ou um parceiro e libertar o Cervo."
+prerequisites = Array[String](["M03"])
+repeatable = true
+steps = Array[String](["travessia", "cervo"])
+bindings = Array[Dictionary]([{
+"event": "bridge_crossed",
+"require": {
+"method": ["echo", "partner"]
+},
+"scope": "all",
+"step": "travessia"
+}, {
+"event": "deer_freed",
+"scope": "all",
+"step": "cervo"
+}])
+on_complete = {
+"unlocks": ["sino_interativo"]
+}

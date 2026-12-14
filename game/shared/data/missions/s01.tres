@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://server/missions/mission_def.gd" id="1_h4awb"]
+
+[resource]
+script = ExtResource("1_h4awb")
+id = "S01"
+title = "O barqueiro"
+summary = "Soltar Nilo antes do sino."
+prerequisites = Array[String](["M03"])
+repeatable = true
+steps = Array[String](["nilo"])
+bindings = Array[Dictionary]([{
+"event": "nilo_freed",
+"forbids_run": ["bell_rung", "expired"],
+"scope": "all",
+"step": "nilo"
+}])
+on_complete = {
+"diary_flags": ["nilo_rescued"],
+"grants": [{
+"amount": 1,
+"id": "estampa_nilo",
+"kind": "stamp",
+"once": true
+}]
+}
+optional = true

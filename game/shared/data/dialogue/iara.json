@@ -1,0 +1,50 @@
+{
+  "npc_id": "iara",
+  "display_name": "Iara",
+  "portrait": "res://client/dialogue/portraits/iara.png",
+  "topics": [
+    {
+      "id": "reencontro",
+      "priority": 40,
+      "conditions": [{"mission": "S01", "is": "completed"}],
+      "lines": [
+        {"speaker": "Iara", "text": "Meu pai voltou com o barco. E trouxe um mapa com a sua letra."},
+        {"speaker": "Iara", "gesture": "Iara vira o mapa para você, com a rota do cais já redesenhada.", "text": "Guardei cada resgate no diário. Quer ver o que a maré deixou escrito?"}
+      ],
+      "offers": ["diario"],
+      "intents": [{"type": "talk_npc", "npc": "iara"}]
+    },
+    {
+      "id": "recepcao_bussola",
+      "priority": 30,
+      "conditions": [{"mission": "M01", "is": "available"}],
+      "lines": [
+        {"speaker": "Iara", "text": "Desenhei essa ponte ontem. Hoje o rio passa onde ficava a minha casa."},
+        {"speaker": "Iara", "text": "Você é um Retornante, não é? Ouviu as duas versões do toque. Então leve isto."},
+        {"speaker": "Iara", "gesture": "Iara estende uma bússola de bronze com a agulha em espiral.", "text": "A bússola não aponta o norte. Aponta o que ainda vale a pena lembrar."},
+        {"speaker": "Iara", "gesture": "Ela aponta a grade de treino no fim do cais.", "text": "Treine ali: desvie, acerte o alvo e grave a placa. Depois falamos do templo."}
+      ],
+      "intents": [{"type": "talk_npc", "npc": "iara"}]
+    },
+    {
+      "id": "aponta_treino",
+      "priority": 20,
+      "conditions": [{"mission": "M01", "is": "completed"}, {"mission": "M02", "is": ["available", "active"]}],
+      "lines": [
+        {"speaker": "Iara", "gesture": "Iara bate com o dedo no mapa, sobre a grade de treino.", "text": "O treino fica no fim do cais. Desvie, acerte o alvo e grave a placa com o eco."},
+        {"speaker": "Iara", "text": "Se a bússola esquentar na sua mão, é a memória de alguém tentando falar."}
+      ],
+      "intents": [{"type": "talk_npc", "npc": "iara"}]
+    },
+    {
+      "id": "pos_treino",
+      "priority": 10,
+      "conditions": [{"mission": "M02", "is": "completed"}],
+      "lines": [
+        {"speaker": "Iara", "text": "A grade abriu, então você já sabe gravar um eco. O Templo das Marés é o próximo traço do mapa."},
+        {"speaker": "Iara", "text": "Três altares, três espirais acesas. Não importa a ordem, só que nenhuma se repita."}
+      ],
+      "intents": [{"type": "talk_npc", "npc": "iara"}]
+    }
+  ]
+}

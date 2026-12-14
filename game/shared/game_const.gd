@@ -1,0 +1,90 @@
+class_name GameConst
+extends RefCounted
+## Números de referência dos docs (04-Combate, 11-Arquitetura, Producao/*).
+## Valores de combate, câmera e duração são hipóteses de teste: mudar aqui, nunca espalhar literais.
+
+# --- Simulação e rede (11-Arquitetura) ---
+const SIM_RATE := 30            # passos por segundo no servidor
+const SIM_DT := 1.0 / SIM_RATE
+const STATE_RATE := 15          # envios de estado por segundo
+const DEFAULT_PORT := 24680
+const PROTOCOL_VERSION := "0.1.0"
+const MAX_PLAYERS := 4
+
+# --- Jogador (04-Combate) ---
+const PLAYER_HEIGHT := 1.75
+const MOVE_SPEED := 5.5         # m/s
+const BASE_HP := 300.0
+const BASE_POWER := 50.0
+const BASE_MANA := 100.0
+const BASE_STAMINA := 100.0
+const MANA_REGEN := 6.0         # /s
+const STAMINA_REGEN := 18.0     # /s após repouso
+const STAMINA_REGEN_DELAY := 1.0
+const DODGE_DISTANCE := 4.0
+const DODGE_TIME := 0.3
+const DODGE_IFRAMES := 0.18
+const DODGE_COST := 30.0
+const BASIC_CHAIN := [0.8, 0.9, 1.3]
+const BASIC_INTERVAL := 0.4
+const GUARD_ARC_DEG := 120.0
+const GUARD_REDUCTION := 0.6
+const GUARD_COST_PER_SEC := 20.0
+const DOWNED_TIME := 20.0
+const REVIVE_TIME := 3.0
+const REVIVE_HP_FRACTION := 0.4
+
+# --- Eco (04-Combate, Ecos) ---
+const ECHO_BUFFER_STEPS := 120  # 4 s a 30 Hz
+const ECHO_SECONDS := 4.0
+const ECHO_MIN_REMAINING := 1.0
+const ECHO_CHARGES := 2
+
+# --- Sala de prova (Expedicoes, Servidor) ---
+const PROOF_ROOM_SIZE := Vector2(24.0, 16.0)
+const PLATE_SIZE := 2.0
+const GATE_DISTANCE := 12.0
+const MAX_PLATE_TO_LOCK := 14.0
+
+# --- Expedição ---
+const EXPEDITION_TIME := 12.0 * 60.0
+const TIMER_WARNINGS := [300.0, 120.0, 30.0]
+const BELL_INTERACT_TIME := 2.0
+const EXPEDITION_FALL_PENALTY := 0.10
+
+# --- Cores de leitura (Interface, VFX) ---
+const COLOR_ECHO := Color("#54E5EE")
+const COLOR_TIME := Color("#FFC85C")
+const COLOR_DANGER := Color("#FF694D")
+const COLOR_CORRUPTION := Color("#673E83")
+
+
+## Dano final arredondado = poder × coeficiente × 100 / (100 + defesa). Defesa mínima zero.
+static func damage(power: float, coefficient: float, defense: float) -> int:
+	var d := maxf(defense, 0.0)
+	return int(round(power * coefficient * 100.0 / (100.0 + d)))
+
+
+# --- Expedições ---
+const OBJECTIVE_EPSILON := 0.000001   # tolerância de ponto flutuante nos limites de tempo
+const GATE_HALF_WIDTH := 8.0          # meia largura da grade (sala de 16 m)
+const CHANNEL_ROTATE_TIME := 1.5      # segundos segurando E, igual para qualquer escola (T13)
+const ALTAR_COUNT := 3
+const COLOR_GATE_CLOSED := Color("#7A6A5A")
+const COLOR_GATE_OPEN := Color("#8FD6A0")
+
+# --- Núcleo ---
+const CAPSULE_RADIUS := 0.35            # cápsula de colisão, separada da roupa e do cabelo
+const COMMAND_WINDOW := 10              # comandos não confirmados reenviados em cada pacote
+const INTERP_DELAY := 0.1               # s de atraso da interpolação dos aliados
+const INTERACT_DEFAULT_RADIUS := 2.0    # m, alcance padrão do E
+const INTERACT_REACH_TOLERANCE := 0.25  # m de folga do servidor sobre o raio
+const SPAWN_SPACING := 2.0              # m entre pontos de entrada na sala de prova
+const MAX_SIM_STEPS_PER_FRAME := 5      # teto de passos por quadro no servidor
+const ANIM_IDLE_SPEED := 0.2            # m/s abaixo disso: Idle
+const ANIM_RUN_FROM_SPEED := 3.5        # m/s acima disso: Run
+const ANIM_WALK_REF_SPEED := 2.5        # m/s em que o clipe Walk roda à velocidade nominal (hipótese)
+const ANIM_RUN_REF_SPEED := 5.5         # m/s em que o clipe Run roda à velocidade nominal (hipótese)
+const ANIM_BLEND := 0.2                 # s de transição entre clipes
+const TOP_CAMERA_PITCH_DEG := 55.0      # câmera provisória do main, até a frente Câmera entrar
+const TOP_CAMERA_DISTANCE := 16.0

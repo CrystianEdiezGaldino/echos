@@ -1,0 +1,31 @@
+C:\Users\Administrador\Desktop\ECHOES OF FATE\makeAri.py:69: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=b.data.materials.new('Pearl');mat.use_nodes=True
+FBX version: 7400
+Counter({4: 3053, 3: 408}) <Vector (0.8774, 0.1919, 0.9995)> <Matrix 4x4 (1.0000, -0.0000, 0.0000, 0.0000)
+            (0.0000,  1.0000, 0.0000, 0.0000)
+            (0.0000, -0.0000, 1.0000, 0.0000)
+            (0.0000,  0.0000, 0.0000, 1.0000)> 1 52
+[('mixamorig:Neck', (0.002, 0.045, 0.834)), ('mixamorig:Head', (0.002, 0.033, 0.884)), ('mixamorig:HeadTop_End', (0.002, 0.005, 1.005))]
+[('tripo_image_b117bc8c_0', (4096, 4096))]
+faces 3922
+Info: Packed 1 file(s)
+INFO Draco mesh compression is available, use library at C:\Program Files\Blender Foundation\Blender 5.1\5.1\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+20:52:59 | INFO: Starting glTF 2.0 export
+20:52:59 | INFO: Extracting primitive: tripo_mesh_b117bc8c
+20:52:59 | INFO: Primitives created: 1
+20:52:59 | INFO: Extracting primitive: IvoryWaves
+20:52:59 | INFO: Primitives created: 1
+20:52:59 | INFO: Extracting primitive: tripo_mesh_b117bc8c.001
+20:52:59 | INFO: Primitives created: 1
+20:52:59 | INFO: Finished glTF 2.0 export in 0.828535795211792 s
+00:02.125  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\Administrador\.thumbnails\large\blender_17432_a475389a9b95206c78ed006904751d4c.png.png"
+C:\Users\Administrador\Desktop\ECHOES OF FATE\makeAri.py:137: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world=b.data.worlds.new('Warm');s.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.87,.84,.8,1)
+00:02.656  render           | Saved: 'C:\Users\Administrador\Desktop\ECHOES OF FATE\frames\Idle001.png'
+00:02.843  render           | Saved: 'C:\Users\Administrador\Desktop\ECHOES OF FATE\frames\Run001.png'
+00:03.062  render           | Saved: 'C:\Users\Administrador\Desktop\ECHOES OF FATE\frames\Walk008.png'
+
+Info: Saved as "Ari.blend"
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 01:37:34)
+
+Blender quit

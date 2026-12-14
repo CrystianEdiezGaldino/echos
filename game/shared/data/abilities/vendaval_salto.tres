@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://shared/data/abilities/ability_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "vendaval_salto"
+display_name = "Vendaval • Salto"
+affinity = "vendaval"
+shape = "dash"
+description = "Avanço de 6 m, próxima técnica em 3 s ganha 20%"
+mana_cost = 16.0
+cooldown = 8.0
+range_m = 6.0
+empower_next = 0.2
+empower_window = 3.0

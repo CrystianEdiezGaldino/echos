@@ -1,0 +1,25 @@
+{
+  "npc_id": "tain",
+  "display_name": "Tain",
+  "portrait": "res://client/dialogue/portraits/tain.png",
+  "topics": [
+    {
+      "id": "bancada",
+      "priority": 20,
+      "conditions": [{"level_min": 5}],
+      "lines": [
+        {"speaker": "Tain", "gesture": "Tain ergue os três diapasões e bate o menor duas vezes, o médio uma.", "text": "Ritmo: curto, curto, longo. É assim que a bancada afina um eco."},
+        {"speaker": "Tain", "gesture": "Ele pousa a luva sobre a bancada e mostra três dedos.", "text": "Custo: três fragmentos de bronze por afinação."},
+        {"speaker": "Tain", "gesture": "O diapasão maior vibra e uma faixa dourada percorre o metal.", "text": "Resultado: o eco guarda um segundo a mais. Vale a pena."}
+      ]
+    },
+    {
+      "id": "ainda_nao",
+      "priority": 10,
+      "conditions": [{"not": {"level_min": 5}}],
+      "lines": [
+        {"speaker": "Tain", "gesture": "Tain cruza os braços e aponta a bancada coberta com um pano.", "text": "A bancada ainda está coberta. Volte com mais estrada nas botas, nível 5."}
+      ]
+    }
+  ]
+}

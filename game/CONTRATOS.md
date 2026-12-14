@@ -1,0 +1,38 @@
+# Echoes of Fate · contratos do projeto Godot
+
+Projeto em GDScript tipado, Godot 4.7.2. Planos de cada feature: `../Producao`. Regras de jogo: `../Echoes_of_Fate_Docs/Docs`.
+
+## Rodar
+
+```
+G="C:/Users/Administrador/Documents/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64_console.exe"
+"$G" --headless --path game --import                                  # após criar arquivos novos ou assets
+"$G" --headless --path game -s res://tests/run_tests.gd -- --filter=combat   # só os testes de uma feature
+```
+
+## Donos (cada frente só escreve nas suas pastas)
+
+| Frente | Pastas e arquivos | Testes |
+|---|---|---|
+| Núcleo (Servidor + Jogador) | `server/net/`, `server/session*.gd`, `server/character_sim*.gd`, `client/net/`, `client/player/`, `world/rooms/`, `main.tscn`, `main.gd`, `project.godot` (só `run/main_scene`) | `tests/core/` |
+| Ecos | `server/echo/` | `tests/echo/` |
+| Expedições | `server/objectives/`, `world/components/` | `tests/expedition/` |
+| Combate | `server/combat/`, `shared/data/abilities/` | `tests/combat/` |
+| IA | `server/ai/`, `shared/data/encounters/` | `tests/ai/` |
+| Câmera | `client/camera/` | `tests/camera/` |
+| Interface | `client/ui/`, `client/settings/`, `art/ui/` | `tests/ui/` |
+| Áudio | `client/audio/`, `art/audio/` | `tests/audio/` |
+| Missões e NPCs | `server/missions/`, `client/dialogue/`, `shared/data/missions/`, `shared/data/dialogue/` | `tests/missions/` |
+| Progressão e Persistência | `server/progression/`, `server/persistence/`, `shared/data/items/` | `tests/progression/` |
+
+Arquivos compartilhados — `shared/event_bus.gd` e `shared/game_const.gd`: só acrescentar no fim, num bloco `# --- <Frente> ---`, em uma edição, sem alterar linhas alheias.
+
+## Regras
+
+1. O servidor decide regra, o cliente apresenta. Lógica de servidor em `RefCounted` determinístico com `step(dt)` e entradas explícitas, testável sem cena nem rede. Aleatoriedade só com `RandomNumberGenerator` semeado.
+2. O cliente escuta `EventBus` e `Settings`. Nunca concede dano, abre grade ou conclui missão por conta própria.
+3. Valores de balanceamento em constantes nomeadas (GameConst ou constantes da própria frente), nunca literais soltos.
+4. Funções até ~50 linhas, arquivos até ~800 linhas, sem aninhamento profundo, erros tratados com `push_error` e retorno explícito.
+5. Comentários e textos de interface em português.
+6. Nada de banco real nem rede externa. Persistência local em `user://` com chaves únicas.
+7. Arquivos de arte originais ficam onde estão; copiar o necessário para `game/art/`.

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://server/missions/mission_def.gd" id="1_q5ktg"]
+
+[resource]
+script = ExtResource("1_q5ktg")
+id = "M02"
+title = "Treino do cais"
+summary = "Desviar, acertar o alvo e gravar a placa. O treino pode ser repetido."
+prerequisites = Array[String](["M01"])
+repeatable = true
+steps = Array[String](["esquiva", "alvo", "placa"])
+bindings = Array[Dictionary]([{
+"event": "dodge",
+"scope": "actor",
+"step": "esquiva"
+}, {
+"event": "target_hit",
+"scope": "actor",
+"step": "alvo"
+}, {
+"event": "plate_engraved",
+"scope": "actor",
+"step": "placa"
+}])
+on_complete = {
+"unlocks": ["grade_aberta", "fila_liberada"]
+}
+loop_in_run = true

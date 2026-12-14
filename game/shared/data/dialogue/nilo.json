@@ -1,0 +1,35 @@
+{
+  "npc_id": "nilo",
+  "display_name": "Nilo",
+  "portrait": "res://client/dialogue/portraits/nilo.png",
+  "topics": [
+    {
+      "id": "libertacao",
+      "priority": 50,
+      "conditions": [{"run_flag": "nilo_freed"}],
+      "lines": [
+        {"speaker": "Nilo", "text": "A fechadura cedeu. Eu sabia que alguém seguiria o assobio."},
+        {"speaker": "Nilo", "gesture": "Nilo apoia o remo lascado no ombro e ajeita o gorro verde.", "text": "Tenho uma filha esperando do outro lado da enseada. Obrigado por não me deixar na memória."}
+      ]
+    },
+    {
+      "id": "memoria_bussola",
+      "priority": 20,
+      "manual": true,
+      "conditions": [{"mission": "M01", "is": "completed"}, {"mission": "S01", "is": ["locked", "available", "active"]}],
+      "lines": [
+        {"speaker": "Nilo (voz da bússola)", "text": "Pisa na pedra até ouvir dois toques. Agora volta. Viu quem ficou lá?"},
+        {"speaker": "Nilo (voz da bússola)", "text": "Presta atenção no assobio. Duas notas, a segunda mais grave."}
+      ]
+    },
+    {
+      "id": "assobio",
+      "priority": 10,
+      "manual": true,
+      "conditions": [{"mission": "M03", "is": ["completed", "active", "available"]}],
+      "lines": [
+        {"speaker": "Nilo", "text": "...", "subtitle": {"text": "[assobio de duas notas, vindo da passagem lateral]", "direction": [-1.0, 0.0, 0.0], "duration": 4.0}}
+      ]
+    }
+  ]
+}

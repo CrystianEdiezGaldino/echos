@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://shared/data/abilities/ability_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "mare_lago"
+display_name = "Maré • Lago"
+affinity = "mare"
+shape = "circle"
+description = "Área de raio 3 m, cura 0,4× por segundo durante 4 s"
+mana_cost = 28.0
+cooldown = 16.0
+range_m = 8.0
+radius_m = 3.0
+heal_coef_per_sec = 0.4
+duration = 4.0

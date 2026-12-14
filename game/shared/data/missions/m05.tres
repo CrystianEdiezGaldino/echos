@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://server/missions/mission_def.gd" id="1_8cofq"]
+
+[resource]
+script = ExtResource("1_8cofq")
+id = "M05"
+title = "O primeiro sino"
+summary = "Tocar o sino antes do tempo acabar."
+prerequisites = Array[String](["M04"])
+repeatable = true
+steps = Array[String](["sino"])
+bindings = Array[Dictionary]([{
+"event": "bell_rung",
+"forbids_run": ["expired"],
+"requires_run": ["bell_unlocked"],
+"scope": "all",
+"step": "sino"
+}])
+on_complete = {
+"grants": [{
+"amount": 1,
+"id": "lenco_bordado",
+"kind": "item",
+"once": true
+}]
+}

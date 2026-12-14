@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://server/missions/mission_def.gd" id="1_5egrv"]
+
+[resource]
+script = ExtResource("1_5egrv")
+id = "M01"
+title = "Bússola de Iara"
+summary = "Falar com Iara no mapa azul e receber a bússola."
+steps = Array[String](["falar_iara"])
+bindings = Array[Dictionary]([{
+"event": "talk_npc",
+"require": {
+"npc": ["iara"]
+},
+"scope": "actor",
+"step": "falar_iara"
+}])
+on_complete = {
+"grants": [{
+"amount": 1,
+"id": "bussola",
+"kind": "item",
+"once": true
+}]
+}

@@ -1,0 +1,143 @@
+class_name LocalPlayer
+extends Node
+## Controle do jogador local. Dono: Núcleo.
+## A cada passo fixo: lê WASD relativo à câmera, mira no piso e intenção; gera um comando,
+## prevê o movimento e envia a janela de comandos. Ao chegar confirmação do servidor,
+## reconcilia. Nunca concede dano, recurso ou objetivo: só mostra o que o servidor disse.
+
+const INTENT_ACTIONS := ["dodge", "interact", "echo", "ability_q", "ability_r", "ability_f", "ability_c", "awaken"]
+
+var view: PlayerView
+var player_id := ""
+var camera: Camera3D                  # câmera ativa; WASD é relativo à base dela
+var prediction := PlayerPrediction.new()
+var _net: NetClient
+var _intents: Array[String] = []
+var _announced := false
+var _last_target := ""
+var _last_progress := -2.0
+var _last_stats: Dictionary = {}
+var _last_position := Vector3.ZERO
+var _speed := 0.0
+
+
+func setup(net: NetClient, world_parent: Node3D, active_camera: Camera3D) -> void:
+	_net = net
+	camera = active_camera
+	view = PlayerView.new()
+	view.name = "LocalPlayerView"
+	world_parent.add_child(view)
+	_net.welcomed.connect(_on_welcomed)
+	_net.state_received.connect(_on_state)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.is_pressed() and not event.is_echo():
+		for action in INTENT_ACTIONS:
+			if event.is_action_pressed(action):
+				_intents.append(action)
+				return
+	if event.is_action_pressed("attack"):
+		_intents.append("attack")
+
+
+func _physics_process(_delta: float) -> void:
+	if player_id == "":
+		return
+	var intent := _next_intent()
+	prediction.make_command(read_move_dir(), read_aim(), intent)
+	_net.send_commands(prediction.window())
+	_update_view()
+
+
+## WASD em coordenadas do mundo, relativo à tela: frente e direita da câmera projetadas no piso.
+func read_move_dir() -> Vector2:
+	var screen := Input.get_vector("move_left", "move_right", "move_down", "move_up")
+	if screen == Vector2.ZERO:
+		return Vector2.ZERO
+	var cam_basis := camera.global_transform.basis if camera != null else Basis.IDENTITY
+	var forward := Vector2(-cam_basis.z.x, -cam_basis.z.z)
+	var right := Vector2(cam_basis.x.x, cam_basis.x.z)
+	if forward.length() > 0.0001:
+		forward = forward.normalized()
+	if right.length() > 0.0001:
+		right = right.normalized()
+	var world := right * screen.x + forward * screen.y
+	return world.limit_length(1.0)
+
+
+## Ponto de mira: raio da câmera até o plano do piso (y = 0). Sem câmera ou sem interseção,
+## usa a própria posição (sem rotação forçada).
+func read_aim() -> Vector3:
+	var here := prediction.sim.position
+	if camera == null or not camera.is_inside_tree():
+		return here
+	var mouse := camera.get_viewport().get_mouse_position()
+	var origin := camera.project_ray_origin(mouse)
+	var normal := camera.project_ray_normal(mouse)
+	if absf(normal.y) < 0.0001:
+		return here
+	var t := -origin.y / normal.y
+	if t < 0.0:
+		return here
+	return origin + normal * t
+
+
+func _next_intent() -> String:
+	if Input.is_action_pressed("guard"):
+		return "guard"
+	if _intents.is_empty():
+		return ""
+	return _intents.pop_front()
+
+
+func _update_view() -> void:
+	var pos := prediction.sim.position
+	_speed = pos.distance_to(_last_position) / GameConst.SIM_DT
+	_last_position = pos
+	view.set_pose(pos, prediction.sim.yaw, _speed)
+
+
+func _on_welcomed(welcome: Dictionary) -> void:
+	player_id = str(welcome.get("player_id", ""))
+	prediction.sim.position = welcome.get("spawn", Vector3.ZERO)
+	_last_position = prediction.sim.position
+	if not _announced:
+		_announced = true
+		EventBus.local_player_ready.emit(player_id, view)
+
+
+func _on_state(state: Dictionary) -> void:
+	if player_id == "" or not state.has("ack"):
+		return
+	prediction.reconcile(state["ack"])
+	_emit_stats(state["ack"]["sim"])
+	_emit_target(state["ack"])
+
+
+func _emit_stats(sim: Dictionary) -> void:
+	var stats := {
+		"hp": sim.get("hp", GameConst.BASE_HP),
+		"hp_max": GameConst.BASE_HP,
+		"mana": sim.get("mana", GameConst.BASE_MANA),
+		"mana_max": GameConst.BASE_MANA,
+		"stamina": sim.get("stamina", GameConst.BASE_STAMINA),
+		"stamina_max": GameConst.BASE_STAMINA,
+	}
+	if stats == _last_stats:
+		return
+	_last_stats = stats
+	EventBus.player_stats_changed.emit(player_id, stats)
+
+
+func _emit_target(ack: Dictionary) -> void:
+	var target: Dictionary = ack.get("target", {})
+	var target_id: String = target.get("id", "")
+	if target_id != _last_target:
+		_last_target = target_id
+		EventBus.interact_target_changed.emit(target_id, target.get("label", ""), target.get("name", ""))
+	var channel: Dictionary = ack.get("channel", {})
+	var progress := float(channel.get("progress", -1.0)) if not channel.is_empty() else -1.0
+	if progress != _last_progress:
+		_last_progress = progress
+		EventBus.interact_progress.emit(str(channel.get("target_id", "")), progress)

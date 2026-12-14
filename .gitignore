@@ -1,0 +1,10 @@
+# Godot
+game/.godot/
+*.tmp
+# Gravações: temporários e logs do Movie Maker
+Historico/.tmp_*/
+Historico/.logs_*
+# Temporários do Blender
+bltemp/
+*.blend1
+*.blend2

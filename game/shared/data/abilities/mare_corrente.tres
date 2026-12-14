@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://shared/data/abilities/ability_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "mare_corrente"
+display_name = "Maré • Corrente"
+affinity = "mare"
+shape = "line"
+description = "Linha de 10 m, 1,2× e puxa pequenos 2 m"
+mana_cost = 18.0
+cooldown = 8.0
+range_m = 10.0
+width_m = 1.5
+coefficient = 1.2
+pull_m = 2.0

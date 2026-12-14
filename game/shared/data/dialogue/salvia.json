@@ -1,0 +1,17 @@
+{
+  "npc_id": "salvia",
+  "display_name": "Sálvia",
+  "portrait": "res://client/dialogue/portraits/salvia.png",
+  "topics": [
+    {
+      "id": "esboco_segundo_toque",
+      "priority": 10,
+      "enabled": false,
+      "note": "Futuro: Sálvia interrompe o segundo toque. Separada do encerramento do primeiro sino.",
+      "conditions": [{"mission": "M05", "is": "completed"}],
+      "lines": [
+        {"speaker": "Sálvia", "text": "Esse toque não é o seu. Ainda não."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://shared/data/abilities/ability_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "vendaval_moncao"
+display_name = "Vendaval • Monção"
+affinity = "vendaval"
+shape = "cone"
+description = "Cone de 8 m, três ondas de 1×"
+mana_cost = 30.0
+cooldown = 18.0
+range_m = 8.0
+arc_deg = 90.0
+coefficient = 1.0
+waves = 3
+wave_interval = 0.5

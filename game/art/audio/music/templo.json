@@ -1,0 +1,117 @@
+{
+  "name": "templo",
+  "mood": "mystic",
+  "loop": true,
+  "seconds": 45.7143,
+  "sampleRate": 44100,
+  "key": "A dorian",
+  "bpm": 84,
+  "bars": 16,
+  "beatsPerBar": 4,
+  "chords": [
+    "Am",
+    "D",
+    "Am",
+    "D",
+    "Am",
+    "D",
+    "Am",
+    "D",
+    "F#dim",
+    "D",
+    "Am",
+    "Am",
+    "Am",
+    "D",
+    "Am",
+    "D"
+  ],
+  "sections": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "layers": [
+    {
+      "name": "cordas",
+      "role": "pad",
+      "instrument": "strings",
+      "enters": 2,
+      "notes": 64,
+      "file": "stems/cordas.wav"
+    },
+    {
+      "name": "glock",
+      "role": "arp",
+      "instrument": "glock",
+      "enters": 1,
+      "notes": 87,
+      "file": "stems/glock.wav"
+    },
+    {
+      "name": "piano",
+      "role": "melody",
+      "instrument": "piano",
+      "enters": 1,
+      "notes": 65,
+      "file": "stems/piano.wav"
+    },
+    {
+      "name": "violino",
+      "role": "melody",
+      "instrument": "violin",
+      "enters": 3,
+      "notes": 53,
+      "file": "stems/violino.wav"
+    },
+    {
+      "name": "baixo",
+      "role": "bass",
+      "instrument": "bass",
+      "enters": 2,
+      "notes": 22,
+      "file": "stems/baixo.wav"
+    },
+    {
+      "name": "tambores",
+      "role": "drums",
+      "instrument": "kit",
+      "enters": 3,
+      "notes": 99,
+      "file": "stems/tambores.wav"
+    }
+  ],
+  "intensity": {
+    "1": [
+      "glock",
+      "piano"
+    ],
+    "2": [
+      "cordas",
+      "glock",
+      "piano",
+      "baixo"
+    ],
+    "3": [
+      "cordas",
+      "glock",
+      "piano",
+      "violino",
+      "baixo",
+      "tambores"
+    ]
+  }
+}

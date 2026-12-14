@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://server/missions/mission_def.gd" id="1_w5kap"]
+
+[resource]
+script = ExtResource("1_w5kap")
+id = "M03"
+title = "Templo das Marés"
+summary = "Acender três altares distintos."
+prerequisites = Array[String](["M02"])
+repeatable = true
+steps = Array[String](["altares"])
+bindings = Array[Dictionary]([{
+"count": 3,
+"distinct_key": "altar_id",
+"event": "altar_lit",
+"scope": "all",
+"step": "altares"
+}])
+on_complete = {
+"unlocks": ["ponte_acesso"]
+}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://shared/data/abilities/ability_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "vendaval_lamina"
+display_name = "Vendaval • Lâmina"
+affinity = "vendaval"
+shape = "line"
+description = "Linha de 9 m, 1,4× perfurante"
+mana_cost = 10.0
+cooldown = 4.0
+range_m = 9.0
+width_m = 1.2
+coefficient = 1.4
