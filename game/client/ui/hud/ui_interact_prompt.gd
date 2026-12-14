@@ -28,8 +28,8 @@ func _init() -> void:
 	key_label.custom_minimum_size = Vector2(40, 40)
 	key_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	key_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	key_label.add_theme_stylebox_override("normal", UiTheme.flat(UiTheme.PAPER, UiTheme.BRASS, 2, 6, 4))
-	key_label.add_theme_color_override("font_color", UiTheme.INK)
+	key_label.add_theme_stylebox_override("normal", UiTheme.flat(UiTheme.INDIGO, UiTheme.BRASS, 2, 6, 4))
+	key_label.add_theme_color_override("font_color", UiTheme.CREAM)
 	key_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
 	row.add_child(key_label)
 	var texts := VBoxContainer.new()
@@ -44,7 +44,7 @@ func _init() -> void:
 	col.add_child(progress)
 	notice_label = Label.new()
 	notice_label.theme_type_variation = "HintLabel"
-	notice_label.add_theme_color_override("font_color", GameConst.COLOR_DANGER)
+	notice_label.add_theme_color_override("font_color", Color("#8E2A1F"))
 	notice_label.visible = false
 	col.add_child(notice_label)
 	visible = false

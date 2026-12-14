@@ -5,7 +5,7 @@
 Proposta para alinhar com o capítulo 07, a validar na primeira tela.
 
 - Painéis como papel quente com moldura fina dourada e espiral nos cantos, como nas fichas de personagens e do bestiário. Texto em tinta índigo ou sépia, nunca preto puro.
-- Todo papel da interface é pergaminho claro, feito à mão: centro quase branco, fibra fina, aguadas leves de ocre, rosa e azul, pintas de idade e borda que escurece pouco em direção ao corte. Painéis grandes têm a borda rasgada, mostrando uma base escura dentro da moldura dourada, e um canto dobrado. Cartões, abas e espaços de item têm o corte levemente irregular, nunca reto.
+- Todo papel da interface é pergaminho feito à mão: creme quente, fibra fina, manchas de umidade suaves e borda que escurece em sépia em direção ao corte. Painéis grandes têm a borda rasgada, mostrando uma base escura dentro da moldura dourada, e um canto dobrado. Cartões, abas e espaços de item têm o corte levemente irregular, nunca reto.
 - Ícones de técnica pintados como aguada sobre fundo índigo, com a cor da afinidade em área pequena.
 - Efeitos como tinta na água: mancha que se abre, borda mais escura e miolo claro. Sem partícula fotográfica.
 - As cores de sinalização do capítulo 07 continuam saturadas e chapadas. Perigo, eco e tempo precisam se destacar da aquarela, e não se misturar a ela.
@@ -53,6 +53,8 @@ Manter a área de dano acima da decoração. Limitar partículas dos aliados a m
 
 ## Trilha adaptativa
 
-Porto em 92 BPM com cordas dedilhadas e flauta. Templo em 84 com gotas e piano. Chefe em 140 com tambores e cordas graves. Gerar três camadas sincronizadas de 16 compassos por ambiente. Mudar na virada do compasso entre exploração, alerta e combate. No toque final, silenciar percussão e sustentar a nota do terceiro altar.
+Clima geral leve, suave e de paz, pedido pelo criador em 13/12/2026: harmonia consonante, dinâmica baixa, melodias com respiro e instrumentos delicados (harpa, piano suave, cordas em legato, flauta, glockenspiel discreto). O motivo do sino volta em todas as faixas. Combate e perigo sobem a tensão com mais camadas e movimento, nunca com tambores pesados, dissonância áspera ou volume alto. Os efeitos sonoros seguem o mesmo clima: macios, quentes e sem estridência.
+
+Porto em 92 BPM com cordas dedilhadas e flauta. Templo em 84 com gotas e piano. Chefe em torno de 112 com percussão macia, cordas em movimento e harpa, mais intenso que a exploração sem ficar agressivo. Gerar três camadas sincronizadas de 16 compassos por ambiente. Mudar na virada do compasso entre exploração, alerta e combate. No toque final, silenciar percussão e sustentar a nota do terceiro altar.
 
 Oferecer controles independentes de música, voz e efeitos, legendas com direção, redução de flashes, tremor zero, escala de 80 a 150%, alto contraste, alternância para segurar e remapeamento. Testar textos longos, teclado sem mouse nos menus e leitura sem áudio.

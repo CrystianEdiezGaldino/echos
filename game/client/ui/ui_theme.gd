@@ -96,10 +96,10 @@ static func build(kind: String = "hud", high_contrast: bool = false) -> Theme:
 	var t := Theme.new()
 	t.default_font_size = FONT_SIZE
 	var menu := kind == "menu"
-	var text := INK if menu else CREAM
+	var text := INK
 	if high_contrast:
 		text = HC_TEXT
-	_setup_labels(t, text, menu and not high_contrast)
+	_setup_labels(t, text, not high_contrast)
 	_setup_panels(t, menu, high_contrast)
 	_setup_buttons(t, high_contrast)
 	_setup_toggles_sliders(t, high_contrast, text)
@@ -121,7 +121,7 @@ static func _setup_labels(t: Theme, text: Color, on_paper: bool) -> void:
 
 
 static func _setup_panels(t: Theme, menu: bool, hc: bool) -> void:
-	var hud_box: StyleBox = flat(HC_BG, HC_TEXT, 2, 2, 10) if hc else flat(INDIGO_PANEL, BRASS, 2, 6, 10)
+	var hud_box: StyleBox = flat(HC_BG, HC_TEXT, 2, 2, 10) if hc else nine("menu/painel-papel.png", 22, 22, 18, 20)
 	var paper_box: StyleBox = flat(HC_BG, HC_TEXT, 3, 2, 24) if hc else nine("menu/painel-papel.png", 48, 40, 44, 36)
 	t.set_type_variation("HudPanel", "PanelContainer")
 	t.set_stylebox("panel", "HudPanel", hud_box)

@@ -1,0 +1,67 @@
+{
+	"store_enabled": true,
+	"currency": "BRL",
+	"platform_note": "Ambiente simulado: nenhuma cobrança real. Preços são hipóteses de teste (10-Loja).",
+	"products": [
+		{
+			"id": "aceno_do_cais", "kind": "emote", "slot": "emote",
+			"name": "Aceno do cais", "price_cents": 490,
+			"description": "Um aceno largo de quem chega ao porto. Só muda o movimento do corpo.",
+			"includes": ["Gesto de aceno"], "accent": "#5E9C8F"
+		},
+		{
+			"id": "traje_de_cartografo", "kind": "outfit", "slot": "outfit",
+			"name": "Traje de cartógrafo", "price_cents": 2990,
+			"description": "Roupa completa pintada em aquarela. Só muda a aparência.",
+			"includes": ["Casaco de cartógrafo", "Chapéu de aba curta", "Bolsa de mapas", "Botas de maré"],
+			"accent": "#B08D4F"
+		},
+		{
+			"id": "trilha_mare_calma", "kind": "track", "slot": "track",
+			"name": "Trilha Maré calma", "price_cents": 990,
+			"description": "Trilha curta de violão e ondas para o porto. Só troca a música ambiente.",
+			"includes": ["Faixa do porto (1 min 20 s)"], "accent": "#4E5F8F"
+		},
+		{
+			"id": "passe_estacao", "kind": "pass", "slot": "",
+			"name": "Passe da estação", "price_cents": 2490,
+			"description": "Trilha cosmética premium da temporada. Mesma velocidade de XP da trilha gratuita.",
+			"includes": ["Prêmios premium dos 50 patamares"], "accent": "#C53E32"
+		}
+	],
+	"season": {
+		"id": "t1",
+		"name": "O Despertar dos Espíritos",
+		"start_utc": "2026-12-01T00:00:00",
+		"duration_days": 60,
+		"tiers": 50,
+		"xp_per_tier": 1000,
+		"stage_xp": {"templo": 160, "ponte": 240, "sino": 0},
+		"challenges": {"count": 8, "xp": 2000},
+		"crossings_to_complete": 85,
+		"named_rewards": [
+			{"tier": 1, "track": "free", "kind": "emote", "slot": "emote", "name": "Emote saudação"},
+			{"tier": 1, "track": "premium", "kind": "outfit", "slot": "outfit", "name": "Traje de aprendiz"},
+			{"tier": 10, "track": "free", "kind": "title", "slot": "title", "name": "Título Vigia"},
+			{"tier": 10, "track": "premium", "kind": "aura", "slot": "aura", "name": "Aura de sal"},
+			{"tier": 20, "track": "free", "kind": "badge", "slot": "badge", "name": "Emblema de vela"},
+			{"tier": 20, "track": "premium", "kind": "pet", "slot": "pet", "name": "Pet caranguejo"},
+			{"tier": 30, "track": "free", "kind": "emote", "slot": "emote", "name": "Gesto de sino"},
+			{"tier": 30, "track": "premium", "kind": "effect", "slot": "effect", "name": "Efeito de espuma"},
+			{"tier": 40, "track": "free", "kind": "face", "slot": "face", "name": "Pintura facial"},
+			{"tier": 40, "track": "premium", "kind": "cape", "slot": "cape", "name": "Capa do eclipse"},
+			{"tier": 50, "track": "free", "kind": "outfit", "slot": "outfit", "name": "Traje do cais"},
+			{"tier": 50, "track": "premium", "kind": "awakening", "slot": "awakening", "name": "Despertar de coral"}
+		],
+		"filler_free": [
+			{"kind": "color", "slot": "color", "name": "Cor do cais"},
+			{"kind": "sticker", "slot": "sticker", "name": "Adesivo de diário"},
+			{"kind": "pose", "slot": "pose", "name": "Pose de vigia"}
+		],
+		"filler_premium": [
+			{"kind": "sticker", "slot": "sticker", "name": "Adesivo de mapa"},
+			{"kind": "pose", "slot": "pose", "name": "Pose de cartógrafo"},
+			{"kind": "color", "slot": "color", "name": "Cor de coral"}
+		]
+	}
+}

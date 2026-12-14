@@ -13,13 +13,14 @@ var player_id := ""
 var camera: Camera3D                  # câmera ativa (fallback quando não há rig)
 var camera_rig: CameraRig             # câmera definitiva (client/camera); tem prioridade
 var demo_walk := false                # --demo-walk: anda sozinho para gravações
+var demo: DemoEchoScript              # --demo-echo: roteiro da placa, V e grade (só entradas)
 var _demo_ticks := 0
 var prediction := PlayerPrediction.new()
 var _net: NetClient
 var _intents: Array[String] = []
 var _announced := false
 var _last_target := ""
-var _last_progress := -2.0
+var _last_progress := -1.0
 var _last_stats: Dictionary = {}
 var _last_position := Vector3.ZERO
 var _speed := 0.0
@@ -49,8 +50,13 @@ func _physics_process(_delta: float) -> void:
 	if player_id == "":
 		return
 	_demo_ticks += 1
+	var dir := read_move_dir()
 	var intent := _next_intent()
-	prediction.make_command(read_move_dir(), read_aim(), intent)
+	if demo != null:
+		var step: Dictionary = demo.next_input(prediction.sim.position)
+		dir = step["dir"]
+		intent = step["intent"]
+	prediction.make_command(dir, read_aim(), intent)
 	_net.send_commands(prediction.window())
 	_update_view()
 

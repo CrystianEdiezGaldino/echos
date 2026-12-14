@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/watercolor_terrain.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/terrain/harbor_cobble_albedo_height.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/terrain/harbor_cobble_normal_roughness.png" id="3"]
+[ext_resource type="Texture2D" path="res://art/terrain/harbor_mosaic_albedo_height.png" id="4"]
+[ext_resource type="Texture2D" path="res://art/terrain/harbor_mosaic_normal_roughness.png" id="5"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/albedo_height_a = ExtResource("2")
+shader_parameter/normal_rough_a = ExtResource("3")
+shader_parameter/albedo_height_b = ExtResource("4")
+shader_parameter/normal_rough_b = ExtResource("5")
+shader_parameter/uv_scale_a = 0.2
+shader_parameter/mix_amount = 0.4
+shader_parameter/normal_strength = 0.3
+shader_parameter/roughness_target = 0.9
+shader_parameter/uv_scale_b = 0.2

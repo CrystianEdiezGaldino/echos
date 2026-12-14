@@ -1,0 +1,116 @@
+// Passe de tela da aquarela (quad de tela cheia no mundo 3D, primeiro entre os transparentes: só opacos entram).
+// Como é 3D, a interface (CanvasLayer) é desenhada por cima e nunca recebe grão nem contorno.
+// Cores em linear antes do tonemap Linear da cena; conversões para sRGB são feitas aqui.
+shader_type spatial;
+render_mode unshaded, depth_test_disabled, cull_disabled, fog_disabled;
+#include "res://art/shaders/watercolor_common.gdshaderinc"
+
+uniform sampler2D screen_tex : hint_screen_texture, repeat_disable, filter_linear;
+uniform sampler2D depth_tex : hint_depth_texture, repeat_disable, filter_nearest;
+uniform sampler2D normal_tex : hint_normal_roughness_texture, repeat_disable, filter_nearest;
+
+uniform float paper_grain : hint_range(0.0, 1.0) = 1.0;      // 0 desliga grão, papel e vinheta (Settings.paper_grain)
+uniform float sepia_outline : hint_range(0.0, 1.0) = 1.0;    // 0 desliga o contorno sépia (Settings.sepia_outline)
+uniform float flash_limit : hint_range(0.5, 1.0) = 1.0;      // teto de brilho; <1 com reduce_flashes
+uniform float contrast_boost : hint_range(0.0, 1.0) = 0.0;   // high_contrast: contorno mais forte, menos grão
+uniform float grain_strength : hint_range(0.0, 0.5) = 0.15;
+uniform float vignette_strength : hint_range(0.0, 1.0) = 0.38;
+uniform float outline_px : hint_range(0.5, 3.0) = 1.0;       // espessura do traço em pixels a 1080p
+uniform float outline_strength : hint_range(0.0, 1.0) = 0.72;
+uniform float depth_threshold : hint_range(0.001, 0.2) = 0.045;
+uniform float normal_threshold : hint_range(0.05, 1.0) = 0.55;
+uniform float pigment_edge : hint_range(0.0, 1.0) = 0.22;    // escurecimento do pigmento nas bordas das aguadas
+uniform float bleed_px : hint_range(0.0, 4.0) = 1.4;         // sangramento de cor
+uniform float quant_levels : hint_range(6.0, 64.0) = 22.0;   // patamares de cor
+uniform float quant_amount : hint_range(0.0, 1.0) = 0.45;
+uniform vec4 sepia_color : source_color = vec4(0.357, 0.275, 0.212, 1.0);   // #5B4636
+uniform vec4 paper_color : source_color = vec4(0.957, 0.925, 0.863, 1.0);   // #F4ECDC
+uniform vec4 black_floor : source_color = vec4(0.094, 0.082, 0.149, 1.0);   // índigo fundo, nunca preto puro
+
+float linear_depth(vec2 uv, mat4 inv_proj) {
+	float d = texture(depth_tex, uv).x;
+	vec4 v = inv_proj * vec4(uv * 2.0 - 1.0, d, 1.0);
+	v.xyz /= v.w;
+	return d <= 0.0 ? 1000.0 : -v.z;
+}
+
+vec3 view_normal(vec2 uv) {
+	return normalize(texture(normal_tex, uv).xyz * 2.0 - 1.0);
+}
+
+// Borda por profundidade relativa + normal, amostrada com raio 'r' (em UV).
+float edge_at(vec2 uv, vec2 r, mat4 inv_proj) {
+	float d0 = linear_depth(uv, inv_proj);
+	vec3 n0 = view_normal(uv);
+	float dd = 0.0;
+	float nd = 0.0;
+	vec2 offs[4] = vec2[4](vec2(r.x, 0.0), vec2(-r.x, 0.0), vec2(0.0, r.y), vec2(0.0, -r.y));
+	for (int i = 0; i < 4; i++) {
+		vec2 u = uv + offs[i];
+		dd += abs(linear_depth(u, inv_proj) - d0);
+		nd += 1.0 - dot(n0, view_normal(u));
+	}
+	float de = smoothstep(depth_threshold, depth_threshold * 2.0, dd / max(d0, 0.5));
+	float ne = smoothstep(normal_threshold, normal_threshold * 2.0, nd);
+	return max(de, ne);
+}
+
+void vertex() {
+	POSITION = vec4(VERTEX.xy, 1.0, 1.0);
+}
+
+void fragment() {
+	vec2 uv = SCREEN_UV;
+	vec2 px = 1.0 / VIEWPORT_SIZE;
+	float res_scale = VIEWPORT_SIZE.y / 1080.0;
+	vec2 frag = FRAGCOORD.xy;
+
+	// 1. sangramento: o pigmento escorre um pouco, com jitter de papel
+	vec2 jit = (vec2(wc_noise(frag * 0.045), wc_noise(frag * 0.045 + vec2(37.0, 11.0))) - 0.5) * 2.0;
+	vec2 b = px * bleed_px * res_scale * (1.0 - contrast_boost * 0.7);
+	vec3 col = texture(screen_tex, uv).rgb;
+	vec3 soft = 0.25 * (texture(screen_tex, uv + jit * b).rgb + texture(screen_tex, uv - jit * b).rgb
+			+ texture(screen_tex, uv + vec2(-jit.y, jit.x) * b).rgb + texture(screen_tex, uv + vec2(jit.y, -jit.x) * b).rgb);
+	col = mix(col, soft, 0.55);
+
+	// 2. pigmento nas bordas das aguadas (halo largo e suave de profundidade/normal)
+	float wide = edge_at(uv, px * 2.6 * res_scale, INV_PROJECTION_MATRIX);
+	col = wc_pigment(col, wide * pigment_edge);
+
+	// 3. quantização em patamares, com o grão do papel quebrando os degraus
+	vec3 g = pow(max(col, vec3(0.0)), vec3(1.0 / 2.2));
+	float dither = wc_hash(frag) - 0.5;
+	vec3 q = floor(g * quant_levels + 0.5 + dither * 0.6) / quant_levels;
+	g = mix(g, q, quant_amount * (1.0 - contrast_boost * 0.5));
+
+	// 4. contorno sépia fino, interrompido por ruído, de espessura variável
+	if (sepia_outline > 0.001) {
+		float vary = mix(0.7, 1.35, wc_noise(frag * 0.021 + vec2(5.0, 2.0)));
+		float line = edge_at(uv, px * outline_px * vary * res_scale, INV_PROJECTION_MATRIX);
+		float gap = smoothstep(0.32, 0.5, wc_noise(frag * 0.04 + vec2(3.0, 7.0)));
+		float strength = clamp(outline_strength + contrast_boost * 0.28, 0.0, 1.0);
+		vec3 ink = pow(sepia_color.rgb, vec3(1.0 / 2.2));
+		g = mix(g, ink, line * gap * strength * sepia_outline);
+	}
+
+	// 5. papel: tom quente, grão que pesa mais nas cores escuras, vinheta suave
+	if (paper_grain > 0.001) {
+		vec3 paper = pow(paper_color.rgb, vec3(1.0 / 2.2));
+		g *= mix(vec3(1.0), paper, 0.85 * paper_grain);
+		float lum = wc_luma(g);
+		float fine = wc_hash(frag * 0.9 + vec2(13.0, 29.0)) - 0.5;
+		float fibre = wc_fbm(frag * 0.35) - 0.47;
+		float amount = grain_strength * (1.0 - contrast_boost * 0.5) * paper_grain;
+		g *= 1.0 + (fine * 0.8 + fibre * 0.7) * amount * (1.45 - lum);
+		vec2 c = (uv - 0.5) * vec2(VIEWPORT_SIZE.x / VIEWPORT_SIZE.y, 1.0);
+		float v = smoothstep(0.55, 1.25, length(c));
+		g = mix(g, g * pow(paper, vec3(2.0)) * vec3(0.96, 0.9, 0.95), v * vignette_strength * paper_grain);
+	}
+
+	// 6. sem preto puro; teto de brilho opcional (reduce_flashes)
+	vec3 floor_c = pow(black_floor.rgb, vec3(1.0 / 2.2));
+	g = floor_c + g * (vec3(1.0) - floor_c);
+	g = min(g, vec3(flash_limit));
+	ALBEDO = pow(max(g, vec3(0.0)), vec3(2.2));
+	ALPHA = 1.0;
+}

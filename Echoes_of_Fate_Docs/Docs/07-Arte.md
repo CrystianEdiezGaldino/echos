@@ -117,6 +117,20 @@ Registro da exportação, como pede a regra da forja abaixo.
 
 O conjunto `coast` e o estilo `watercolor` foram acrescentados à forja nesta data. As pastas `realistic`, `painted` e `pixel` em Texturas/Terreno são a primeira tentativa genérica e não seguem esta direção.
 
+### Solo pintado à mão
+
+Em 13/12/2026 o criador mandou uma grama em aquarela como modelo de solo: tufos de folhas pontudas em camadas, sombra embaixo e luz amarelada em cima, borda de pigmento, grão de tinta e manchas de terra entre os tufos. O conjunto `orla-aquarela` é feito de ruído por pixel e fica liso perto dela. Por isso foi feito um segundo conjunto, pintado pincelada por pincelada com o pincel da forja. Fica em [Texturas/Terreno/solo-pintado](<../../Texturas/Terreno/solo-pintado/_revisao.png>).
+
+| Textura | Onde usar |
+|---|---|
+| grama | Encostas, campos e canteiros |
+| grama-florida | Clareiras e beira de caminho, com flores brancas, rosa, azuis e amarelas |
+| terra | Trilhas de terra batida com pedrinhas e capim |
+| areia | Costa das Conchas, com ondulação de vento, conchas e seixos |
+| calcada | Vias do Porto das Sete Velas, pedras arredondadas com musgo nas juntas |
+
+Cada textura tem 1024 px, emenda sem costura e só tem cor (albedo). Ainda não tem altura nem normal, então no Terrain3D ela entra como cor com relevo plano até ganhar esses mapas. Fonte: `source/solo/*.ts` no projeto `echoes-of-fate` da forja, exportado com `npm run export -- echoes-of-fate solo`. Ainda não foi aplicada num terreno do jogo.
+
 ## Metas iniciais de produção
 
 | Asset | Triângulos LOD0 | Textura principal |

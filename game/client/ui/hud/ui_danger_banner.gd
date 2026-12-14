@@ -12,7 +12,6 @@ func _init() -> void:
 	add_child(row)
 	row.add_child(UiShape.new("danger", GameConst.COLOR_DANGER, 34.0))
 	label = Label.new()
-	label.add_theme_color_override("font_color", GameConst.COLOR_DANGER)
 	row.add_child(label)
 	visible = false
 

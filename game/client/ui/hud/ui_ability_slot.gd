@@ -40,17 +40,17 @@ func set_expanded(value: bool) -> void:
 func _draw() -> void:
 	var ready := cooldown <= 0.0
 	var rect := Rect2(Vector2.ZERO, size)
-	draw_rect(rect, UiTheme.INDIGO_PANEL)
+	draw_rect(rect, Color(UiTheme.PAPER, 0.95))
 	if not ready and max_cooldown > 0.0:
 		var h := size.y * clampf(cooldown / max_cooldown, 0.0, 1.0)
-		draw_rect(Rect2(0, size.y - h, size.x, h), Color(0, 0, 0, 0.55))
-	var border := GameConst.COLOR_TIME if expanded else (UiTheme.BRASS if ready else Color(UiTheme.BRASS, 0.45))
+		draw_rect(Rect2(0, size.y - h, size.x, h), Color(UiTheme.INK, 0.35))
+	var border := GameConst.COLOR_TIME if expanded else (UiTheme.BRASS if ready else UiTheme.INK)
 	draw_rect(rect.grow(-1.0), border, false, 4.0 if expanded else 2.0)
 	var font := get_theme_default_font()
 	var fs := UiTheme.FONT_SIZE_SMALL
-	draw_string(font, Vector2(6, 17), key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiTheme.CREAM)
+	draw_string(font, Vector2(6, 17), key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiTheme.INK)
 	if center_text != "":
-		draw_string_outline(font, Vector2(0, size.y * 0.72), center_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, UiTheme.FONT_SIZE, 4, UiTheme.INDIGO)
-		draw_string(font, Vector2(0, size.y * 0.72), center_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, UiTheme.FONT_SIZE, Color.WHITE)
+		draw_string_outline(font, Vector2(0, size.y * 0.72), center_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, UiTheme.FONT_SIZE, 4, UiTheme.PAPER)
+		draw_string(font, Vector2(0, size.y * 0.72), center_text, HORIZONTAL_ALIGNMENT_CENTER, size.x, UiTheme.FONT_SIZE, UiTheme.INK)
 	elif expanded:
-		draw_string(font, Vector2(0, size.y * 0.72), "Pronto", HORIZONTAL_ALIGNMENT_CENTER, size.x, UiTheme.FONT_SIZE, GameConst.COLOR_TIME)
+		draw_string(font, Vector2(0, size.y * 0.72), "Pronto", HORIZONTAL_ALIGNMENT_CENTER, size.x, UiTheme.FONT_SIZE, UiTheme.INK)

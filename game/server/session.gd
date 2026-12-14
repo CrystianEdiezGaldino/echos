@@ -140,6 +140,35 @@ func move_player_to_room(player_id: String, room_id: String, spawn: Vector3) -> 
 	return true
 
 
+## Reposiciona um jogador dentro da sala atual (eco pessoal). Não troca de sala nem mexe em recursos.
+func reposition_player(player_id: String, position: Vector3, yaw: float) -> bool:
+	if not players.has(player_id):
+		return false
+	var player: SessionPlayer = players[player_id]
+	player.sim.position = position
+	player.sim.yaw = yaw
+	player.channel = {}
+	return true
+
+
+## Troca os obstáculos de uma sala (ex.: grade fechada). Vale a partir do próximo passo.
+func set_room_obstacles(room_id: String, obstacles: Array[Rect2]) -> void:
+	if not _rooms.has(room_id):
+		push_error("NetSession: obstáculos de sala inexistente (%s)" % room_id)
+		return
+	_rooms[room_id][ROOM_KEY_OBSTACLES] = obstacles.duplicate()
+
+
+func room_bounds(room_id: String) -> Rect2:
+	return _rooms[room_id][ROOM_KEY_BOUNDS] if _rooms.has(room_id) else Rect2()
+
+
+func room_obstacles(room_id: String) -> Array[Rect2]:
+	if not _rooms.has(room_id):
+		return []
+	return _rooms[room_id][ROOM_KEY_OBSTACLES]
+
+
 func send_event(player_id: String, kind: String, data: Dictionary) -> void:
 	_outbox.append({"to": player_id, "kind": kind, "data": data})
 

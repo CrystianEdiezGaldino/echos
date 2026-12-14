@@ -57,3 +57,8 @@ signal bell_state_changed(bell_id: String, enabled: bool, rung: bool)  # enabled
 
 # --- Áudio ---
 signal memory_whistle(whistle_id: String, direction: Vector3)  # assobio da memória (resgate de Nilo); direction ZERO = sem direção; whistle_id repetido é ignorado
+
+# --- Loja ---
+signal purchase_state_changed(purchase_key: String, state: String)  # "verifying", "delivered", "cancelled", "refunded"
+signal entitlement_changed(account_id: String, item_id: String, active: bool)  # licença entregue ou revogada
+signal equipped_visual_changed(account_id: String, slot: String, item_id: String)  # item_id "" = visual padrão

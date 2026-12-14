@@ -5,8 +5,8 @@ extends Control
 var value: float = 0.0
 var max_value: float = 1.0
 var fill: Color = Color.WHITE
-var back: Color = Color(0, 0, 0, 0.55)
-var border: Color = UiTheme.BRASS
+var back: Color = Color(UiTheme.INK, 0.3)
+var border: Color = UiTheme.INK
 var ticks: int = 0           # marcas internas (ex.: 3 para dividir 4 s em segundos)
 var hatch: bool = false
 var text: String = ""
@@ -41,10 +41,10 @@ func _draw() -> void:
 		_draw_hatch(fw, h)
 	for i in range(1, ticks + 1):
 		var x := w * float(i) / float(ticks + 1)
-		draw_line(Vector2(x, 0), Vector2(x, h), Color(0, 0, 0, 0.7), 2.0)
+		draw_line(Vector2(x, 0), Vector2(x, h), UiTheme.INK, 2.0)
 	if mark_fraction >= 0.0:
 		var mx := w * mark_fraction
-		draw_line(Vector2(mx, -2), Vector2(mx, h + 2), UiTheme.CREAM, 2.0)
+		draw_line(Vector2(mx, -2), Vector2(mx, h + 2), UiTheme.INK, 3.0)
 	draw_rect(Rect2(1, 1, w - 2, h - 2), border, false, 2.0)
 	if text != "":
 		_draw_text(w, h)

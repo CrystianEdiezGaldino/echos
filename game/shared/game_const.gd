@@ -88,3 +88,22 @@ const ANIM_RUN_REF_SPEED := 5.5         # m/s em que o clipe Run roda à velocid
 const ANIM_BLEND := 0.2                 # s de transição entre clipes
 const TOP_CAMERA_PITCH_DEG := 55.0      # câmera provisória do main, até a frente Câmera entrar
 const TOP_CAMERA_DISTANCE := 16.0
+
+# --- Render ---
+const RENDER_FX_LIFT := 0.04            # m: marcações de sinal ficam acima do piso para não brigar com a profundidade
+const RENDER_DANGER_FILL_TIME := 1.2    # s para a faixa/anel de perigo encher (uniform progress 0..1)
+const RENDER_DANGER_GRACE := 1.0        # s além da duração do aviso antes de remover um aviso sem danger_cleared
+const RENDER_FLASH_LIMIT := 0.86        # teto de brilho (0..1) do pós-processo com reduce_flashes
+const RENDER_STRIP_WIDTH := 3.0         # m, faixa padrão do Cervo (Producao/Arte/VFX)
+const RENDER_STRIP_LENGTH := 12.0
+const COLOR_PAPER := Color("#F4ECDC")   # papel quente (07-Arte)
+const COLOR_SEPIA := Color("#5B4636")   # traço sépia (07-Arte)
+
+# --- Integração ---
+const GATE_BARRIER_THICKNESS := 0.3     # m, espessura do bloqueio que a grade fechada põe no servidor
+const ECHO_STATE_SNAP := 0.5            # s, arredondamento do histórico enviado ao dono (evita envio a cada passo)
+const ECHO_SILHOUETTE_ALPHA := 0.45     # opacidade provisória da silhueta do eco (até o Render entrar)
+const DEMO_HOLD_SECONDS := 4.0          # s parado na placa na demonstração --demo-echo
+const PROOF_ROOM_ID := "proof_room"
+const PROOF_PLATE_ID := "proof_room/plate"
+const PROOF_GATE_ID := "proof_room/gate"

@@ -31,7 +31,6 @@ func _init() -> void:
 	row.add_child(UiShape.new("time", GameConst.COLOR_TIME, 28.0))
 	time_label = Label.new()
 	time_label.add_theme_font_size_override("font_size", UiTheme.FONT_SIZE_TITLE)
-	time_label.add_theme_color_override("font_color", GameConst.COLOR_TIME)
 	row.add_child(time_label)
 	_bell_row = HBoxContainer.new()
 	_bell_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -42,7 +41,6 @@ func _init() -> void:
 	_bell_row.add_child(bell_icon)
 	bell_label = Label.new()
 	bell_label.text = "Sino · últimos 30 s"
-	bell_label.add_theme_color_override("font_color", GameConst.COLOR_TIME)
 	_bell_row.add_child(bell_label)
 	caption_label = Label.new()
 	caption_label.theme_type_variation = "HintLabel"
@@ -55,7 +53,7 @@ func _init() -> void:
 	boss_name = Label.new()
 	boss_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_boss_box.add_child(boss_name)
-	boss_meter = UiMeter.new(Color("#8A52AD"), Vector2(420, 20))
+	boss_meter = UiMeter.new(Color("#7A44A0"), Vector2(420, 20))
 	boss_meter.hatch = true
 	_boss_box.add_child(boss_meter)
 	boss_phase = Label.new()

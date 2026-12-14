@@ -37,13 +37,13 @@ func to_map(offset_xz: Vector2) -> Vector2:
 func _draw() -> void:
 	var c := size * 0.5
 	var r := minf(size.x, size.y) * 0.5
-	draw_circle(c, r, UiTheme.INDIGO_PANEL)
+	draw_circle(c, r, Color(UiTheme.PAPER, 0.95))
 	draw_arc(c, r - 1.0, 0.0, TAU, 48, UiTheme.BRASS, 3.0, true)
-	draw_arc(c, r * 0.5, 0.0, TAU, 32, Color(UiTheme.BRASS, 0.4), 1.5, true)
+	draw_arc(c, r * 0.5, 0.0, TAU, 32, Color(UiTheme.INK, 0.35), 1.5, true)
 	var north := to_map(Vector2(0, -1) * RADIUS_METERS).normalized() * (r - 14.0)
 	var font := get_theme_default_font()
-	draw_string(font, c + north + Vector2(-6, 6), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.FONT_SIZE_SMALL, UiTheme.CREAM)
+	draw_string(font, c + north + Vector2(-6, 6), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.FONT_SIZE_SMALL, UiTheme.INK)
 	for id in allies.keys():
 		var d: Vector3 = (allies[id] as Vector3) - local_pos
-		draw_rect(Rect2(c + to_map(Vector2(d.x, d.z)) - Vector2(4, 4), Vector2(8, 8)), UiTheme.TURQUOISE)
-	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -8), c + Vector2(6, 6), c + Vector2(-6, 6)]), UiTheme.CREAM)
+		draw_rect(Rect2(c + to_map(Vector2(d.x, d.z)) - Vector2(4, 4), Vector2(8, 8)), UiTheme.DENIM)
+	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -8), c + Vector2(6, 6), c + Vector2(-6, 6)]), UiTheme.INDIGO)

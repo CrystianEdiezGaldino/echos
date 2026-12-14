@@ -49,6 +49,7 @@ func _build_model() -> void:
 		return
 	_model = scene.instantiate() as Node3D
 	add_child(_model)
+	RenderMaterials.apply_to_character(_model)
 	_player = _find_first(_model, "AnimationPlayer") as AnimationPlayer
 	_skeleton = _find_first(_model, "Skeleton3D") as Skeleton3D
 	if _player == null or _skeleton == null:

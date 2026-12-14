@@ -27,7 +27,7 @@ func start(port: int, bind_address: String = "*", match_seed: int = 1) -> Error:
 	if err != OK:
 		push_error("NetServer: não abriu a porta %d (erro %d)" % [port, err])
 		return err
-	bound_port = port
+	bound_port = _host.get_local_port()   # port 0 = porta livre escolhida pelo sistema (testes)
 	_open = true
 	return OK
 

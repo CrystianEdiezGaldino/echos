@@ -24,6 +24,7 @@ func set_kind(p_kind: String, p_tint: Color) -> void:
 func _draw() -> void:
 	var c := size * 0.5
 	var r := minf(size.x, size.y) * 0.5 - 2.0
+	_draw_backing(c)
 	match kind:
 		"echo": _draw_echo(c, r, true)
 		"echo_empty": _draw_echo(c, r, false)
@@ -34,6 +35,14 @@ func _draw() -> void:
 		"blocked": _draw_blocked(c, r)
 		"no_history": _draw_no_history(c, r)
 		"cross": _draw_cross(c, r)
+
+
+## Fundo índigo: mantém o sinal saturado e legível sobre o papel claro.
+func _draw_backing(c: Vector2) -> void:
+	if kind == "danger":
+		draw_rect(Rect2(Vector2.ZERO, size), UiTheme.INDIGO)
+	else:
+		draw_circle(c, minf(size.x, size.y) * 0.5, UiTheme.INDIGO)
 
 
 func _draw_echo(c: Vector2, r: float, filled: bool) -> void:

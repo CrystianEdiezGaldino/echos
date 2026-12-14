@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://art/shaders/watercolor_surface.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/models/ari/Ari_tripo_rgb_d005520e-de76-4d89-bc08-3eed64b6de24.jpg" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/albedo_tex = ExtResource("2")
+shader_parameter/base_color = Color(1, 1, 1, 1)
